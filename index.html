@@ -83,7 +83,23 @@ h1{font-size:clamp(22px,3.2vw,30px);line-height:1.15;margin:0 0 4px;font-weight:
 <div class="f"><label for="sort" data-t="lSort">Sắp xếp</label><select id="sort"><option value="p">Giá tăng dần</option><option value="pd">Giá giảm dần</option><option value="a">Theo dự án</option></select></div>
 <div class="row" id="tw" aria-label="Tòa" hidden></div>
 <div class="row" id="pn" aria-label="Loại căn" hidden></div>
+<div class="mrow"><button class="mbtn" id="mopen" type="button">🎯 Ghép căn theo nhu cầu khách</button></div>
 </div></nav>
+<style>
+.mrow{grid-column:1/-1;display:flex}
+.mbtn{flex:1;min-height:44px;border:0;border-radius:8px;background:linear-gradient(90deg,#0f62b8,#1a7fd4);color:#fff;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 14px -8px rgba(15,98,184,.8)}
+.mban{background:light-dark(#eaf4ff,#13243d);border:1px solid light-dark(#b9d6f5,#2b3f5e);border-radius:10px;padding:12px 14px;margin:0 0 14px;display:grid;gap:8px}
+.mban b{color:var(--black)}.mban p{margin:0;font-size:14px;color:var(--ink)}
+.mban .acts{display:flex;gap:8px;flex-wrap:wrap}.mban .acts .btn{flex:1;min-width:150px}
+.why{margin:0;display:flex;flex-wrap:wrap;gap:4px}
+.why span{font-size:12px;padding:3px 8px;border-radius:999px;background:light-dark(#e8f6ee,#143024);color:light-dark(#127a4a,#5fd39a);font-weight:600}
+.why span.w{background:light-dark(#fff4e0,#2e2414);color:light-dark(#8a5a00,#e7c25b)}
+.mscore{position:absolute;top:10px;right:10px;z-index:2;background:#0f62b8;color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
+.mf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mf .f.full{grid-column:1/-1}
+.mf input,.mf select{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px;width:100%}
+.mf .ck{display:flex;align-items:center;gap:8px;font-size:14px;grid-column:1/-1}.mf .ck input{width:20px;height:20px}
+</style>
 
 <style>
 main{padding-block:18px 40px}
@@ -128,6 +144,7 @@ main{padding-block:18px 40px}
 .empty{text-align:center;color:var(--mute);padding:40px 16px;border:1px dashed var(--line);border-radius:10px}
 </style>
 <main class="wrap">
+<div id="mban"></div>
 <p class="count" id="count">Đang tải kho…</p>
 <div class="grid" id="grid"></div>
 </main>
@@ -189,6 +206,23 @@ main{padding-block:18px 40px}
 <div class="me"><label for="lphc" data-t="lPhc"><b>SĐT của bạn</b></label><input id="lphc" type="tel" inputmode="tel" placeholder="VD: 09xx xxx xxx"></div>
 <a class="btn solid" id="lsend" href="#" target="_blank" rel="noopener" data-t="lSend">Gửi báo khách</a>
 <p class="step" data-t="lHint">Bấm <b>Gửi báo khách</b> → <b>Mở liên kết</b> → form đã điền sẵn hết, chỉ cần bấm nút <b>Gửi báo khách</b> màu xanh ở cuối form.</p>
+</div></div>
+<div class="mb" id="gbox" hidden><div role="dialog" aria-labelledby="gh">
+<div class="mtop"><h3 id="gh">🎯 Ghép căn theo nhu cầu khách</h3><button class="x" id="gx" aria-label="Đóng">✕</button></div>
+<p>Điền những gì khách đã nói, ô nào chưa biết thì để trống. Trang sẽ xếp các căn hợp nhất lên đầu.</p>
+<div class="mf">
+<div class="f"><label for="m_min">Ngân sách từ (triệu/tháng)</label><input id="m_min" type="number" inputmode="decimal" min="0" step="0.5" placeholder="VD: 8"></div>
+<div class="f"><label for="m_max">Đến tối đa (triệu/tháng)</label><input id="m_max" type="number" inputmode="decimal" min="0" step="0.5" placeholder="VD: 12"></div>
+<div class="f"><label for="m_n">Số người ở</label><input id="m_n" type="number" inputmode="numeric" min="1" max="12" placeholder="VD: 3"></div>
+<div class="f"><label for="m_br">Số phòng ngủ cần</label><select id="m_br"><option value="">Tự tính theo số người</option><option value="0">Studio trở lên</option><option value="1">Từ 1 ngủ</option><option value="2">Từ 2 ngủ</option><option value="3">3 ngủ</option></select></div>
+<div class="f"><label for="m_in">Thời gian vào ở</label><select id="m_in"><option value="now">Vào ở ngay</option><option value="soon">Trong 2–4 tuần tới</option><option value="flex" selected>Linh hoạt / chưa rõ</option></select></div>
+<div class="f"><label for="m_len">Thời gian thuê</label><select id="m_len"><option value="">Chưa rõ</option><option>3–6 tháng</option><option>6 tháng</option><option>1 năm</option><option>Trên 1 năm</option></select></div>
+<div class="f full"><label for="m_p">Dự án / khu vực</label><select id="m_p"></select></div>
+<label class="ck"><input type="checkbox" id="m_goc"> Khách thích căn góc</label>
+<label class="ck"><input type="checkbox" id="m_img"> Chỉ lấy căn đã có ảnh</label>
+<div class="f full"><label for="m_note">Ghi chú khác về khách (đưa vào tin gửi khách)</label><input id="m_note" placeholder="VD: có trẻ nhỏ, nuôi mèo, cần chỗ để ô tô…"></div>
+</div>
+<div class="mbot" style="display:grid;gap:8px"><button class="btn solid" id="mgo">🔍 Tìm căn phù hợp</button><button class="btn ghost" id="mreset">Xóa thông tin đã nhập</button></div>
 </div></div>
 <div class="mb" id="mbox" hidden><div role="dialog" aria-labelledby="mh"><div class="mtop"><h3 id="mh">Tin gửi khách</h3><button class="x" id="mx" aria-label="Đóng">✕</button></div><p id="mstat"></p><textarea id="mtext" readonly></textarea><button class="btn solid" id="mclose">Xong</button></div></div>
 
@@ -268,6 +302,80 @@ const fmtPrice=g=>g==null?'':(Number.isInteger(g)?g:String(g).replace('.',','));
 const isNew=u=>u.t&&(Date.now()-new Date(u.t+'T00:00:00+07:00'))<3*864e5;
 const tower=c=>{const m=c.match(/(CML|Lotus|Tulip|CT\d+)/i);return m?m[1]:''};
 
+/* ===== Ghép căn theo nhu cầu khách ===== */
+let M=null;
+const CAP={'Studio':2,'1 ngủ':2,'1 ngủ +':3,'2 ngủ':4,'2 ngủ +':5,'3 ngủ':6,'Dualkey':6};
+const BR={'Studio':0,'1 ngủ':1,'1 ngủ +':1,'2 ngủ':2,'2 ngủ +':2,'3 ngủ':3,'Dualkey':2};
+const needBr=n=>n<=2?0:n<=3?1:n<=5?2:3;
+const numv=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isNaN(v)?null:v};
+function matchUnits(){
+  const c={min:numv('m_min'),max:numv('m_max'),n:numv('m_n'),br:$('m_br').value===''?null:+$('m_br').value,inn:$('m_in').value,p:$('m_p').value,goc:$('m_goc').checked,img:$('m_img').checked,len:$('m_len').value,note:$('m_note').value.trim()};
+  if(c.min!=null&&c.max!=null&&c.min>c.max){const t=c.min;c.min=c.max;c.max=t}
+  const wantBr=c.br!=null?c.br:(c.n?needBr(c.n):null);
+  const r=new Map();
+  units.forEach(u=>{
+    if(c.p&&u.p!==c.p)return;
+    if(c.img&&!(u.im&&u.im.length))return;
+    let s=50;const w=[];
+    // Giá
+    if(u.g==null){s-=8;w.push('!Giá: hỏi quản lý kho')}
+    else if(c.max!=null||c.min!=null){
+      if(c.max!=null&&u.g>c.max*1.15)return;
+      if(c.max!=null&&u.g>c.max){s+=5;w.push(`!Vượt ${fmtPrice(Math.round((u.g-c.max)*10)/10)} tr so với ngân sách`)}
+      else if(c.min!=null&&u.g<c.min*0.7){s+=10;w.push('!Rẻ hơn nhiều so với mức khách đưa')}
+      else{s+=35;w.push('✓ Trong ngân sách');if(c.max!=null)s+=Math.max(0,5-Math.abs(c.max-u.g))}
+    }
+    // Số người / phòng ngủ
+    const cap=CAP[u.pn],br=BR[u.pn];
+    if(cap==null){if(wantBr!=null||c.n){s-=5;w.push('!Chưa rõ loại căn')}}
+    else{
+      if(wantBr!=null&&br<wantBr)return;
+      if(c.n&&cap<c.n)return;
+      if(c.n){s+=25;w.push(`✓ Đủ chỗ ${c.n} người`);if(cap-c.n>=3){s-=8;w.push('!Rộng hơn nhu cầu')}}
+      else if(wantBr!=null){s+=20;w.push('✓ Đủ phòng ngủ')}
+    }
+    // Thời gian vào ở
+    if(c.inn==='now'){if(u.s==='Trống'){s+=20;w.push('✓ Trống, vào ở ngay')}else{s+=2;w.push('!Sắp trống – hỏi ngày trống')}}
+    else if(c.inn==='soon'){s+=u.s==='Trống'?14:16;w.push(u.s==='Trống'?'✓ Đang trống':'✓ Sắp trống, hợp lịch vào')}
+    else if(u.s==='Trống')s+=8;
+    if(u.gt){s+=10;w.push('⭐ Giá tốt')}
+    if(c.goc){if(u.goc){s+=10;w.push('✓ Căn góc')}}
+    else if(u.goc)s+=2;
+    if(u.im&&u.im.length)s+=4;else w.push('!Chưa có ảnh');
+    r.set(u,{s:Math.round(s),w});
+  });
+  return {c,r};
+}
+const critText=c=>{const a=[];
+  if(c.min!=null&&c.max!=null)a.push(`${fmtPrice(c.min)}–${fmtPrice(c.max)} tr`);else if(c.max!=null)a.push(`≤ ${fmtPrice(c.max)} tr`);else if(c.min!=null)a.push(`từ ${fmtPrice(c.min)} tr`);
+  if(c.n)a.push(`${c.n} người`);if(c.br!=null)a.push(c.br?`từ ${c.br} ngủ`:'studio trở lên');
+  a.push({now:'vào ở ngay',soon:'vào trong 2–4 tuần',flex:'thời gian linh hoạt'}[c.inn]);
+  if(c.len)a.push('thuê '+c.len);if(c.p)a.push(pname(c.p));if(c.goc)a.push('căn góc');return a.join(' · ')};
+function drawBanner(list){const el=$('mban');if(!M){el.innerHTML='';return}
+  el.innerHTML=`<div class="mban"><p><b>🎯 Gợi ý cho khách:</b> ${esc(critText(M.c))}</p><p>${list.length?`Tìm được <b>${list.length}</b> căn phù hợp, căn hợp nhất ở đầu.`:'Chưa có căn nào khớp – thử nới ngân sách hoặc chọn "Linh hoạt".'}</p>
+  <div class="acts">${list.length?'<button class="btn zalo" id="mcopy">📋 Copy tin gợi ý gửi khách</button>':''}<button class="btn ghost" id="medit">✏️ Sửa nhu cầu</button><button class="btn ghost" id="mclear">✕ Bỏ ghép, xem tất cả</button></div></div>`;
+  $('medit').onclick=openMatch;$('mclear').onclick=()=>{M=null;render()};
+  if($('mcopy'))$('mcopy').onclick=async()=>{const t=matchMsg(list.slice(0,8));const ok=await copyText(t);showMsg(t,ok);if(!myPhone())toast('Nhập SĐT ở cuối trang để tin có số của bạn')};
+}
+function matchMsg(list){const c=M.c;
+  const L=['🏡 GỢI Ý CĂN HỘ PHÙ HỢP CHO ANH/CHỊ',LINE,'📝 Nhu cầu: '+critText(c)];
+  if(c.note)L.push('💬 '+c.note);
+  L.push(LINE);
+  list.forEach((u,i)=>{const sp=[u.pn,u.dt?String(u.dt).replace('.',',')+' m²':'',u.goc?'căn góc':''].filter(Boolean).join(' · ');
+    L.push(`${i+1}️⃣ ${pname(u.p)}${tower(u.c)?' – '+(/cml/i.test(tower(u.c))?'Camellia':tower(u.c)):''} – mã ${u.c}`);
+    L.push(`   ${sp||'Căn hộ'} | ${u.g!=null?fmtPrice(u.g)+' triệu/tháng':'giá liên hệ'} | ${u.s==='Trống'?'🟢 trống':'🟡 sắp trống'}`)});
+  L.push(LINE,'👉 Anh/chị ưng căn nào nhắn em mã căn để em gửi ảnh chi tiết và hẹn lịch xem nhà nhé!');
+  L.push(`📲 Liên hệ: ${myPhone()}`);return L.join('\n')}
+function openMatch(){
+  const projs=[...new Set(units.map(u=>u.p))];const cur=$('m_p').value;
+  $('m_p').innerHTML='<option value="">Tất cả dự án</option>'+projs.map(p=>`<option value="${esc(p)}">${esc(pname(p))}</option>`).join('');$('m_p').value=projs.includes(cur)?cur:(fProj||'');
+  $('gbox').hidden=false}
+$('mopen').addEventListener('click',openMatch);
+$('gx').addEventListener('click',()=>$('gbox').hidden=true);
+$('gbox').addEventListener('click',e=>{if(e.target.id==='gbox')$('gbox').hidden=true});
+$('mreset').addEventListener('click',()=>{['m_min','m_max','m_n','m_note'].forEach(id=>$(id).value='');$('m_br').value='';$('m_in').value='flex';$('m_len').value='';$('m_p').value='';$('m_goc').checked=false;$('m_img').checked=false});
+$('mgo').addEventListener('click',()=>{M=matchUnits();fProj='';fTw='';fPn='';$('q').value='';$('gbox').hidden=true;render();$('mban').scrollIntoView({behavior:'smooth',block:'start'})});
+
 const PERKS=[
   ['✨ Không gian sang trọng, lịch sự, thoáng mát','✨ Căn hộ sạch đẹp, thoáng đãng, vào ở ngay','✨ Không gian ấm cúng, tinh tế, nhiều ánh sáng tự nhiên'],
   ['🏙️ Cộng đồng cư dân văn minh, an ninh tốt','🏙️ Môi trường sống văn minh, lịch sự, an tâm','🏙️ Tòa nhà quản lý chuyên nghiệp, cư dân văn minh'],
@@ -342,6 +450,8 @@ function render(){
   const rank=u=>((u.im&&u.im.length)?0:3)+(u.gt?0:isNew(u)?1:2);
   const base=so==='p'?(a,b)=>pv(a)-pv(b):so==='pd'?(a,b)=>(b.g??-1)-(a.g??-1):(a,b)=>pname(a.p).localeCompare(pname(b.p))||pv(a)-pv(b);
   list.sort((a,b)=>rank(a)-rank(b)||base(a,b));
+  if(M){list=list.filter(u=>M.r.has(u));list.sort((a,b)=>M.r.get(b).s-M.r.get(a).s||pv(a)-pv(b))}
+  drawBanner(list);
   $('count').innerHTML=`${_t('count',list.length)}${fProj?_t('at')+esc(pname(fProj)):''}${fTw?' · '+esc(fTw):''}${fPn?' · '+esc(typeL(fPn)):''}`;
   $('grid').innerHTML=list.length?list.map((u,i)=>{try{
     const row=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
@@ -352,6 +462,7 @@ function render(){
     return `<article class="card${u.gt?' hot':''}">${car}<div class="inner"><header class="ch"><span class="pj">${esc(pname(u.p))}</span><span class="st ${u.s==='Trống'?'ok':'soon'}">${esc(stL(u.s))}</span></header>
 <h2 class="code">${esc(u.c)}</h2>
 <p class="price">${u.g!=null?_t('price',u.g):'<span class="na">'+_t('priceNa')+'</span>'}</p>
+${M&&M.r.get(u)?'<p class="why">'+M.r.get(u).w.map(x=>`<span class="${x[0]==='!'?'w':''}">${esc(x.replace(/^!/,''))}</span>`).join('')+'</p>':''}
 <dl class="spec">${spec||'<div><dt>'+_t('kSpec')+'</dt><dd>'+_t('updating')+'</dd></div>'}</dl>
 <div class="act">${isCTV?`<button class="btn zalo wide share" data-i="${units.indexOf(u)}">${IC.copy}${_t('bShare')}</button>
 <button class="btn lead wide lead-b" data-i="${units.indexOf(u)}">${IC.user}${_t('bLead')}</button>`:`<button class="btn zalo wide want" data-i="${units.indexOf(u)}">${_t('want')}</button>`}</div></div></article>`}catch(err){console.error(err);return ''}}).join(''):'<div class="empty">'+_t('empty')+'</div>';
