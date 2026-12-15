@@ -1,4 +1,5 @@
-{"updated": "2026-12-15T07:00:00+07:00", "units": [
+{"updated": "2026-12-16T06:47:56+07:00", "units": [
+{"p": "LVK", "c": "303", "s": "Trống", "pn": "", "h": "", "dt": null, "wc": null, "g": 5, "goc": false, "d": "https://drive.google.com/drive/folders/1nTkhXDjS15oK17tK-xuhvj6_X8Qi59mv", "t": "2026-11-05"},
 {"p": "VIN MARINA", "c": "VM-242", "s": "Trống", "pn": "Studio", "h": "", "dt": null, "wc": null, "g": 7, "goc": false, "d": "", "t": "2026-12-08"},
 {"p": "HHCM", "c": "3218 CML", "s": "Trống", "pn": "3 ngủ", "h": "Đông Nam", "dt": 76.1, "wc": 2, "g": 16, "goc": false, "d": "https://drive.google.com/drive/folders/1909g8aVDQt_QFGB5jtJeKb1-6m1wD2Hv", "t": "2026-11-05"},
 {"p": "HHCM", "c": "1423 Lotus", "s": "Trống", "pn": "2 ngủ", "h": "Tây Nam", "dt": 63.9, "wc": 2, "g": 11, "goc": false, "d": "https://drive.google.com/drive/folders/1Fs7ey3OcJ63f5AuuT236TmsVJcsD0GyG", "t": "2026-11-10", "im": ["img/hhcm-1423-lotus-1.jpg", "img/hhcm-1423-lotus-2.jpg", "img/hhcm-1423-lotus-3.jpg", "img/hhcm-1423-lotus-4.jpg"], "gj": ["1lr7sGap59q7UJJJuHDUFNsZo-sFvqp7Q"]},
@@ -6,6 +7,7 @@
 {"p": "HHCM", "c": "419 Lotus", "s": "Trống", "pn": "2 ngủ +", "h": "", "dt": 65.2, "wc": 2, "g": 12, "goc": false, "d": "", "t": "2026-12-01"},
 {"p": "SENTOSA", "c": "1903", "s": "Sắp Trống", "pn": "Studio", "h": "", "dt": 31.9, "wc": 1, "g": null, "goc": false, "d": "https://drive.google.com/drive/folders/1EgTOvx61gcoUEFVPnXYIerVk2h4GaboR", "t": "2026-11-05"},
 {"p": "WF", "c": "WF-248", "s": "Trống", "pn": "", "h": "", "dt": null, "wc": null, "g": null, "goc": false, "d": "https://drive.google.com/drive/folders/11X21slMi91Z3zns5gjYzedAv7rsPA8H9", "t": "2026-11-05"},
+{"p": "VIN IMPERIA", "c": "043", "s": "Sắp Trống", "pn": "", "h": "", "dt": null, "wc": null, "g": 8, "goc": false, "d": "https://drive.google.com/drive/folders/1u7OCXMVBXIGgajDgKCWe8SdTTBybeqja", "t": "2026-11-05"},
 {"p": "HHCM", "c": "3017 Lotus", "s": "Trống", "pn": "2 ngủ", "h": "", "dt": 61.7, "wc": 2, "g": 10, "goc": false, "d": "", "t": "2026-12-01", "gt": true},
 {"p": "HHCM", "c": "1615 Tulip", "s": "Trống", "pn": "1 ngủ +", "h": "Tây Bắc", "dt": 48.2, "wc": 1, "g": 8.5, "goc": false, "d": "https://drive.google.com/drive/folders/1O13OuYX_8dtXmGkaQ4_BDGHVBG7Cj_FF", "t": "2026-11-05"},
 {"p": "HHCM", "c": "3212A Tulip", "s": "Trống", "pn": "2 ngủ", "h": "Tây Nam", "dt": 52.7, "wc": 1, "g": 9.5, "goc": false, "d": "", "t": "2026-12-01"},
@@ -14,6 +16,7 @@
 {"p": "HHCM", "c": "701 CML", "s": "Sắp Trống", "pn": "1 ngủ +", "h": "", "dt": 44.9, "wc": 1, "g": null, "goc": false, "d": "https://drive.google.com/drive/folders/1zZjhKjsxhxhY01jEadTBzpxyy32MJF7w", "t": "2026-11-07"},
 {"p": "MINATO", "c": "2620 CT1", "s": "Trống", "pn": "2 ngủ", "h": "", "dt": 73.7, "wc": null, "g": 16, "goc": false, "d": "https://drive.google.com/drive/folders/1Nk9p5nQWDCwWNlIKpF3lGcVHakKGyQey", "t": "2026-11-10", "im": ["img/minato-2620-ct1-1.jpg", "img/minato-2620-ct1-2.jpg", "img/minato-2620-ct1-3.jpg", "img/minato-2620-ct1-4.jpg", "img/minato-2620-ct1-5.jpg", "img/minato-2620-ct1-6.jpg", "img/minato-2620-ct1-7.jpg", "img/minato-2620-ct1-8.jpg"], "gj": ["1DtjPzvToVw78HhPrvMPJeGGzh2fcuLUn", "1-hswfd_5haShDL7s7js9dhuazwPAt3er"]},
 {"p": "LAKESIDE", "c": "A0503", "s": "Trống", "pn": "2 ngủ", "h": "", "dt": 66.8, "wc": null, "g": null, "goc": false, "d": "", "t": "2026-12-06"},
+{"p": "SENTOSA", "c": "339", "s": "Sắp Trống", "pn": "", "h": "", "dt": null, "wc": null, "g": null, "goc": false, "d": "https://drive.google.com/drive/folders/1CZ9EEBF4QTiQiEhlqAKCDFB1XKf3CmJ7", "t": "2026-11-21"},
 {"p": "MINATO", "c": "22A03 CT2", "s": "Trống", "pn": "2 ngủ", "h": "", "dt": 78.7, "wc": null, "g": null, "goc": false, "d": "https://drive.google.com/drive/folders/1LmaAotJ0UmA5X1ylfC9ny8ACG5bucSu3", "t": "2026-11-07"},
 {"p": "HHCM", "c": "904 CML", "s": "Trống", "pn": "2 ngủ", "h": "Nam", "dt": 64.9, "wc": 2, "g": 12, "goc": false, "d": "https://drive.google.com/drive/folders/1PtTf_gyZFDlcybOHJ2w3S3qpB_JpK7ku", "t": "2026-11-05"},
 {"p": "VIN MARINA", "c": "VM-141", "s": "Sắp Trống", "pn": "", "h": "", "dt": null, "wc": null, "g": null, "goc": false, "d": "https://drive.google.com/drive/folders/1TjkqCFTIQu5k503pyvCt--q-cmvmleyw", "t": "2026-11-05"},
@@ -25,6 +28,7 @@
 {"p": "HHCM", "c": "805 CML", "s": "Sắp Trống", "pn": "2 ngủ", "h": "Nam", "dt": 66.2, "wc": 2, "g": null, "goc": false, "d": "https://drive.google.com/drive/folders/1DIBXY5ro9ZqtewRxDIEEugASeYWHhWNt", "t": "2026-11-05"},
 {"p": "HHCM", "c": "1414 Lotus", "s": "Trống", "pn": "2 ngủ", "h": "Nam", "dt": 64.5, "wc": 2, "g": 12, "goc": false, "d": "https://drive.google.com/drive/folders/10bBTr2NPrFiBJjUrkQrTpaHa-PTuGNS2", "t": "2026-11-05"},
 {"p": "MINATO", "c": "2617 CT2", "s": "Trống", "pn": "2 ngủ", "h": "", "dt": null, "wc": null, "g": 15, "goc": false, "d": "", "t": "2026-12-06"},
+{"p": "LVK", "c": "154", "s": "Trống", "pn": "", "h": "", "dt": null, "wc": null, "g": null, "goc": false, "d": "https://drive.google.com/drive/folders/1ZqWFBYpMaMiau-At_cOAJCTptCaDUxOQ", "t": "2026-11-05"},
 {"p": "WF", "c": "WF-299", "s": "Trống", "pn": "", "h": "", "dt": null, "wc": null, "g": 12, "goc": false, "d": "https://drive.google.com/drive/folders/1X7lP1ojCk3NQPOLZVfAbg6b-zIMxUkNV", "t": "2026-11-05"},
 {"p": "VIN MARINA", "c": "VM-021", "s": "Sắp Trống", "pn": "", "h": "", "dt": null, "wc": null, "g": null, "goc": false, "d": "https://drive.google.com/drive/folders/1i8NUm5ZTaEXMCMgHaYLnd1M92KZGS8DQ", "t": "2026-11-05", "gt": true},
 {"p": "HHCM", "c": "1916 CML", "s": "Trống", "pn": "2 ngủ", "h": "", "dt": 62, "wc": 2, "g": 9, "goc": false, "d": "", "t": "2026-11-22", "gt": true},
