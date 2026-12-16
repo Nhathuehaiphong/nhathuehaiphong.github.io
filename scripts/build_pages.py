@@ -20,12 +20,45 @@ def load_names():
 
 def pname(p): return NAMES.get(p, p)
 
-def slug(u):
-    p, c = str(u.get('p', '')), str(u.get('c', ''))
-    base = c if c.lower().startswith(p.lower()) else p + '-' + c
-    t = unicodedata.normalize('NFD', base)
+def slugtxt(t):
+    t = unicodedata.normalize('NFD', str(t))
     t = ''.join(ch for ch in t if unicodedata.category(ch) != 'Mn').replace('đ', 'd').replace('Đ', 'd').lower()
     return re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', t))
+
+def fnv(t):
+    h = 2166136261
+    for ch in t:
+        h ^= ord(ch); h = (h * 16777619) & 0xffffffff
+    n, out, dig = h, '', '0123456789abcdefghijklmnopqrstuvwxyz'
+    while True:
+        n, r = divmod(n, 36); out = dig[r] + out
+        if n == 0: return out
+
+def slug(u):  # khớp với hàm slug() trong index.html, không lộ mã căn
+    return slugtxt(u.get('p', '')) + '-' + fnv(str(u.get('p', '')) + '|' + str(u.get('c', '')))
+
+def tower(u):
+    c, P = str(u.get('c', '')), str(u.get('p', '')).upper()
+    if 'HHCM' in P:
+        if re.search('tulip', c, re.I): return 'Tulip'
+        if re.search('cml|camellia', c, re.I): return 'Camellia'
+        if re.search('lotus', c, re.I): return 'Lotus'
+    m = re.search(r'CT\d', c, re.I)
+    if m: return m.group(0).upper()
+    return ''
+
+def disp(u):  # "Tầng 25 · Camellia" thay cho mã căn đầy đủ
+    c, P = str(u.get('c', '')).strip(), str(u.get('p', '')).upper()
+    if re.match(r'^(WF|VM)-\d+', c, re.I): return c
+    if 'LAKE' in P:
+        m = re.match(r'^([A-Z])(\d{2})(\d{2})$', c, re.I)
+        return 'Tầng %d · Tháp %s' % (int(m.group(2)), m.group(1).upper()) if m else 'Căn hộ'
+    m = re.match(r'^(\d{1,2}[A-Z]?)(\d{2})(?!\d)', c, re.I)
+    tw = tower(u)
+    if m:
+        f = m.group(1).lstrip('0').upper()
+        if f and not f[0].isalpha(): return 'Tầng ' + f + (' · ' + tw if tw else '')
+    return tw or u.get('pn') or 'Căn hộ'
 
 def price(g):
     if g is None: return 'Giá: liên hệ'
@@ -72,7 +105,7 @@ def og_image(u, out):
     d.text((x0 + 36, 75), 'HẢI PHÒNG LIVING', font=font(26), fill=INK, anchor='lm')
     d.line([x0, 120, x0 + maxw, 120], fill=INK, width=4)
     d.text((x0, 150), pname(u.get('p', '')), font=fit(d, pname(u.get('p', '')), maxw, 34, 'SemiBold'), fill=MUTE)
-    code = str(u.get('c', ''))
+    code = disp(u)
     d.text((x0, 200), code, font=fit(d, code, maxw, 92 if photos else 110, 'ExtraBold', 44), fill=INK)
     pr = price(u.get('g'))
     d.text((x0, 345), pr, font=fit(d, pr, maxw, 56, 'ExtraBold'), fill=GOLD)
@@ -110,17 +143,17 @@ def main():
         shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True); os.makedirs(os.path.join(ROOT, d))
     seen = set()
     for u in units:
-        s = slug(u); short = s
+        short = slug(u)
         if short in seen: continue
         seen.add(short)
         og_image(u, os.path.join(ROOT, 'og', short + '.jpg'))
-        title = '%s · %s · %s' % (u.get('c', ''), pname(u.get('p', '')), price(u.get('g')))
+        title = '%s · %s · %s' % (pname(u.get('p', '')), disp(u), price(u.get('g')))
         desc = ' · '.join(x for x in [specs(u), 'Đang trống' if u.get('s') == 'Trống' else 'Sắp trống', 'Bấm để xem ảnh và thông tin căn'] if x)
         os.makedirs(os.path.join(ROOT, 'can', short), exist_ok=True)
         e = lambda x: html.escape(str(x), quote=True)
         open(os.path.join(ROOT, 'can', short, 'index.html'), 'w', encoding='utf-8').write(PAGE.format(
             title=e(title), desc=e(desc), img=e('%s/og/%s.jpg?v=%s' % (SITE, short, e(u.get('t', '')))),
-            url=e('%s/can/%s/' % (SITE, short)), slug=e('can-' + short), code=e(u.get('c', ''))))
+            url=e('%s/can/%s/' % (SITE, short)), slug=e('can-' + short), code=e(disp(u))))
     # ảnh xem trước cho trang chủ
     cover = {'p': '', 'c': 'Căn hộ cho thuê', 'g': None, 's': 'Trống'}
     W, H = 1200, 630
