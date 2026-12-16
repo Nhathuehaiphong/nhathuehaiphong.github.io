@@ -299,7 +299,7 @@ const pnGroup=pn=>pn.startsWith('1 ngủ')?'1 ngủ':pn.startsWith('2 ngủ')?'2
 const DK=p=>/SENTOSA|NEXT|GOLDEN/i.test(p);
 const TYPES=['Studio','1 ngủ','2 ngủ','3 ngủ','Dualkey','Chưa phân loại'];
 const fmtPrice=g=>g==null?'':(Number.isInteger(g)?g:String(g).replace('.',','));
-const isNew=u=>u.t&&(Date.now()-new Date(u.t+'T00:00:00+07:00'))<3*864e5;
+let NEW=new Map();const isNew=u=>NEW.has(u);/* 6 căn mới nhất (theo ngày thêm) luôn lên đầu trang */
 const tower=c=>{const m=c.match(/(CML|Lotus|Tulip|CT\d+)/i);return m?m[1]:''};
 
 /* ===== Ghép căn theo nhu cầu khách ===== */
@@ -447,9 +447,9 @@ function render(){
   const q=$('q').value.trim().toLowerCase(),so=$('sort').value;
   let list=units.filter(u=>(!fProj||u.p===fProj)&&(!fTw||towerOf(u)===fTw)&&(!fPn||pnGroup(u.pn)===fPn)&&(!q||(u.c+' '+pname(u.p)+' '+u.p).toLowerCase().includes(q)));
   const pv=u=>u.g==null?1e9:u.g;
-  const rank=u=>((u.im&&u.im.length)?0:3)+(u.gt?0:isNew(u)?1:2);
+  const rank=u=>isNew(u)?-1:((u.im&&u.im.length)?0:3)+(u.gt?0:2);
   const base=so==='p'?(a,b)=>pv(a)-pv(b):so==='pd'?(a,b)=>(b.g??-1)-(a.g??-1):(a,b)=>pname(a.p).localeCompare(pname(b.p))||pv(a)-pv(b);
-  list.sort((a,b)=>rank(a)-rank(b)||base(a,b));
+  list.sort((a,b)=>rank(a)-rank(b)||(isNew(a)&&isNew(b)?NEW.get(a)-NEW.get(b):0)||base(a,b));
   if(M){list=list.filter(u=>M.r.has(u));list.sort((a,b)=>M.r.get(b).s-M.r.get(a).s||pv(a)-pv(b))}
   drawBanner(list);
   $('count').innerHTML=`${_t('count',list.length)}${fProj?_t('at')+esc(pname(fProj)):''}${fTw?' · '+esc(fTw):''}${fPn?' · '+esc(typeL(fPn)):''}`;
@@ -589,6 +589,7 @@ $('proj').addEventListener('change',e=>{fProj=e.target.value;fPn='';fTw='';rende
 
 fetch('data.json').then(r=>r.json()).then(d=>{
   units=d.units||[];window.__units=units;
+  NEW=new Map(units.map((u,i)=>[u,i]).filter(([u])=>u.t).sort((x,y)=>y[0].t.localeCompare(x[0].t)||y[1]-x[1]).slice(0,6).map(([u],k)=>[u,k]));
   units.filter(u=>u.gt).sort((a,b)=>(a.g??99)-(b.g??99)).forEach((u,i)=>{if(i>=6)u.gt=false});
   const t=new Date(d.updated);
   const fmt=`${t.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}, ${t.toLocaleDateString('vi-VN')}`;
