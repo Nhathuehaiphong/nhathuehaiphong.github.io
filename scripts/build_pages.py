@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Tạo trang riêng cho từng căn (can/<mã>/index.html) và ảnh xem trước (og/<mã>.jpg)
+để khi dán link vào Zalo/Facebook hiện ảnh căn, mã căn và giá.
+Chạy lại mỗi khi data.json hoặc ảnh thay đổi:  python3 scripts/build_pages.py
+Cần Pillow và phông Montserrat (scripts/Montserrat.ttf)."""
+import json, os, re, sys, shutil, unicodedata, html
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = 'https://nhathuehaiphong.github.io'
+FONT = os.path.join(ROOT, 'scripts', 'Montserrat.ttf')
+NAMES = {}  # tên dự án đầy đủ, đọc từ index.html (const NAMES={...})
+
+def load_names():
+    s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    m = re.search(r"const NAMES=\{(.*?)\};", s, re.S)
+    if m:
+        for k, v in re.findall(r"['\"]?([\w\- ]+)['\"]?\s*:\s*['\"]([^'\"]+)['\"]", m.group(1)):
+            NAMES[k.strip()] = v
+
+def pname(p): return NAMES.get(p, p)
+
+def slug(u):
+    p, c = str(u.get('p', '')), str(u.get('c', ''))
+    base = c if c.lower().startswith(p.lower()) else p + '-' + c
+    t = unicodedata.normalize('NFD', base)
+    t = ''.join(ch for ch in t if unicodedata.category(ch) != 'Mn').replace('đ', 'd').replace('Đ', 'd').lower()
+    return re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', t))
+
+def price(g):
+    if g is None: return 'Giá: liên hệ'
+    return (('%g' % g).replace('.', ',')) + ' triệu/tháng'
+
+def specs(u):
+    a = [u.get('pn') or '']
+    if u.get('dt'): a.append(('%g' % u['dt']).replace('.', ',') + ' m²')
+    if u.get('wc'): a.append('%s WC' % u['wc'])
+    if u.get('h'): a.append('Hướng ' + u['h'])
+    return ' · '.join(x for x in a if x)
+
+def font(size, weight='Bold'):
+    f = ImageFont.truetype(FONT, size)
+    try: f.set_variation_by_name(weight)
+    except Exception: pass
+    return f
+
+GOLD, INK, MUTE, BG = (184, 134, 11), (17, 17, 17), (102, 102, 102), (250, 248, 243)
+
+def fit(draw, text, maxw, size, weight='Bold', minsize=28):
+    while size > minsize:
+        f = font(size, weight)
+        if draw.textlength(text, font=f) <= maxw: return f
+        size -= 2
+    return font(minsize, weight)
+
+def og_image(u, out):
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), BG)
+    d = ImageDraw.Draw(im)
+    photos = [os.path.join(ROOT, x) for x in (u.get('im') or []) if os.path.exists(os.path.join(ROOT, x))]
+    x0 = 64
+    if photos:
+        ph = ImageOps.fit(Image.open(photos[0]).convert('RGB'), (600, H), Image.LANCZOS)
+        im.paste(ph, (600, 0))
+        if len(photos) > 1:
+            d.rectangle([600 + 600 - 150, H - 64, 1200 - 24, H - 24], fill=(17, 17, 17))
+            d.text((1200 - 87, H - 44), '%d ảnh' % len(photos), font=font(24), fill=(255, 255, 255), anchor='mm')
+        maxw = 600 - x0 - 40
+    else:
+        maxw = W - 2 * x0
+    d.rectangle([x0, 64, x0 + 22, 86], fill=GOLD)
+    d.text((x0 + 36, 75), 'HẢI PHÒNG LIVING', font=font(26), fill=INK, anchor='lm')
+    d.line([x0, 120, x0 + maxw, 120], fill=INK, width=4)
+    d.text((x0, 150), pname(u.get('p', '')), font=fit(d, pname(u.get('p', '')), maxw, 34, 'SemiBold'), fill=MUTE)
+    code = str(u.get('c', ''))
+    d.text((x0, 200), code, font=fit(d, code, maxw, 92 if photos else 110, 'ExtraBold', 44), fill=INK)
+    pr = price(u.get('g'))
+    d.text((x0, 345), pr, font=fit(d, pr, maxw, 56, 'ExtraBold'), fill=GOLD)
+    sp = specs(u)
+    if sp: d.text((x0, 430), sp, font=fit(d, sp, maxw, 30, 'Medium', 20), fill=INK)
+    st = 'Đang trống – xem nhà ngay' if u.get('s') == 'Trống' else 'Sắp trống – đặt lịch xem sớm'
+    d.rectangle([x0, 520, x0 + 14, 534], fill=GOLD)
+    d.text((x0 + 28, 527), st, font=font(26, 'SemiBold'), fill=INK, anchor='lm')
+    im.save(out, 'JPEG', quality=82, optimize=True, progressive=True)
+
+PAGE = '''<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hải Phòng Living – Căn hộ cho thuê">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{img}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="{url}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{url}">
+<script>location.replace('/#{slug}')</script>
+<style>body{{margin:0;font:17px/1.5 system-ui,sans-serif;background:#faf8f3;color:#111;display:grid;place-items:center;min-height:100vh}}a{{color:#b8860b;font-weight:700}}img{{max-width:min(92vw,600px);display:block;margin:0 auto 16px}}</style>
+</head><body><main><img src="{img}" alt="{title}"><p style="text-align:center"><a href="/#{slug}">Xem ảnh và thông tin căn {code}</a></p></main></body></html>
+'''
+
+def main():
+    load_names()
+    data = json.load(open(os.path.join(ROOT, 'data.json'), encoding='utf-8'))
+    units = data.get('units', [])
+    for d in ('can', 'og'):
+        shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True); os.makedirs(os.path.join(ROOT, d))
+    seen = set()
+    for u in units:
+        s = slug(u); short = s
+        if short in seen: continue
+        seen.add(short)
+        og_image(u, os.path.join(ROOT, 'og', short + '.jpg'))
+        title = '%s · %s · %s' % (u.get('c', ''), pname(u.get('p', '')), price(u.get('g')))
+        desc = ' · '.join(x for x in [specs(u), 'Đang trống' if u.get('s') == 'Trống' else 'Sắp trống', 'Bấm để xem ảnh và thông tin căn'] if x)
+        os.makedirs(os.path.join(ROOT, 'can', short), exist_ok=True)
+        e = lambda x: html.escape(str(x), quote=True)
+        open(os.path.join(ROOT, 'can', short, 'index.html'), 'w', encoding='utf-8').write(PAGE.format(
+            title=e(title), desc=e(desc), img=e('%s/og/%s.jpg?v=%s' % (SITE, short, e(u.get('t', '')))),
+            url=e('%s/can/%s/' % (SITE, short)), slug=e('can-' + short), code=e(u.get('c', ''))))
+    # ảnh xem trước cho trang chủ
+    cover = {'p': '', 'c': 'Căn hộ cho thuê', 'g': None, 's': 'Trống'}
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(im)
+    d.rectangle([64, 64, 86, 86], fill=GOLD); d.text((100, 75), 'HẢI PHÒNG LIVING', font=font(28), fill=INK, anchor='lm')
+    d.line([64, 120, 1136, 120], fill=INK, width=4)
+    d.text((64, 170), 'Căn hộ cho thuê', font=font(96, 'ExtraBold'), fill=INK)
+    d.text((64, 300), 'Hải Phòng', font=font(96, 'ExtraBold'), fill=GOLD)
+    free = sum(1 for u in units if u.get('s') == 'Trống')
+    d.text((64, 470), '%d căn đang trống · %d dự án · cập nhật mỗi ngày' % (free, len({u.get('p') for u in units})), font=font(34, 'SemiBold'), fill=INK)
+    im.save(os.path.join(ROOT, 'og', 'trang-chu.jpg'), 'JPEG', quality=82, optimize=True, progressive=True)
+    print('Đã tạo', len(seen), 'trang căn')
+
+if __name__ == '__main__': main()

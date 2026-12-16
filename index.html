@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hải Phòng Living – Căn hộ cho thuê</title>
+<meta name="description" content="Căn hộ cho thuê tại Hải Phòng: Hoàng Huy Commerce, Water Front, Vinhomes Marina, Sentosa, The Minato… Ảnh thật, giá rõ ràng, cập nhật mỗi ngày.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hải Phòng Living – Căn hộ cho thuê">
+<meta property="og:title" content="Hải Phòng Living – Căn hộ cho thuê">
+<meta property="og:description" content="Căn hộ đang trống và sắp trống tại Hải Phòng, ảnh thật, giá rõ ràng, cập nhật mỗi ngày.">
+<meta property="og:image" content="https://nhathuehaiphong.github.io/og/trang-chu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://nhathuehaiphong.github.io/"><meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -447,6 +453,7 @@ function msg(u){
   const f=FIT[u.pn]||FIT[pnGroup(u.pn)];if(f)L.push('👨‍👩‍👧 '+f);
   L.push(LINE);
   L.push(u.s==='Trống'?'🟢 CĂN ĐANG TRỐNG – XEM NHÀ NGAY':'🟡 CĂN SẮP TRỐNG'+(ntD(u)?' TỪ '+ntD(u):'')+' – ĐẶT LỊCH XEM SỚM');
+  L.push(`📸 Xem ảnh & thông tin: ${unitUrl(u)}`);
   L.push(`📲 Liên hệ: ${myPhone()}`);
   return L.join('\n');
 }
@@ -480,7 +487,7 @@ function msgL(u){
   const L=[`${X.flag} ${head}`,`🏠 ${X.kind(n,plus,pn)}`,LINE,u.g!=null?X.price(u.g):X.ask];
   const sp=[u.dt?X.area(u.dt):'',u.wc?X.wc(u.wc):''].filter(Boolean);if(sp.length)L.push(sp.join('  ·  '));
   L.push(LINE,...X.perks);const fk=pn==='Studio'||pn==='Dualkey'?pn:n+(plus?'+':'');const f=X.fit[fk]||X.fit[n];if(f)L.push('👨‍👩‍👧 '+f);
-  L.push(LINE,u.s==='Trống'?X.now:X.soon,X.contact+myPhone());return L.join('\n');
+  L.push(LINE,u.s==='Trống'?X.now:X.soon,'📸 '+unitUrl(u),X.contact+myPhone());return L.join('\n');
 }
 
 function chips(el,items,cur,set){
@@ -647,6 +654,7 @@ ko:{more:'자세히 보기',title:'매물 상세',proj:'프로젝트',tw:'동',t
 zh:{more:'查看详情',title:'房源详情',proj:'项目',tw:'楼栋',type:'户型',area:'面积',wc:'卫生间',dir:'朝向',pos:'位置',st:'状态',free:'可入住日期',upd:'更新',zalo:'Zalo咨询',link:'复制房源链接',linkOk:'链接已复制',sim:'相似房源',noimg:'照片更新中',close:'关闭',prev:'上一张',next:'下一张',corner:'边角户',hot:'优惠价',nw:'新上',photo:'张',na:'更新中',note:'价格和空房情况可能变化，请联系发送链接给您的人确认。'}};
 const dt=k=>(DT[lang]&&DT[lang][k])||DT.vi[k];
 const ICO={eye:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',link:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',chat:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg>',phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17v3a2 2 0 0 1-2 2A19 19 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2l1 3-2 2a16 16 0 0 0 6 6l2-2 3 1a2 2 0 0 1 2 2z"/></svg>'};
+const unitUrl=u=>'https://nhathuehaiphong.github.io/can/'+slug(u).slice(4)+'/';
 const slug=u=>'can-'+((String(u.c).toLowerCase().startsWith(String(u.p).toLowerCase())?u.c:u.p+'-'+u.c)).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const fdate=s=>s&&s.length>=10?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
 let dcur=-1,dlastHash='';const dGuest=location.hash.startsWith('#can-');if(dGuest)document.body.classList.add('guest');
@@ -671,6 +679,7 @@ ${tags.length?`<div class="dtags">${tags.map(t=>`<span>${esc(t)}</span>`).join('
 ${simH}</div></div>
 <div class="dact">${(isCTV&&!dGuest)?`<button class="btn zalo wide" id="dshare">${IC.copy}${_t('bShare')}</button><button class="btn lead" id="dlead">${IC.user}${_t('bLead')}</button><button class="btn ghost" id="dcopy">${ICO.link}${esc(dt('link'))}</button>`:`<button class="btn zalo wide" id="dcopy">${ICO.link}${esc(dt('link'))}</button>`}</div>`;
   $('dbox').hidden=false;document.body.style.overflow='hidden';$('dsh').scrollTop=0;
+  window.gcEv&&gcEv((dGuest?'khach-xem/':'ctv-xem/')+slug(u),(dGuest?'Khách xem: ':'CTV xem: ')+pname(u.p)+' · '+u.c);
   const h='#'+slug(u);if(push&&location.hash!==h){dlastHash=h;try{history.pushState({d:i},'',h)}catch(e){location.hash=h}}
   wireD(im.length);setTimeout(()=>{try{$('dx').focus({preventScroll:true})}catch(e){}},30);
 }
@@ -684,14 +693,15 @@ function wireD(n){const tr=$('dtr');if(!tr||n<2)return;const go=k=>tr.scrollTo({
 $('dbox').addEventListener('click',async e=>{
   if(e.target.id==='dbox'||e.target.closest('#dx'))return closeD();
   const s=e.target.closest('.dsim button');if(s)return openD(+s.dataset.i);
-  if(e.target.closest('#dlink,#dcopy')){const u=units[dcur];const url=location.origin+location.pathname+'#'+slug(u);const ok=await copyText(url);toast(ok?dt('linkOk'):url);return}
+  if(e.target.closest('#dlink,#dcopy')){const u=units[dcur];window.gcEv&&gcEv('copy-link/'+slug(u),'Copy link căn: '+pname(u.p)+' · '+u.c);const url=unitUrl(u);const ok=await copyText(url);toast(ok?dt('linkOk'):url);return}
   if(e.target.closest('#dshare')){const i=dcur;closeD(false);const b=gridBtn(i,'share');if(b)b.click();return}
   if(e.target.closest('#dlead')){const i=dcur;closeD(false);const b=gridBtn(i,'lead-b');if(b)b.click();return}
 });
 document.addEventListener('keydown',e=>{if($('dbox').hidden)return;if(e.key==='Escape')closeD();if(e.key==='ArrowRight'&&$('dn'))$('dn').click();if(e.key==='ArrowLeft'&&$('dp'))$('dp').click()});
 $('grid').addEventListener('click',e=>{if(e.target.closest('.nav,.btn,.dots'))return;const hit=e.target.closest('.more,.car,.code');if(!hit)return;const a=hit.closest('article[data-i]');if(a)openD(+a.dataset.i)});
 const fromHash=()=>{const h=location.hash.slice(1);if(!h.startsWith('can-')){closeD(false);return}const i=units.findIndex(u=>slug(u)===h);if(i>=0)openD(i,false)};
-window.addEventListener('popstate',fromHash);window.addEventListener('hashchange',fromHash);
+window.addEventListener('popstate',fromHash);
+document.addEventListener('click',e=>{const b=e.target.closest('#grid .share,#grid .lead-b');if(!b)return;const u=units[+b.dataset.i];if(!u)return;const sh=b.classList.contains('share');window.gcEv&&gcEv((sh?'copy-tin/':'bao-khach/')+slug(u),(sh?'Copy tin + ảnh: ':'Báo có khách: ')+pname(u.p)+' · '+u.c)},true);window.addEventListener('hashchange',fromHash);
 
 fetch('data.json').then(r=>r.json()).then(d=>{
   units=d.units||[];window.__units=units;
@@ -944,7 +954,7 @@ let q={};
 const bar=document.createElement('div');bar.id='qf';bar.setAttribute('aria-label','Lọc nhanh');
 bar.innerHTML=QF.map(f=>f?`<button type="button" data-g="${f[0]}" data-k="${f[1]}" aria-pressed="false">${f[2]}</button>`:'<i class="sep"></i>').join('')+'<button type="button" class="clr" data-clr="1">Bỏ lọc</button>';
 const cnt=document.getElementById('count');cnt.parentNode.insertBefore(bar,cnt);
-bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.clr){q={}}else{const g=b.dataset.g,k=b.dataset.k;q[g]=q[g]===k?undefined:k}
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.clr){q={}}else{const g=b.dataset.g,k=b.dataset.k;q[g]=q[g]===k?undefined:k;if(q[g])window.gcEv&&gcEv('loc/'+k,'Lọc nhanh: '+b.textContent)}
  bar.querySelectorAll('button[data-g]').forEach(x=>x.setAttribute('aria-pressed',q[x.dataset.g]===x.dataset.k));post()});
 let lay='grid',busy=false;
 function cards(){return [...grid.querySelectorAll('article.card[data-i]')]}
@@ -963,5 +973,12 @@ window.__setLay=v=>{lay=v;document.body.classList.remove('lay-list','lay-photo',
 }
 </script>
 
+<script>
+/* Đếm lượt xem bằng GoatCounter (nhathuehaiphong.goatcounter.com): không dùng cookie, không lưu thông tin cá nhân */
+window.gcQ=[];window.gcEv=function(path,title){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:path,title:title||path,event:true})}else{window.gcQ.push([path,title])}}catch(e){}};
+window.goatcounter={path:function(p){return location.hash.startsWith('#can-')?'/khach-mo-link':p}};
+setTimeout(function f(){if(window.goatcounter&&window.goatcounter.count){(window.gcQ||[]).forEach(function(x){window.gcEv(x[0],x[1])});window.gcQ=[]}else setTimeout(f,800)},800);
+</script>
+<script data-goatcounter="https://nhathuehaiphong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
