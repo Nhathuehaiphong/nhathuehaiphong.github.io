@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hải Phòng Living – Căn hộ cho thuê</title>
+<meta name="robots" content="noindex">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#faf8f3;color:#111;font:17px/1.5 Montserrat,"Be Vietnam Pro",system-ui,sans-serif;text-align:center;padding:24px}a{color:#b8860b;font-weight:700}</style>
+</head><body>
+<main><p>Đang mở căn hộ…</p><p><a href="/">Xem tất cả căn hộ cho thuê</a></p></main>
+<script>
+/* Trang này hiện khi link không tồn tại (ví dụ link căn kiểu cũ có mã căn).
+   Nó tìm đúng căn trong data.json và chuyển sang link mới; không tìm thấy thì về trang chủ. */
+(function(){
+  var home=function(){location.replace('/')};
+  var m=location.pathname.match(/^\/can\/([^\/]+)\/?/);
+  if(!m){home();return}
+  var key=decodeURIComponent(m[1]).toLowerCase().replace(/^can-/,'');
+  var slugTxt=function(t){return String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};
+  var fnv=function(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
+  var oldSlug=function(u){var p=String(u.p),c=String(u.c);return slugTxt(c.toLowerCase().indexOf(p.toLowerCase())===0?c:p+'-'+c)};
+  fetch('/data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+    var us=(d&&d.units)||[];
+    for(var i=0;i<us.length;i++){var u=us[i],nw=slugTxt(u.p)+'-'+fnv(String(u.p)+'|'+String(u.c));
+      if(key===oldSlug(u)||key===nw){location.replace('/can/'+nw+'/');return}}
+    home();
+  }).catch(home);
+})();
+</script>
+</body></html>
