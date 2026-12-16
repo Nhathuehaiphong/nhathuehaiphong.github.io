@@ -268,7 +268,7 @@ main{padding-block:18px 40px}
 .dsim img,.dsim .ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--tint)}
 .dsim span{display:block;padding:6px 8px;font-size:13px}.dsim span b{display:block;font-size:14px}
 .dnote{font-size:13px;color:var(--mute);margin:0}
-.dspec{background:var(--paper)!important}.dspec div{box-shadow:0 0 0 .5px var(--line)}.dspec dd.na{font-weight:500;color:var(--mute);font-style:italic;font-size:14px}
+.dspec{background:var(--pg,var(--paper))!important}.dspec div{box-shadow:0 0 0 .5px var(--line)}.dspec dd.na{font-weight:500;color:var(--mute);font-style:italic;font-size:14px}
 .dtr{max-height:44vh!important}
 @media(min-width:760px){#dbox .sh{width:min(100%,1080px)}
  .dmain{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
@@ -399,7 +399,7 @@ function matchUnits(){
   return {c,r};
 }
 const critText=c=>{const a=[];
-  if(c.min!=null&&c.max!=null)a.push(`${fmtPrice(c.min)}–${fmtPrice(c.max)} tr`);else if(c.max!=null)a.push(`≤ ${fmtPrice(c.max)} tr`);else if(c.min!=null)a.push(`từ ${fmtPrice(c.min)} tr`);
+  if(c.min!=null&&c.max!=null)a.push(`${fmtPrice(c.min)}–${fmtPrice(c.max)} triệu`);else if(c.max!=null)a.push(`≤ ${fmtPrice(c.max)} triệu`);else if(c.min!=null)a.push(`từ ${fmtPrice(c.min)} triệu`);
   if(c.n)a.push(`${c.n} người`);if(c.br!=null)a.push(c.br?`từ ${c.br} ngủ`:'studio trở lên');
   a.push({now:'vào ở ngay',soon:'vào trong 2–4 tuần',flex:'thời gian linh hoạt'}[c.inn]);
   if(c.len)a.push('thuê '+c.len);if(c.p)a.push(pname(c.p));if(c.goc)a.push('căn góc');return a.join(' · ')};
@@ -659,7 +659,7 @@ function openD(i,push=true){const u=units[i];if(!u)return;dcur=i;
   const tags=[u.gt?dt('hot'):'',isNew(u)?dt('nw'):'',u.goc?dt('corner'):'',im.length?im.length+' '+dt('photo'):''].filter(Boolean);
   const gal=im.length?`<div class="dgal"><div class="dtr" id="dtr">${im.map((x,k)=>`<img src="${esc(x)}" alt="Ảnh ${k+1} căn ${esc(u.c)}" ${k>1?'loading="lazy"':''}>`).join('')}</div>${im.length>1?`<button class="nav p" id="dp" aria-label="${esc(dt('prev'))}">‹</button><button class="nav n" id="dn" aria-label="${esc(dt('next'))}">›</button>`:''}<span class="dcnt" id="dcnt">1/${im.length}</span></div>${im.length>1?`<div class="dth" id="dth">${im.map((x,k)=>`<button data-k="${k}" aria-current="${k===0}" aria-label="Ảnh ${k+1}"><img src="${esc(x)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}`:`<div class="dgal"><div class="dnoimg">${esc(dt('noimg'))}</div></div>`;
   const pv=u.g;const sim=units.map((x,k)=>[x,k]).filter(([x,k])=>k!==i&&x.p===u.p&&(pv==null||x.g==null||Math.abs(x.g-pv)<=3)).sort((a,b)=>((b[0].im||[]).length?1:0)-((a[0].im||[]).length?1:0)||Math.abs((a[0].g??pv??0)-(pv??0))-Math.abs((b[0].g??pv??0)-(pv??0))).slice(0,8);
-  const simH=sim.length?`<section class="dsim"><h3>${esc(dt('sim'))}</h3><div class="row2">${sim.map(([x,k])=>`<button data-i="${k}">${(x.im&&x.im[0])?`<img src="${esc(x.im[0])}" alt="" loading="lazy">`:'<div class="ph"></div>'}<span><b>${esc(x.c)}</b>${x.g!=null?esc(x.g)+' tr':esc(_t('priceNa'))}${x.pn?' · '+esc(pnL(x.pn)):''}</span></button>`).join('')}</div></section>`:'';
+  const simH=sim.length?`<section class="dsim"><h3>${esc(dt('sim'))}</h3><div class="row2">${sim.map(([x,k])=>`<button data-i="${k}">${(x.im&&x.im[0])?`<img src="${esc(x.im[0])}" alt="" loading="lazy">`:'<div class="ph"></div>'}<span><b>${esc(x.c)}</b>${x.g!=null?esc(x.g)+' triệu':esc(_t('priceNa'))}${x.pn?' · '+esc(pnL(x.pn)):''}</span></button>`).join('')}</div></section>`:'';
   $('dsh').innerHTML=`<div class="dtop"><button id="dx" aria-label="${esc(dt('close'))}">×</button><b id="dtitle">${esc(pname(u.p))} · ${esc(u.c)}</b><button id="dlink" aria-label="${esc(dt('link'))}" title="${esc(dt('link'))}">🔗</button></div>
 <div class="dmain"><div class="dleft">${gal}</div>
 <div class="dbody"><div class="dhd"><span class="pj">${esc(pname(u.p))}</span><span class="st ${u.s==='Trống'?'ok':'soon'}">${esc(stL(u.s))}${ntD(u)?' · '+ntD(u):''}</span></div>
