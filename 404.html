@@ -17,12 +17,14 @@
   var slugTxt=function(t){return String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};
   var fnv=function(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
   var oldSlug=function(u){var p=String(u.p),c=String(u.c);return slugTxt(c.toLowerCase().indexOf(p.toLowerCase())===0?c:p+'-'+c)};
-  fetch('/data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  fetch('/moved.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(mv){
+    if(mv&&mv[key]){location.replace('/can/'+mv[key]+'/');return}
+    return fetch('/data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
     var us=(d&&d.units)||[];
     for(var i=0;i<us.length;i++){var u=us[i],nw=slugTxt(u.p)+'-'+fnv(String(u.p)+'|'+String(u.c));
       if(key===oldSlug(u)||key===nw){location.replace('/can/'+nw+'/');return}}
     home();
-  }).catch(home);
+  });}).catch(home);
 })();
 </script>
 </body></html>
