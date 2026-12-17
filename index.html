@@ -896,10 +896,12 @@ window.addEventListener('hashchange',fromHash2);
 
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   units=d.units||[];units.forEach(u=>{if(u.im)u.im=u.im.map(x=>x+'?v=a1')});
-  /* Quy tắc kho (17/12): căn Sắp trống chỉ hiện khi ngày trống trong 15 ngày tới; tin cũ hơn 1 tháng gắn nhãn Cần xác minh */
+  /* Quy tắc kho: căn Sắp trống chỉ hiện khi ngày trống trong 15 ngày tới */
   const T0=new Date((d.updated||'').slice(0,10)||Date.now()),DAY=864e5,dd=s=>s?Math.round((new Date(s)-T0)/DAY):null;
   units=units.filter(u=>u.s==='Trống'||!u.nt||dd(u.nt)<=15);
-  units.forEach(u=>{const a=dd(u.nd||u.t);u.xm=(a!=null&&a<-30)?'old':(u.s!=='Trống'&&!u.nt)?'nodate':''});
+  /* Mốc 1 tháng tính từ NGÀY CĂN TRỐNG (nt; căn đang trống thì ngày báo trống nd, thiếu thì t): quá 1 tháng mà chưa cho thuê thì Cần xác minh */
+  const plus1m=x=>{const d0=new Date(x);d0.setMonth(d0.getMonth()+1);return d0};
+  units.forEach(u=>{const base=u.nt||u.nd||u.t;u.xm=(u.s!=='Trống'&&!u.nt)?'nodate':(base&&T0>plus1m(base))?'old':''});
   window.__units=units;
   NEW=new Map(units.map((u,i)=>[u,i]).filter(([u])=>u.t).sort((x,y)=>y[0].t.localeCompare(x[0].t)||y[1]-x[1]).slice(0,6).map(([u],k)=>[u,k]));
   units.filter(u=>u.gt).sort((a,b)=>(a.g??99)-(b.g??99)).forEach((u,i)=>{if(i>=6)u.gt=false});
