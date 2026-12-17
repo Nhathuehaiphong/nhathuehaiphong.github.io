@@ -29,7 +29,7 @@ button,input,select{font:inherit;color:inherit}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
-<style>.btn svg{flex-shrink:0}.btn .bi{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center}.btn .bi svg{width:15px!important;height:15px!important;fill:none;stroke:#fff;stroke-width:2.2}.btn .bi-g{background:var(--acc,#b8860b)}.btn .bi-b{background:#1877f2}.btn .bi-b svg circle{fill:#fff}</style>
+<style>.btn svg{flex-shrink:0}.btn .bi{flex:0 0 28px;width:28px;min-width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.btn .bi svg{width:15px!important;height:15px!important;fill:none;stroke:#fff;stroke-width:2.2}.btn .bi-g{background:var(--acc,#b8860b)}.btn .bi-b{background:#1877f2}.btn .bi-b svg circle{fill:#fff}</style>
 </head>
 <body>
 <style>
@@ -400,7 +400,7 @@ function applyUI(){document.documentElement.lang=lang;document.querySelectorAll(
   const so=$('sort');if(so){so.options[0].text=_t('so0');so.options[1].text=_t('so1');so.options[2].text=_t('so2');so.options[3].text=_t('so3')}
   const ub=$('ui-lang');if(ub)ub.innerHTML=LANGS.map(([v,l])=>`<button class="chip" title="${l}" data-v="${v}" aria-pressed="${v===lang}"><span class="fl">${FLAG[v]}</span><span class="ln">${l}</span></button>`).join('')}
 
-const IC={img:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',send:'<span class="bi bi-b" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 13.4l7.2 4.2M15.6 6.4l-7.2 4.2"/></svg></span>',user:'<span class="bi bi-g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>',copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>'};
+const IC={img:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',send:'<span class="bi bi-b" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 13.4l7.2 4.2M15.6 6.4l-7.2 4.2"/></svg></span>',user:'<span class="bi bi-g" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>',copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>'};
 let units=[],fProj='',fPn='',fTw='';
 const towerOf=u=>{const c=(u.c||''),P=(u.p||'').toUpperCase();if(P.includes('HHCM')){if(/tulip/i.test(c))return'Tulip';if(/cml|camellia/i.test(c))return'Camellia';if(/lotus/i.test(c))return'Lotus';return''}if(P.includes('MINATO')){const m=c.match(/CT\s*([12])/i);return m?'CT'+m[1]:''}if(P.includes('LAKE')){const m=c.trim().match(/^([AB])\b|^([AB])\d|\b([AB])$/i);const t=m&&(m[1]||m[2]||m[3]);return t?'Tháp '+t.toUpperCase():''}return''};
 const FLW={vi:f=>'Tầng '+f,en:f=>'Floor '+f,ja:f=>f+'階',ko:f=>f+'층',zh:f=>f+'楼'};
@@ -722,7 +722,7 @@ const ICO={eye:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 1
 const unitUrl=u=>'https://nhathuehaiphong.github.io/can/'+slug(u).slice(4)+'/';
 const slug=u=>'can-'+slugTxt(u.p)+'-'+fnv(String(u.p)+'|'+String(u.c));
 const fdate=s=>s&&s.length>=10?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
-let dcur=-1,dlastHash='';const dGuest=/^#(can-|ss-|du-an-)/.test(location.hash);if(dGuest)document.body.classList.add('guest');
+let dcur=-1,dlastHash='';const dGuest=/^#(can-|ss-|du-an-)/.test(location.hash)&&!(()=>{try{return sessionStorage.getItem('ctvTab')}catch(e){}})();if(dGuest)document.body.classList.add('guest');else try{sessionStorage.setItem('ctvTab','1')}catch(e){}
 function gridBtn(i,cls){let b=document.querySelector(`#grid .${cls}[data-i="${i}"]`);if(!b){fProj='';fTw='';fPn='';M=null;$('q').value='';render();b=document.querySelector(`#grid .${cls}[data-i="${i}"]`)}return b}
 function openD(i,push=true){const u=units[i];if(!u)return;dcur=i;
   const im=u.im||[],tw=towerOf(u);
@@ -1161,7 +1161,7 @@ window.__setLay=v=>{lay=v;document.body.classList.remove('lay-list','lay-photo',
 <script>
 /* Đếm lượt xem bằng GoatCounter (nhathuehaiphong.goatcounter.com): không dùng cookie, không lưu thông tin cá nhân */
 window.gcQ=[];window.gcEv=function(path,title){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:path,title:title||path,event:true})}else{window.gcQ.push([path,title])}}catch(e){}};
-window.goatcounter={path:function(p){return location.hash.startsWith('#can-')?'/khach-mo-link':p}};
+window.goatcounter={path:function(p){return location.hash.startsWith('#can-')&&document.body.classList.contains('guest')?'/khach-mo-link':p}};
 setTimeout(function f(){if(window.goatcounter&&window.goatcounter.count){(window.gcQ||[]).forEach(function(x){window.gcEv(x[0],x[1])});window.gcQ=[]}else setTimeout(f,800)},800);
 </script>
 <script data-goatcounter="https://nhathuehaiphong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
