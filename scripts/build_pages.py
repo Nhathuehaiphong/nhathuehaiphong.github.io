@@ -3,7 +3,7 @@
 để khi dán link vào Zalo/Facebook hiện ảnh căn, mã căn và giá.
 Chạy lại mỗi khi data.json hoặc ảnh thay đổi:  python3 scripts/build_pages.py
 Cần Pillow và phông Montserrat (scripts/Montserrat.ttf)."""
-import json, os, re, sys, shutil, unicodedata, html
+import json, os, re, sys, shutil, unicodedata, html, hashlib
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -139,14 +139,29 @@ def main():
     load_names()
     data = json.load(open(os.path.join(ROOT, 'data.json'), encoding='utf-8'))
     units = data.get('units', [])
-    for d in ('can', 'og'):
-        shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True); os.makedirs(os.path.join(ROOT, d))
+    # Chỉ vẽ lại ảnh của căn có thông tin hoặc ảnh thay đổi (ghi dấu trong og/manifest.json),
+    # để chạy lại nhiều lần không tạo ra thay đổi thừa.
+    os.makedirs(os.path.join(ROOT, 'og'), exist_ok=True)
+    mpath = os.path.join(ROOT, 'og', 'manifest.json')
+    try: old = json.load(open(mpath, encoding='utf-8'))
+    except Exception: old = {}
+    new = {}
+    shutil.rmtree(os.path.join(ROOT, 'can'), ignore_errors=True); os.makedirs(os.path.join(ROOT, 'can'))
     seen = set()
     for u in units:
         short = slug(u)
         if short in seen: continue
         seen.add(short)
-        og_image(u, os.path.join(ROOT, 'og', short + '.jpg'))
+        h = hashlib.sha1()
+        h.update(json.dumps([u.get(k) for k in ('p', 'c', 'g', 's', 'pn', 'dt', 'wc', 'h')], ensure_ascii=False).encode())
+        for x in (u.get('im') or [])[:1]:
+            fp = os.path.join(ROOT, x)
+            if os.path.exists(fp): h.update(open(fp, 'rb').read())
+        h.update(str(len(u.get('im') or [])).encode()); sig = h.hexdigest()
+        new[short] = sig
+        out = os.path.join(ROOT, 'og', short + '.jpg')
+        if old.get(short) != sig or not os.path.exists(out):
+            og_image(u, out)
         title = '%s · %s · %s' % (pname(u.get('p', '')), disp(u), price(u.get('g')))
         desc = ' · '.join(x for x in [specs(u), 'Đang trống' if u.get('s') == 'Trống' else 'Sắp trống', 'Bấm để xem ảnh và thông tin căn'] if x)
         os.makedirs(os.path.join(ROOT, 'can', short), exist_ok=True)
@@ -164,7 +179,14 @@ def main():
     d.text((64, 300), 'Hải Phòng', font=font(96, 'ExtraBold'), fill=GOLD)
     free = sum(1 for u in units if u.get('s') == 'Trống')
     d.text((64, 470), '%d căn đang trống · %d dự án · cập nhật mỗi ngày' % (free, len({u.get('p') for u in units})), font=font(34, 'SemiBold'), fill=INK)
-    im.save(os.path.join(ROOT, 'og', 'trang-chu.jpg'), 'JPEG', quality=82, optimize=True, progressive=True)
+    key = 'trang-chu:%d:%d' % (free, len({u.get('p') for u in units}))
+    new['__trang-chu'] = key
+    if old.get('__trang-chu') != key or not os.path.exists(os.path.join(ROOT, 'og', 'trang-chu.jpg')):
+        im.save(os.path.join(ROOT, 'og', 'trang-chu.jpg'), 'JPEG', quality=82, optimize=True, progressive=True)
+    for f in os.listdir(os.path.join(ROOT, 'og')):  # xóa ảnh của căn đã gỡ khỏi web
+        if f.endswith('.jpg') and f != 'trang-chu.jpg' and f[:-4] not in new:
+            os.remove(os.path.join(ROOT, 'og', f))
+    json.dump(new, open(mpath, 'w', encoding='utf-8'), indent=0, sort_keys=True)
     print('Đã tạo', len(seen), 'trang căn')
 
 if __name__ == '__main__': main()
