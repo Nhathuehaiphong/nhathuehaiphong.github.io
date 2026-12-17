@@ -29,6 +29,7 @@ button,input,select{font:inherit;color:inherit}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
+<style>.btn svg{flex-shrink:0}.btn .bi{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center}.btn .bi svg{width:15px!important;height:15px!important;fill:none;stroke:#fff;stroke-width:2.2}.btn .bi-g{background:var(--acc,#b8860b)}.btn .bi-b{background:#1877f2}.btn .bi-b svg circle{fill:#fff}</style>
 </head>
 <body>
 <style>
@@ -399,7 +400,7 @@ function applyUI(){document.documentElement.lang=lang;document.querySelectorAll(
   const so=$('sort');if(so){so.options[0].text=_t('so0');so.options[1].text=_t('so1');so.options[2].text=_t('so2');so.options[3].text=_t('so3')}
   const ub=$('ui-lang');if(ub)ub.innerHTML=LANGS.map(([v,l])=>`<button class="chip" title="${l}" data-v="${v}" aria-pressed="${v===lang}"><span class="fl">${FLAG[v]}</span><span class="ln">${l}</span></button>`).join('')}
 
-const IC={img:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',send:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',user:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>'};
+const IC={img:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',send:'<span class="bi bi-b" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 13.4l7.2 4.2M15.6 6.4l-7.2 4.2"/></svg></span>',user:'<span class="bi bi-g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>',copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>'};
 let units=[],fProj='',fPn='',fTw='';
 const towerOf=u=>{const c=(u.c||''),P=(u.p||'').toUpperCase();if(P.includes('HHCM')){if(/tulip/i.test(c))return'Tulip';if(/cml|camellia/i.test(c))return'Camellia';if(/lotus/i.test(c))return'Lotus';return''}if(P.includes('MINATO')){const m=c.match(/CT\s*([12])/i);return m?'CT'+m[1]:''}if(P.includes('LAKE')){const m=c.trim().match(/^([AB])\b|^([AB])\d|\b([AB])$/i);const t=m&&(m[1]||m[2]||m[3]);return t?'Tháp '+t.toUpperCase():''}return''};
 const FLW={vi:f=>'Tầng '+f,en:f=>'Floor '+f,ja:f=>f+'階',ko:f=>f+'층',zh:f=>f+'楼'};
