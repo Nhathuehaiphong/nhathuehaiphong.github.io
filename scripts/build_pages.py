@@ -135,6 +135,63 @@ PAGE = '''<!DOCTYPE html>
 </head><body><main><img src="{img}" alt="{title}"><p style="text-align:center"><a href="/#{slug}">Xem ảnh và thông tin căn {code}</a></p></main></body></html>
 '''
 
+def proj_image(p, us, out):
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(im)
+    photos = [os.path.join(ROOT, u['im'][0]) for u in us if u.get('im') and os.path.exists(os.path.join(ROOT, u['im'][0]))][:2]
+    x0, maxw = 64, W - 128
+    if photos:
+        maxw = 600 - x0 - 40
+        if len(photos) == 1:
+            im.paste(ImageOps.fit(Image.open(photos[0]).convert('RGB'), (600, H), Image.LANCZOS), (600, 0))
+        else:
+            for k, ph in enumerate(photos):
+                im.paste(ImageOps.fit(Image.open(ph).convert('RGB'), (600, H // 2 - 2), Image.LANCZOS), (600, k * (H // 2 + 2)))
+    d.rectangle([x0, 64, x0 + 22, 86], fill=GOLD)
+    d.text((x0 + 36, 75), 'HẢI PHÒNG LIVING', font=font(26), fill=INK, anchor='lm')
+    d.line([x0, 120, x0 + maxw, 120], fill=INK, width=4)
+    d.text((x0, 150), 'Căn hộ cho thuê tại', font=font(34, 'SemiBold'), fill=MUTE)
+    nm = pname(p)
+    d.text((x0, 200), nm, font=fit(d, nm, maxw, 84, 'ExtraBold', 40), fill=INK)
+    free = sum(1 for u in us if u.get('s') == 'Trống')
+    gs = [u['g'] for u in us if u.get('g') is not None]
+    line1 = '%d căn đang trống' % free if free else '%d căn sắp trống' % len(us)
+    d.text((x0, 330), line1, font=fit(d, line1, maxw, 52, 'ExtraBold'), fill=GOLD)
+    if gs:
+        line2 = 'Giá từ ' + ('%g' % min(gs)).replace('.', ',') + ' triệu/tháng'
+        d.text((x0, 410), line2, font=fit(d, line2, maxw, 36, 'SemiBold', 22), fill=INK)
+    pns = sorted({u.get('pn') for u in us if u.get('pn')})
+    if pns:
+        l3 = ' · '.join(pns)
+        d.text((x0, 470), l3, font=fit(d, l3, maxw, 28, 'Medium', 18), fill=INK)
+    d.rectangle([x0, 540, x0 + 14, 554], fill=GOLD)
+    d.text((x0 + 28, 547), 'Bấm để xem ảnh từng căn', font=font(26, 'SemiBold'), fill=INK, anchor='lm')
+    im.save(out, 'JPEG', quality=82, optimize=True, progressive=True)
+
+PPAGE = PAGE.replace("Xem ảnh và thông tin căn {code}", "Xem các căn tại {code}")
+
+def build_projects(units, old, new):
+    shutil.rmtree(os.path.join(ROOT, 'du-an'), ignore_errors=True); os.makedirs(os.path.join(ROOT, 'du-an'))
+    groups = {}
+    for u in units: groups.setdefault(u.get('p', ''), []).append(u)
+    e = lambda x: html.escape(str(x), quote=True)
+    for p, us in groups.items():
+        if not p: continue
+        sp = slugtxt(p); key = 'du-an-' + sp
+        free = sum(1 for u in us if u.get('s') == 'Trống')
+        gs = [u['g'] for u in us if u.get('g') is not None]
+        h = hashlib.sha1(json.dumps([[u.get(k) for k in ('c', 'g', 's', 'pn')] + (u.get('im') or [])[:1] for u in us], ensure_ascii=False).encode()).hexdigest()
+        new[key] = h
+        out = os.path.join(ROOT, 'og', key + '.jpg')
+        if old.get(key) != h or not os.path.exists(out): proj_image(p, us, out)
+        title = 'Căn hộ cho thuê %s · %s' % (pname(p), ('%d căn đang trống' % free) if free else ('%d căn sắp trống' % len(us)))
+        desc = ' · '.join(x for x in [('Giá từ ' + ('%g' % min(gs)).replace('.', ',') + ' triệu/tháng') if gs else '', ', '.join(sorted({u.get('pn') for u in us if u.get('pn')})), 'Bấm để xem ảnh từng căn'] if x)
+        os.makedirs(os.path.join(ROOT, 'du-an', sp), exist_ok=True)
+        open(os.path.join(ROOT, 'du-an', sp, 'index.html'), 'w', encoding='utf-8').write(PPAGE.format(
+            title=e(title), desc=e(desc), img=e('%s/og/%s.jpg?v=%s' % (SITE, key, h[:8])),
+            url=e('%s/du-an/%s/' % (SITE, sp)), slug=e(key), code=e(pname(p))))
+    return len(groups)
+
 def main():
     load_names()
     data = json.load(open(os.path.join(ROOT, 'data.json'), encoding='utf-8'))
@@ -169,6 +226,7 @@ def main():
         open(os.path.join(ROOT, 'can', short, 'index.html'), 'w', encoding='utf-8').write(PAGE.format(
             title=e(title), desc=e(desc), img=e('%s/og/%s.jpg?v=%s' % (SITE, short, e(u.get('t', '')))),
             url=e('%s/can/%s/' % (SITE, short)), slug=e('can-' + short), code=e(disp(u))))
+    np_ = build_projects(units, old, new)
     # ảnh xem trước cho trang chủ
     cover = {'p': '', 'c': 'Căn hộ cho thuê', 'g': None, 's': 'Trống'}
     W, H = 1200, 630
@@ -187,6 +245,6 @@ def main():
         if f.endswith('.jpg') and f != 'trang-chu.jpg' and f[:-4] not in new:
             os.remove(os.path.join(ROOT, 'og', f))
     json.dump(new, open(mpath, 'w', encoding='utf-8'), indent=0, sort_keys=True)
-    print('Đã tạo', len(seen), 'trang căn')
+    print('Đã tạo', len(seen), 'trang căn,', np_, 'trang dự án')
 
 if __name__ == '__main__': main()

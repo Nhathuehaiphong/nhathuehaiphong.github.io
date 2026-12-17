@@ -288,6 +288,47 @@ main{padding-block:18px 40px}
 
 </style>
 <div id="dbox" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle"><div class="sh" id="dsh"></div></div>
+<style>
+/* ===== Tạo bài đăng · So sánh căn · Bản tin căn mới ===== */
+#xbox{position:fixed;inset:0;z-index:26;background:rgba(5,15,30,.6);display:flex;align-items:flex-end;justify-content:center}
+#xbox[hidden]{display:none!important}
+#xbox .xs{background:var(--pg,#fff);color:var(--ink,#111);width:min(100%,760px);max-height:92vh;overflow:auto;border-radius:10px 10px 0 0;padding:0 0 14px}
+@media(min-width:760px){#xbox{align-items:center;padding:20px}#xbox .xs{border-radius:10px}}
+.xtop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--pg,#fff);border-bottom:1px solid var(--line,#ddd)}
+.xtop h3{flex:1;margin:0;font-size:calc(17px*var(--s,1))}
+.xtop button{min-height:44px;padding:0 14px;border:0;background:#111;color:#fff;font:700 14px/1 inherit;cursor:pointer;border-radius:2px}
+.xb{padding:14px 16px;display:grid;gap:12px}
+.xb .tabs{display:flex;gap:6px;flex-wrap:wrap}
+.xb .tabs button{min-height:40px;padding:0 12px;border:1px solid #111;background:transparent;color:#111;font:600 14px/1 inherit;cursor:pointer}
+.xb .tabs button[aria-pressed=true]{background:#111;color:#fff}
+.xb textarea{width:100%;min-height:260px;font:calc(15px*var(--s,1))/1.55 inherit;padding:12px;border:1px solid var(--line,#ccc);background:#fff;color:#111;resize:vertical}
+.xb .go{min-height:50px;border:0;background:var(--acc,#b8860b);color:#fff;font:700 calc(15px*var(--s,1))/1 inherit;cursor:pointer}
+.xb .go.alt{background:transparent;border:2px solid #111;color:#111}
+.xb .hint{margin:0;font-size:13px;color:var(--mute,#666)}
+/* nút chọn so sánh trên thẻ căn */
+.cmpk{position:absolute;left:10px;bottom:10px;z-index:3;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;background:rgba(255,255,255,.92);color:#111;font:600 13px/1 inherit;border:1px solid #111;cursor:pointer}
+.cmpk[aria-pressed=true]{background:var(--acc,#b8860b);border-color:var(--acc,#b8860b);color:#fff}
+.cmpk i{width:14px;height:14px;border:2px solid currentColor;display:inline-grid;place-items:center;font-style:normal;font-size:10px}
+.card .car{position:relative}
+#cbar{position:fixed;left:12px;right:12px;bottom:12px;margin:0 auto;width:fit-content;white-space:nowrap;z-index:24;display:flex;align-items:center;gap:10px;background:#111;color:#fff;padding:8px 8px 8px 16px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);font:600 15px/1.2 inherit;max-width:calc(100vw - 24px)}
+#cbar[hidden]{display:none}
+#cbar span{flex:1}#cbar button{min-height:44px;padding:0 14px;white-space:nowrap;border:0;font:700 14px/1 inherit;cursor:pointer}
+#cbar .go{background:var(--acc,#b8860b);color:#fff}#cbar .clr{background:transparent;color:#fff;text-decoration:underline}
+.ctab{width:100%;border-collapse:collapse;font-size:calc(14.5px*var(--s,1))}
+.ctab th,.ctab td{border-bottom:1px solid var(--line,#ddd);padding:9px 8px;text-align:left;vertical-align:top}
+.ctab th{width:24%;color:var(--mute,#666);font-weight:600}
+.ctab td b{font-size:calc(18px*var(--s,1))}
+.ctab img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#eee}
+.ctab .best{color:var(--acc,#b8860b);font-weight:700}
+.ctab button.op{min-height:40px;width:100%;border:1px solid #111;background:transparent;font:600 13px/1.2 inherit;cursor:pointer;color:#111}
+.cwrap{overflow-x:auto}
+/* thanh công cụ CTV dưới bộ lọc */
+#ctvtools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#ctvtools button{min-height:42px;padding:0 14px;border:1px solid #111;background:transparent;color:#111;font:600 calc(14px*var(--s,1))/1 inherit;cursor:pointer}
+body.guest #ctvtools{display:none!important}
+</style>
+<div id="xbox" hidden role="dialog" aria-modal="true" aria-labelledby="xtitle"><div class="xs"><div class="xtop"><h3 id="xtitle"></h3><button type="button" id="xclose">‹ Quay lại</button></div><div class="xb" id="xbody"></div></div></div>
+<div id="cbar" hidden><span id="ctxt"></span><button type="button" class="go" id="cgo">So sánh</button><button type="button" class="clr" id="cclr">Bỏ chọn</button></div>
 <script>
 {
 const NAMES={HHCM:'Hoàng Huy Commerce',WF:'Water Front','VIN MARINA':'Vinhomes Marina',MINATO:'The Minato Residence',SENTOSA:'Sentosa','LÔ 22 LHP':'Lê Hồng Phong',NEXTSIDE:'Nextside Garden','GOLDEN CROWN':'Golden Crown'};
@@ -670,7 +711,7 @@ const ICO={eye:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 1
 const unitUrl=u=>'https://nhathuehaiphong.github.io/can/'+slug(u).slice(4)+'/';
 const slug=u=>'can-'+slugTxt(u.p)+'-'+fnv(String(u.p)+'|'+String(u.c));
 const fdate=s=>s&&s.length>=10?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
-let dcur=-1,dlastHash='';const dGuest=location.hash.startsWith('#can-');if(dGuest)document.body.classList.add('guest');
+let dcur=-1,dlastHash='';const dGuest=/^#(can-|ss-|du-an-)/.test(location.hash);if(dGuest)document.body.classList.add('guest');
 function gridBtn(i,cls){let b=document.querySelector(`#grid .${cls}[data-i="${i}"]`);if(!b){fProj='';fTw='';fPn='';M=null;$('q').value='';render();b=document.querySelector(`#grid .${cls}[data-i="${i}"]`)}return b}
 function openD(i,push=true){const u=units[i];if(!u)return;dcur=i;
   const im=u.im||[],tw=towerOf(u);
@@ -717,6 +758,94 @@ const fromHash=()=>{const h=location.hash.slice(1);if(!h.startsWith('can-')){clo
 window.addEventListener('popstate',fromHash);
 document.addEventListener('click',e=>{const b=e.target.closest('#grid .share,#grid .lead-b');if(!b)return;const u=units[+b.dataset.i];if(!u)return;const sh=b.classList.contains('share');window.gcEv&&gcEv((sh?'copy-tin/':'bao-khach/')+slug(u),(sh?'Copy tin + ảnh: ':'Báo có khách: ')+pname(u.p)+' · '+u.c)},true);window.addEventListener('hashchange',fromHash);
 
+/* ===== Tạo bài đăng · So sánh căn · Bản tin căn mới · Link dự án ===== */
+const SURL='https://nhathuehaiphong.github.io';
+const tagOf=t=>'#'+slugTxt(t).replace(/-/g,'');
+const projUrl=p=>SURL+'/du-an/'+slugTxt(p)+'/';
+const stTxt=u=>u.s==='Trống'?'Trống – xem nhà ngay':('Sắp trống'+(u.nt?' từ '+u.nt.slice(8,10)+'/'+u.nt.slice(5,7):''));
+const priceTxt=u=>u.g!=null?fmtPrice(u.g)+' triệu/tháng':'Giá: liên hệ';
+const areaTxt=u=>u.dt?String(u.dt).replace('.',',')+' m²':'';
+function xOpen(title,html){$('xtitle').textContent=title;$('xbody').innerHTML=html;$('xbox').hidden=false;document.body.style.overflow='hidden';$('xbody').scrollTop=0}
+function xClose(){$('xbox').hidden=true;if($('dbox').hidden)document.body.style.overflow=''}
+$('xclose').addEventListener('click',xClose);
+$('xbox').addEventListener('click',e=>{if(e.target.id==='xbox')xClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('xbox').hidden){e.stopImmediatePropagation();xClose()}},true);
+
+/* --- 1. Tạo bài đăng --- */
+function postText(u,kind){
+  const ph=myPhone(),pn=u.pn||'Căn hộ',url=unitUrl(u),pj=pname(u.p),ds=disp(u);
+  const spec=[u.pn?'🛏️ '+u.pn:'',areaTxt(u)?'📐 '+areaTxt(u):'',u.wc?'🚿 '+u.wc+' WC':'',u.h?'🧭 Hướng '+u.h:''].filter(Boolean).join(' · ');
+  const tags=['#chothuecanho','#canhohaiphong',tagOf(pj),u.pn?tagOf(u.pn):''].filter(Boolean).join(' ');
+  if(kind==='zalo')return [`🏙️ ${pj} · ${ds}${u.pn?' – '+u.pn:''}`,`💰 ${priceTxt(u)} · ${u.s==='Trống'?'Trống':'Sắp trống'}`,`📸 Xem ảnh: ${url}`,ph?`📲 ${ph}`:''].filter(Boolean).join('\n');
+  if(kind==='khach')return `Dạ em gửi anh/chị căn ${pn.toLowerCase()==='căn hộ'?'hộ':pn} tại ${pj} (${ds}), giá ${priceTxt(u)}, ${u.s==='Trống'?'đang trống, xem nhà được ngay':stTxt(u).toLowerCase()}.\nAnh/chị xem đủ ảnh và thông tin tại đây: ${url}\nAnh/chị muốn đi xem nhà lúc nào để em sắp xếp ạ?`;
+  return [`🏙️ CHO THUÊ ${(u.pn?'CĂN HỘ '+u.pn:'CĂN HỘ').toUpperCase()} – ${pj.toUpperCase()}`,`📍 ${pj} · ${ds}`,`💰 Giá thuê: ${priceTxt(u)}`,spec||null,u.goc?'⭐ Căn góc, thoáng 2 mặt':null,u.s==='Trống'?'✅ Đang trống – xem nhà ngay':'⏳ '+stTxt(u),'',`📸 Xem đủ ảnh & thông tin: ${url}`,ph?`📲 Liên hệ: ${ph}`:'📲 Liên hệ: (điền SĐT của bạn)','',tags].filter(x=>x!==null).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+let pkind='fb',pu=null;
+function openPost(i){pu=units[i];if(!pu)return;pkind='fb';drawPost()}
+function drawPost(){const t=postText(pu,pkind);
+  xOpen('Tạo bài đăng · '+pname(pu.p)+' · '+disp(pu),`<div class="tabs" id="ptabs">${[['fb','Facebook (đầy đủ)'],['zalo','Zalo (ngắn)'],['khach','Nhắn riêng khách']].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===pkind}">${l}</button>`).join('')}</div>
+<textarea id="ptext" aria-label="Nội dung bài đăng">${esc(t)}</textarea>
+<button type="button" class="go" id="pcopy">Copy nội dung</button>
+<p class="hint">${myPhone()?'SĐT trong bài là số bạn đã lưu ở mục Copy Tin.':'Chưa có SĐT của bạn: bấm "Copy Tin | Ảnh" một lần và nhập SĐT, lần sau bài đăng tự điền.'} Bài không ghi mã căn và không ghi thông tin chủ nhà. Có thể sửa trực tiếp trong khung trước khi copy.</p>`)}
+$('xbody').addEventListener('click',async e=>{
+  const k=e.target.closest('#ptabs button');if(k){pkind=k.dataset.k;drawPost();return}
+  if(e.target.closest('#pcopy')){const ok=await copyText($('ptext').value);toast(ok?'Đã copy nội dung – dán vào Facebook/Zalo':'Chưa copy được, hãy chọn và copy thủ công');window.gcEv&&gcEv('tao-bai/'+pkind+'/'+slug(pu),'Tạo bài '+pkind+': '+pname(pu.p)+' · '+pu.c);return}
+  if(e.target.closest('#ncopy')){const ok=await copyText($('ntext').value);toast(ok?'Đã copy bản tin – dán vào nhóm CTV':'Chưa copy được');window.gcEv&&gcEv('ban-tin','Copy bản tin căn mới');return}
+  if(e.target.closest('#cclink')){const ok=await copyText(cmpUrl());toast(ok?'Đã copy link so sánh – dán gửi khách':cmpUrl());window.gcEv&&gcEv('so-sanh-link','Copy link so sánh');return}
+  if(e.target.closest('#cctext')){const ok=await copyText(cmpText());toast(ok?'Đã copy tin so sánh':'Chưa copy được');return}
+  const op=e.target.closest('button.op');if(op){xClose();openD(+op.dataset.i);return}
+});
+
+/* --- 2. So sánh căn --- */
+let cmp=[];
+const cmpUrl=()=>SURL+'/#ss-'+cmp.map(i=>slug(units[i]).slice(4)).join('~');
+function cmpSync(){document.querySelectorAll('#grid article[data-i]').forEach(a=>{const i=+a.dataset.i,car=a.querySelector('.car');if(!car)return;let b=car.querySelector('.cmpk');if(!b){b=document.createElement('button');b.type='button';b.className='cmpk';b.dataset.i=i;car.appendChild(b)}const on=cmp.includes(i);b.setAttribute('aria-pressed',on);b.innerHTML=`<i>${on?'✓':''}</i>So sánh`});
+  $('cbar').hidden=cmp.length===0;$('ctxt').textContent=`${cmp.length}/3 căn`;$('cgo').disabled=cmp.length<2;$('cgo').style.opacity=cmp.length<2?.5:1}
+new MutationObserver(()=>cmpSync()).observe($('grid'),{childList:true,subtree:false});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.cmpk');if(!b)return;e.stopPropagation();const i=+b.dataset.i;
+  if(cmp.includes(i))cmp=cmp.filter(x=>x!==i);else{if(cmp.length>=3){toast('So sánh tối đa 3 căn');return}cmp.push(i)}cmpSync()},true);
+$('cclr').addEventListener('click',()=>{cmp=[];cmpSync()});
+$('cgo').addEventListener('click',()=>{if(cmp.length>=2)openCmp()});
+function cmpText(){return ['🔎 SO SÁNH CĂN HỘ',...cmp.map((i,k)=>{const u=units[i];return `${k+1}️⃣ ${pname(u.p)} · ${disp(u)}\n   ${[u.pn,priceTxt(u),areaTxt(u),u.wc?u.wc+' WC':'',u.h?'Hướng '+u.h:''].filter(Boolean).join(' · ')}\n   ${u.s==='Trống'?'Trống':stTxt(u)}`}),'',`📸 Xem ảnh và so sánh: ${cmpUrl()}`,myPhone()&&!dGuest?`📲 ${myPhone()}`:''].filter(Boolean).join('\n')}
+function openCmp(){const us=cmp.map(i=>[i,units[i]]);const gs=us.map(([,u])=>u.g).filter(g=>g!=null),dts=us.map(([,u])=>u.dt).filter(Boolean);const minG=gs.length?Math.min(...gs):null,maxDt=dts.length?Math.max(...dts):null;
+  const row=(h,f)=>`<tr><th>${h}</th>${us.map(([i,u])=>`<td>${f(u,i)}</td>`).join('')}</tr>`;
+  const html=`<div class="cwrap"><table class="ctab"><tbody>
+${row('',(u,i)=>(u.im&&u.im[0])?`<img src="${esc(u.im[0])}" alt="${esc(pname(u.p)+' '+disp(u))}">`:'<img alt="">')}
+${row('Căn',u=>`<b>${esc(disp(u))}</b><br>${esc(pname(u.p))}`)}
+${row('Giá thuê',u=>u.g!=null?`<b class="${gs.length>1&&u.g===minG?'best':''}">${esc(fmtPrice(u.g))} triệu</b>${gs.length>1&&u.g===minG?'<br><span class="best">Rẻ nhất</span>':''}`:'Liên hệ')}
+${row('Loại căn',u=>esc(u.pn||'–'))}
+${row('Diện tích',u=>u.dt?`<span class="${dts.length>1&&u.dt===maxDt?'best':''}">${esc(areaTxt(u))}</span>`:'–')}
+${row('Số WC',u=>u.wc?esc(u.wc):'–')}
+${row('Hướng',u=>esc(u.h||'–'))}
+${row('Tình trạng',u=>esc(u.s==='Trống'?'Trống':stTxt(u)))}
+${row('',(u,i)=>`<button type="button" class="op" data-i="${i}">Xem chi tiết</button>`)}
+</tbody></table></div>
+<button type="button" class="go" id="cclink">Copy link so sánh gửi khách</button>
+${dGuest?'':'<button type="button" class="go alt" id="cctext">Copy tin so sánh (kèm link)</button>'}
+<p class="hint">Khách mở link so sánh sẽ thấy đúng bảng này, không thấy mã căn và công cụ CTV.</p>`;
+  xOpen(`So sánh ${us.length} căn`,html);window.gcEv&&gcEv((dGuest?'khach-':'ctv-')+'so-sanh','Mở so sánh '+us.length+' căn')}
+
+/* --- 3. Bản tin căn mới & link dự án --- */
+function newsText(){const d=new Date(),dd=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+  const nw=units.filter(isNew),soon=units.filter(u=>u.s!=='Trống'&&u.nt).sort((a,b)=>a.nt.localeCompare(b.nt)).slice(0,6);
+  const ln=(u,k)=>`${k+1}️⃣ ${pname(u.p)} · ${disp(u)}${u.pn?' · '+u.pn:''} – ${u.g!=null?fmtPrice(u.g)+' triệu':'liên hệ'}\n   🔗 ${unitUrl(u)}`;
+  return [`📣 KHO CĂN HỘ ${dd} – ${units.filter(u=>u.s==='Trống').length} căn đang trống`,'',nw.length?'🆕 CĂN MỚI VỀ:':'',...nw.map(ln),soon.length?'\n⏳ SẮP TRỐNG:':'',...soon.map(u=>`• ${pname(u.p)} · ${disp(u)} – ${u.g!=null?fmtPrice(u.g)+' triệu':'liên hệ'} (trống ${u.nt.slice(8,10)}/${u.nt.slice(5,7)})`),'',`👉 Xem toàn bộ kho: ${SURL}/`].join('\n').replace(/\n{3,}/g,'\n\n').trim()}
+function openNews(){xOpen('Bản tin căn mới cho nhóm CTV',`<textarea id="ntext" aria-label="Bản tin">${esc(newsText())}</textarea><button type="button" class="go" id="ncopy">Copy bản tin</button><p class="hint">Gồm ${units.filter(isNew).length} căn mới về và các căn sắp trống gần nhất, mỗi căn có link riêng. Không có mã căn, không có thông tin chủ nhà.</p>`)}
+(function(){const tb=document.createElement('div');tb.id='ctvtools';tb.innerHTML='<button type="button" id="tnews">📣 Bản tin căn mới</button><button type="button" id="tproj" hidden>🔗 Copy link dự án</button>';
+  const c=$('count');c.parentNode.insertBefore(tb,c);
+  $('tnews').addEventListener('click',openNews);
+  $('tproj').addEventListener('click',async()=>{if(!fProj)return;const url=projUrl(fProj);const ok=await copyText(url);toast(ok?'Đã copy link dự án '+pname(fProj):url);window.gcEv&&gcEv('copy-link-du-an/'+slugTxt(fProj),'Copy link dự án '+pname(fProj))});
+  new MutationObserver(()=>{$('tproj').hidden=!fProj;if(fProj)$('tproj').textContent='🔗 Copy link dự án '+pname(fProj)}).observe($('grid'),{childList:true});
+})();
+/* nút Tạo bài đăng trong trang chi tiết (chỉ CTV) */
+document.addEventListener('click',e=>{if(e.target.closest('#dpost')){openPost(dcur)}});
+new MutationObserver(()=>{if($('dbox').hidden||dGuest||$('dpost'))return;const a=document.querySelector('#dsh .dact');if(!a)return;const b=document.createElement('button');b.type='button';b.className='btn ghost wide';b.id='dpost';b.style.gridColumn='1/-1';b.textContent='✍️ Tạo bài đăng Facebook / Zalo';a.appendChild(b)}).observe($('dsh'),{childList:true});
+/* mở theo link: #ss-... (so sánh) và #du-an-... (dự án) */
+function fromHash2(){const h=location.hash.slice(1);
+  if(h.startsWith('ss-')){const ks=h.slice(3).split('~');cmp=ks.map(k=>units.findIndex(u=>slug(u).slice(4)===k)).filter(i=>i>=0).slice(0,3);cmpSync();if(cmp.length>=2)openCmp();else if(cmp.length===1)openD(cmp[0],false)}
+  else if(h.startsWith('du-an-')){const k=h.slice(6);const p=[...new Set(units.map(u=>u.p))].find(p=>slugTxt(p)===k);if(p){fProj=p;fPn='';fTw='';render();setTimeout(()=>{try{$('count').scrollIntoView({behavior:'smooth'})}catch(_){}},300)}}}
+window.addEventListener('hashchange',fromHash2);
+
 fetch('data.json').then(r=>r.json()).then(d=>{
   units=d.units||[];window.__units=units;
   NEW=new Map(units.map((u,i)=>[u,i]).filter(([u])=>u.t).sort((x,y)=>y[0].t.localeCompare(x[0].t)||y[1]-x[1]).slice(0,6).map(([u],k)=>[u,k]));
@@ -728,6 +857,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   $('stats').innerHTML=`<div><b>${units.filter(u=>u.s==='Trống').length}</b><span data-t="stFree">${_t('stFree')}</span></div><div><b>${units.filter(u=>u.s!=='Trống').length}</b><span data-t="stSoon">${_t('stSoon')}</span></div><div><b>${projs.length}</b><span data-t="stProj">${_t('stProj')}</span></div>`;
   try{render()}catch(err){$('count').textContent='Lỗi hiển thị: '+(err&&err.message||err)}
   try{fromHash()}catch(e){}
+  try{fromHash2()}catch(e){}
 }).catch(e=>{$('count').textContent='Không tải được kho. Vui lòng tải lại trang. ('+((e&&e.message)||e)+')'});
 }
 </script>
