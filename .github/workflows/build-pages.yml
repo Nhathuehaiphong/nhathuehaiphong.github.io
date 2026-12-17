@@ -1,10 +1,11 @@
 # Tự tạo lại trang riêng từng căn (can/) và ảnh xem trước cho Zalo/Facebook (og/)
 # mỗi khi data.json, ảnh căn hoặc script thay đổi trên nhánh main.
+# Ảnh mới trong img/ được tự làm sáng kiểu A (sáng tự nhiên) trước, ảnh đã xử lý thì bỏ qua.
 name: Tao trang rieng tung can
 on:
   push:
     branches: [main]
-    paths: ['data.json', 'img/**', 'scripts/build_pages.py']
+    paths: ['data.json', 'img/**', 'scripts/build_pages.py', 'scripts/lam_sang_anh.py']
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,13 +20,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pillow
+      - run: pip install pillow numpy
+      - name: Lam sang anh moi (kieu A tu nhien)
+        run: python scripts/lam_sang_anh.py
       - run: python scripts/build_pages.py
       - name: Luu thay doi (neu co)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add can og du-an
+          git add can og du-an img
           if git diff --cached --quiet; then echo "Khong co gi thay doi"; exit 0; fi
           git commit -m "Tự tạo lại trang từng căn"
           git pull --rebase origin main
