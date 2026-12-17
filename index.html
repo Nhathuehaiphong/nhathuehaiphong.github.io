@@ -575,13 +575,16 @@ function render(){
   const base=so==='p'?(a,b)=>pv(a)-pv(b):so==='pd'?(a,b)=>(b.g??-1)-(a.g??-1):(a,b)=>pname(a.p).localeCompare(pname(b.p))||pv(a)-pv(b);
   if(so==='n')list.sort((a,b)=>rank(a)-rank(b)||(isNew(a)&&isNew(b)?NEW.get(a)-NEW.get(b):0)||pv(a)-pv(b));else list.sort((a,b)=>((a.g==null)-(b.g==null))||base(a,b));
   if(M){list=list.filter(u=>M.r.has(u));list.sort((a,b)=>M.r.get(b).s-M.r.get(a).s||pv(a)-pv(b))}
+  const feat=!fProj&&!fTw&&!fPn&&!q&&!M&&!(window.__qfOn&&window.__qfOn());let allN=list.length;
+  if(feat){const ok=u=>!u.xm;const hot=units.filter(u=>u.gt&&ok(u)).sort((a,b)=>((b.im||[]).length>0)-((a.im||[]).length>0)||pv(a)-pv(b)).slice(0,3);
+    const nw=units.filter(u=>isNew(u)&&!hot.includes(u)).sort((a,b)=>NEW.get(a)-NEW.get(b)).slice(0,6-hot.length);list=[...hot,...nw]}
   drawBanner(list);
-  $('count').innerHTML=`${_t('count',list.length)}${fProj?_t('at')+esc(pname(fProj)):''}${fTw?' · '+esc(fTw):''}${fPn?' · '+esc(typeL(fPn)):''}`;
+  $('count').innerHTML=feat?`<b>${list.length}</b> căn nổi bật · ${allN} căn trong kho, chọn dự án để xem hết`:`${_t('count',list.length)}${fProj?_t('at')+esc(pname(fProj)):''}${fTw?' · '+esc(fTw):''}${fPn?' · '+esc(typeL(fPn)):''}`;
   $('grid').innerHTML=list.length?list.map((u,i)=>{try{
     const row=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
     const spec=row(_t('kType'),pnL(u.pn))+row(_t('kArea'),u.dt?(lang==='vi'?String(u.dt).replace('.',','):String(u.dt))+' m²':'')+row(_t('kBath'),u.wc?u.wc+' WC':'')+row(_t('kDir'),dirL(u.h))+(u.goc?row(_t('kPos'),_t('corner')):'');
     const im=u.im||[];
-    const bdg=(u.gt||isNew(u))?`<div class="bdg">${u.gt?'<span class="gt">'+_t('gt')+'</span>':''}${isNew(u)?'<span class="nw">'+_t('nw')+'</span>':''}</div>`:'';
+    const bdg=(u.gt||isNew(u)||u.xm)?`<div class="bdg">${u.gt?'<span class="gt">'+_t('gt')+'</span>':''}${isNew(u)?'<span class="nw">'+_t('nw')+'</span>':''}${u.xm?'<span class="xm ctv-only">'+(u.xm==='old'?'Cần xác minh':'Cần xác minh ngày trống')+'</span>':''}</div>`:'';
     const car=im.length?`<div class="car">${bdg}<div class="track">${im.map((x,k)=>`<img src="${esc(x)}" alt="Ảnh ${k+1} ${esc(disp(u))}" loading="lazy">`).join('')}</div>${im.length>1?`<button class="nav p" aria-label="Ảnh trước">‹</button><button class="nav n" aria-label="Ảnh sau">›</button><span class="cnt">1/${im.length}</span><div class="dots">${im.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>`:''}</div>`:`<div class="car">${bdg}<div class="noimg"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:.4" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>${_t('noImg')}</div></div>`;
     return `<article class="card${u.gt?' hot':''}" data-i="${units.indexOf(u)}">${car}<div class="inner"><header class="ch"><span class="pj">${esc(pname(u.p))}</span><span class="st ${u.s==='Trống'?'ok':'soon'}">${esc(stL(u.s))}${ntD(u)?' · '+ntD(u):''}</span></header>
 <h2 class="code">${esc(disp(u))}</h2>
@@ -590,8 +593,12 @@ ${M&&M.r.get(u)?'<p class="why">'+M.r.get(u).w.map(x=>`<span class="${x[0]==='!'
 <dl class="spec">${spec||'<div><dt>'+_t('kSpec')+'</dt><dd>'+_t('updating')+'</dd></div>'}</dl>
 <div class="act"><button class="more" type="button">${ICO.eye}${esc(dt('more'))}</button>${isCTV?`<button class="btn zalo wide share" data-i="${units.indexOf(u)}">${IC.copy}${_t('bShare')}</button>
 <button class="btn lead wide lead-b" data-i="${units.indexOf(u)}">${IC.user}${_t('bLead')}</button>`:`<button class="btn zalo wide want" data-i="${units.indexOf(u)}">${_t('want')}</button>`}</div></div></article>`}catch(err){console.error(err);return ''}}).join(''):'<div class="empty">'+_t('empty')+'</div>';
+  if(feat){const cnt2=p=>units.filter(u=>u.p===p).length;const ps=[...new Set(units.map(u=>u.p))].sort((a,b)=>cnt2(b)-cnt2(a));
+    $('grid').insertAdjacentHTML('beforeend',`<div class="allp"><h3>Xem theo dự án</h3><div>${ps.map(p=>`<button type="button" data-p="${esc(p)}">${esc(pname(p))} <b>${cnt2(p)}</b></button>`).join('')}</div></div>`)}
   wire();
 }
+window.__render=()=>render();
+document.addEventListener('click',e=>{const b=e.target.closest('.allp button[data-p]');if(!b)return;fProj=b.dataset.p;fPn='';fTw='';render();setTimeout(()=>{try{$('count').scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}},50)});
 
 function showMsg(text,ok){$('mtext').value=text;$('mstat').textContent=ok?'Đã copy – mở Zalo và dán để gửi khách.':'Máy chưa cho copy tự động. Bấm vào ô, chọn tất cả rồi copy.';$('mbox').hidden=false}
 let tt;
@@ -888,7 +895,12 @@ function fromHash2(){const h=location.hash.slice(1);
 window.addEventListener('hashchange',fromHash2);
 
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
-  units=d.units||[];units.forEach(u=>{if(u.im)u.im=u.im.map(x=>x+'?v=a1')});window.__units=units;
+  units=d.units||[];units.forEach(u=>{if(u.im)u.im=u.im.map(x=>x+'?v=a1')});
+  /* Quy tắc kho (17/12): căn Sắp trống chỉ hiện khi ngày trống trong 15 ngày tới; tin cũ hơn 1 tháng gắn nhãn Cần xác minh */
+  const T0=new Date((d.updated||'').slice(0,10)||Date.now()),DAY=864e5,dd=s=>s?Math.round((new Date(s)-T0)/DAY):null;
+  units=units.filter(u=>u.s==='Trống'||!u.nt||dd(u.nt)<=15);
+  units.forEach(u=>{const a=dd(u.nd||u.t);u.xm=(a!=null&&a<-30)?'old':(u.s!=='Trống'&&!u.nt)?'nodate':''});
+  window.__units=units;
   NEW=new Map(units.map((u,i)=>[u,i]).filter(([u])=>u.t).sort((x,y)=>y[0].t.localeCompare(x[0].t)||y[1]-x[1]).slice(0,6).map(([u],k)=>[u,k]));
   units.filter(u=>u.gt).sort((a,b)=>(a.g??99)-(b.g??99)).forEach((u,i)=>{if(i>=6)u.gt=false});
   const t=new Date(d.updated);
@@ -1061,6 +1073,12 @@ h1{font-size:clamp(calc(30px*var(--s)),calc(4.6vw*var(--s)),calc(58px*var(--s)))
 .st.soon{color:#111!important}.st.soon::before{background:#999!important;border-radius:0!important}
 .banner-preview{display:none!important}
 /* ===== Bố cục mới + lọc nhanh + nút Zalo nổi ===== */
+#grid .bdg .xm{background:#b42318;color:#fff}
+.allp{grid-column:1/-1;border-top:2px solid #111;padding:18px 0 6px;margin-top:8px}
+.allp h3{margin:0 0 12px;font-size:calc(18px*var(--s,1))}
+.allp div{display:flex;flex-wrap:wrap;gap:8px}
+.allp button{min-height:46px;padding:0 16px;border:1px solid #111;background:var(--pg,#fff);color:#111;font:600 calc(15px*var(--s,1))/1 inherit;cursor:pointer}
+.allp button b{color:var(--acc,#b8860b);margin-left:4px}
 #qf{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 14px;margin:0 0 6px}
 #qf::-webkit-scrollbar{display:none}
 #qf button{flex:none;min-height:calc(40px*var(--s));padding:0 14px;border:1px solid #111;background:var(--pg);color:#111;font:600 calc(14px*var(--s)) var(--ff),"Be Vietnam Pro",sans-serif;cursor:pointer;white-space:nowrap}
@@ -1135,12 +1153,12 @@ const grid=document.getElementById('grid');
 const QF=[['p','5to8','5 - 8 triệu',u=>u.g!=null&&u.g>=5&&u.g<=8],['p','8to10','8 - 10 triệu',u=>u.g!=null&&u.g>8&&u.g<=10],['p','10to20','10 - 20 triệu',u=>u.g!=null&&u.g>10&&u.g<=20],null,
  ['t','st','Studio',u=>/studio/i.test(u.pn||'')],['t','1n','1 ngủ',u=>/^1\s*ngủ/i.test(u.pn||'')],['t','2n','2 ngủ',u=>/^2\s*ngủ/i.test(u.pn||'')],['t','3n','3 ngủ',u=>/^3\s*ngủ/i.test(u.pn||'')],null,
  ['y','free','Trống ngay',u=>u.s==='Trống']];
-let q={};
+let q={};window.__qfOn=()=>QF.some(f=>f&&q[f[0]]===f[1]);
 const bar=document.createElement('div');bar.id='qf';bar.setAttribute('aria-label','Lọc nhanh');
 bar.innerHTML=QF.map(f=>f?`<button type="button" data-g="${f[0]}" data-k="${f[1]}" aria-pressed="false">${f[2]}</button>`:'<i class="sep"></i>').join('')+'<button type="button" class="clr" data-clr="1">Bỏ lọc</button>';
 const cnt=document.getElementById('count');cnt.parentNode.insertBefore(bar,cnt);
 bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.clr){q={}}else{const g=b.dataset.g,k=b.dataset.k;q[g]=q[g]===k?undefined:k;if(q[g])window.gcEv&&gcEv('loc/'+k,'Lọc nhanh: '+b.textContent)}
- bar.querySelectorAll('button[data-g]').forEach(x=>x.setAttribute('aria-pressed',q[x.dataset.g]===x.dataset.k));post()});
+ bar.querySelectorAll('button[data-g]').forEach(x=>x.setAttribute('aria-pressed',q[x.dataset.g]===x.dataset.k));window.__render&&window.__render();post()});
 let lay='grid',busy=false;
 function cards(){return [...grid.querySelectorAll('article.card[data-i]')]}
 function flat(){grid.querySelectorAll('.pgrp').forEach(g=>{g.querySelectorAll('article.card').forEach(a=>grid.insertBefore(a,g));g.remove()})}
