@@ -326,9 +326,19 @@ main{padding-block:18px 40px}
 #ctvtools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 #ctvtools button{min-height:42px;padding:0 14px;border:1px solid #111;background:transparent;color:#111;font:600 calc(14px*var(--s,1))/1 inherit;cursor:pointer}
 body.guest #ctvtools{display:none!important}
+/* bảng so sánh giá theo bộ lọc */
+.psum{margin:0;font-size:calc(14px*var(--s,1));color:var(--mute,#666)}
+.pgrp2 h4{margin:8px 0 4px;font-size:calc(15px*var(--s,1));display:flex;justify-content:space-between;gap:8px;border-bottom:2px solid #111;padding-bottom:6px}
+.pgrp2 h4 span{font-weight:600;color:var(--mute,#666)}
+.prow{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 2px;border:0;border-bottom:1px solid var(--line,#ddd);background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.prow .pl{flex:1;min-width:0}.prow .pl b{display:block;font-size:calc(15px*var(--s,1))}.prow .pl small{display:block;color:var(--mute,#666);font-size:calc(13px*var(--s,1));margin-top:2px}
+.prow .pr{text-align:right;white-space:nowrap}.prow .pr b{display:block;font-size:calc(16px*var(--s,1))}.prow .pr small{display:block;color:var(--mute,#666);font-size:12px;margin-top:2px}
+.prow .pr .na{color:var(--mute,#666);font-weight:600}
+.prow.best .pr b,.prow .best{color:var(--acc,#b8860b)}
+.ctab button.op.rm{margin-top:6px;border-color:var(--line,#ccc);color:var(--mute,#666)}
 </style>
 <div id="xbox" hidden role="dialog" aria-modal="true" aria-labelledby="xtitle"><div class="xs"><div class="xtop"><h3 id="xtitle"></h3><button type="button" id="xclose">‹ Quay lại</button></div><div class="xb" id="xbody"></div></div></div>
-<div id="cbar" hidden><span id="ctxt"></span><button type="button" class="go" id="cgo">So sánh</button><button type="button" class="clr" id="cclr">Bỏ chọn</button></div>
+<div id="cbar" hidden><span id="ctxt"></span><button type="button" class="go" id="cgo">So sánh giá</button><button type="button" class="clr" id="cclr">Bỏ chọn</button></div>
 <script>
 {
 const NAMES={HHCM:'Hoàng Huy Commerce',WF:'Water Front','VIN MARINA':'Vinhomes Marina',MINATO:'The Minato Residence',SENTOSA:'Sentosa','LÔ 22 LHP':'Lê Hồng Phong',NEXTSIDE:'Nextside Garden','GOLDEN CROWN':'Golden Crown'};
@@ -783,7 +793,7 @@ function postText(u,kind){
 let pkind='fb',pu=null;
 function openPost(i){pu=units[i];if(!pu)return;pkind='fb';drawPost()}
 function drawPost(){const t=postText(pu,pkind);
-  xOpen('Tạo bài đăng · '+pname(pu.p)+' · '+disp(pu),`<div class="tabs" id="ptabs">${[['fb','Facebook (đầy đủ)'],['zalo','Zalo (ngắn)'],['khach','Nhắn riêng khách']].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===pkind}">${l}</button>`).join('')}</div>
+  xOpen('Zalo | Facebook · '+pname(pu.p)+' · '+disp(pu),`<div class="tabs" id="ptabs">${[['fb','Facebook (đầy đủ)'],['zalo','Zalo (ngắn)'],['khach','Nhắn riêng khách']].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===pkind}">${l}</button>`).join('')}</div>
 <textarea id="ptext" aria-label="Nội dung bài đăng">${esc(t)}</textarea>
 <button type="button" class="go" id="pcopy">Copy nội dung</button>
 <p class="hint">${myPhone()?'SĐT trong bài là số bạn đã lưu ở mục Copy Tin.':'Chưa có SĐT của bạn: bấm "Copy Tin | Ảnh" một lần và nhập SĐT, lần sau bài đăng tự điền.'} Bài không ghi mã căn và không ghi thông tin chủ nhà. Có thể sửa trực tiếp trong khung trước khi copy.</p>`)}
@@ -793,13 +803,17 @@ $('xbody').addEventListener('click',async e=>{
   if(e.target.closest('#ncopy')){const ok=await copyText($('ntext').value);toast(ok?'Đã copy bản tin – dán vào nhóm CTV':'Chưa copy được');window.gcEv&&gcEv('ban-tin','Copy bản tin căn mới');return}
   if(e.target.closest('#cclink')){const ok=await copyText(cmpUrl());toast(ok?'Đã copy link so sánh – dán gửi khách':cmpUrl());window.gcEv&&gcEv('so-sanh-link','Copy link so sánh');return}
   if(e.target.closest('#cctext')){const ok=await copyText(cmpText());toast(ok?'Đã copy tin so sánh':'Chưa copy được');return}
+  const rm=e.target.closest('button[data-rm]');if(rm){const i=+rm.dataset.rm;cmp=cmp.filter(x=>x!==i);cmpSync();if(cmp.length>=2)openCmp();else{xClose();toast(cmp.length?'Còn 1 căn – chọn thêm căn khác để so sánh giá':'Đã bỏ hết căn khỏi so sánh')}return}
+  const pr=e.target.closest('button.prow');if(pr){xClose();openD(+pr.dataset.i);return}
+  if(e.target.closest('#pcmpgo')){openCmp();return}
   const op=e.target.closest('button.op');if(op){xClose();openD(+op.dataset.i);return}
 });
 
 /* --- 2. So sánh căn --- */
 let cmp=[];
 const cmpUrl=()=>SURL+'/#ss-'+cmp.map(i=>slug(units[i]).slice(4)).join('~');
-function cmpSync(){document.querySelectorAll('#grid article[data-i]').forEach(a=>{const i=+a.dataset.i,car=a.querySelector('.car');if(!car)return;let b=car.querySelector('.cmpk');if(!b){b=document.createElement('button');b.type='button';b.className='cmpk';b.dataset.i=i;car.appendChild(b)}const on=cmp.includes(i);b.setAttribute('aria-pressed',on);b.innerHTML=`<i>${on?'✓':''}</i>So sánh`});
+function cmpSync(){document.querySelectorAll('#grid article[data-i]').forEach(a=>{const i=+a.dataset.i,car=a.querySelector('.car');if(!car)return;let b=car.querySelector('.cmpk');if(!b){b=document.createElement('button');b.type='button';b.className='cmpk';b.dataset.i=i;car.appendChild(b)}const on=cmp.includes(i);b.setAttribute('aria-pressed',on);b.innerHTML=`<i>${on?'✓':''}</i>So sánh giá`});
+  dcmpSync();
   $('cbar').hidden=cmp.length===0;$('ctxt').textContent=`${cmp.length}/3 căn`;$('cgo').disabled=cmp.length<2;$('cgo').style.opacity=cmp.length<2?.5:1}
 new MutationObserver(()=>cmpSync()).observe($('grid'),{childList:true,subtree:false});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.cmpk');if(!b)return;e.stopPropagation();const i=+b.dataset.i;
@@ -818,12 +832,36 @@ ${row('Diện tích',u=>u.dt?`<span class="${dts.length>1&&u.dt===maxDt?'best':'
 ${row('Số WC',u=>u.wc?esc(u.wc):'–')}
 ${row('Hướng',u=>esc(u.h||'–'))}
 ${row('Tình trạng',u=>esc(u.s==='Trống'?'Trống':stTxt(u)))}
-${row('',(u,i)=>`<button type="button" class="op" data-i="${i}">Xem chi tiết</button>`)}
+${row('',(u,i)=>`<button type="button" class="op" data-i="${i}">Xem chi tiết</button><button type="button" class="op rm" data-rm="${i}">Bỏ khỏi so sánh</button>`)}
 </tbody></table></div>
 <button type="button" class="go" id="cclink">Copy link so sánh gửi khách</button>
 ${dGuest?'':'<button type="button" class="go alt" id="cctext">Copy tin so sánh (kèm link)</button>'}
 <p class="hint">Khách mở link so sánh sẽ thấy đúng bảng này, không thấy mã căn và công cụ CTV.</p>`;
   xOpen(`So sánh ${us.length} căn`,html);window.gcEv&&gcEv((dGuest?'khach-':'ctv-')+'so-sanh','Mở so sánh '+us.length+' căn')}
+
+/* --- 2b. So sánh giá: bảng giá các căn đang hiển thị, xếp theo loại căn --- */
+const ICS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M5 21h14"/><path d="M4 7h16"/><path d="M7 7l-3 7a3 3 0 0 0 6 0z"/><path d="M17 7l-3 7a3 3 0 0 0 6 0z"/></svg>';
+const pnKey=pn=>{const s=String(pn||'').toLowerCase();if(!s)return 99;if(/studio/.test(s))return 0;const m=s.match(/\d/);return m?(+m[0])*2+(/\+/.test(s)?1:0):90};
+function openPrices(){const seen=new Set(),idx=[...document.querySelectorAll('#grid article[data-i]')].map(a=>+a.dataset.i).filter(i=>!seen.has(i)&&seen.add(i)&&units[i]);
+  const groups=new Map();idx.forEach(i=>{const k=units[i].pn||'Chưa rõ loại căn';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i)});const gk=k=>k==='Chưa rõ loại căn'?99:pnKey(k);
+  const nP=idx.filter(i=>units[i].g!=null).length;
+  const html=[...groups.entries()].sort((a,b)=>gk(a[0])-gk(b[0])||a[0].localeCompare(b[0])).map(([k,is])=>{
+    is.sort((a,b)=>((units[a].g==null)-(units[b].g==null))||(units[a].g??0)-(units[b].g??0));
+    const gs=is.map(i=>units[i].g).filter(g=>g!=null),mn=gs.length?Math.min(...gs):null,mx=gs.length?Math.max(...gs):null;
+    const rng=gs.length?(mn===mx?fmtPrice(mn)+' triệu':fmtPrice(mn)+' – '+fmtPrice(mx)+' triệu'):'giá liên hệ';
+    return `<div class="pgrp2"><h4>${esc(k)}<span>${is.length} căn · ${esc(rng)}</span></h4>${is.map(i=>{const u=units[i],best=gs.length>1&&u.g===mn;const pm=u.g!=null&&u.dt?Math.round(u.g*1e6/u.dt/1000):null;
+      return `<button type="button" class="prow${best?' best':''}" data-i="${i}"><span class="pl"><b>${esc(pname(u.p))} · ${esc(disp(u))}</b><small>${[areaTxt(u),u.s==='Trống'?'Trống':'Sắp trống'].filter(Boolean).map(esc).join(' · ')}</small></span><span class="pr">${u.g!=null?`<b>${esc(fmtPrice(u.g))} triệu</b>${best?'<small class="best">Rẻ nhất</small>':pm?`<small>${pm.toLocaleString('vi-VN')}&nbsp;nghìn/m²</small>`:''}`:'<b class="na">Liên hệ</b>'}</span></button>`}).join('')}</div>`}).join('');
+  xOpen('So sánh giá',`<p class="psum">${idx.length} căn theo bộ lọc đang chọn · ${nP} căn có giá${idx.length-nP?' · '+(idx.length-nP)+' căn giá liên hệ (xếp cuối)':''}</p>
+${cmp.length>=2?`<button type="button" class="go" id="pcmpgo">Xem bảng so sánh ${cmp.length} căn đã chọn</button>`:''}
+${html||'<p class="psum">Không có căn nào theo bộ lọc này.</p>'}
+<p class="hint">Giá xếp từ thấp đến cao trong từng loại căn. Bấm vào một căn để xem chi tiết. Muốn đặt 2–3 căn cạnh nhau: bấm ô "So sánh giá" ở góc ảnh từng căn, hoặc nút "So sánh giá" trong trang chi tiết căn.</p>`);
+  window.gcEv&&gcEv('so-sanh-gia','Mở bảng so sánh giá')}
+/* nút So sánh giá trong trang chi tiết căn */
+function dcmpSync(){const b=$('dcmp');if(!b)return;const on=cmp.includes(dcur);b.setAttribute('aria-pressed',on);
+  b.innerHTML=ICS+(on?(cmp.length>=2?`So sánh giá (${cmp.length} căn)`:'Đã chọn · mở thêm căn'):'So sánh giá')}
+document.addEventListener('click',e=>{if(!e.target.closest('#dcmp'))return;const i=dcur;if(i<0)return;
+  if(!cmp.includes(i)){if(cmp.length>=3){toast('Đã chọn đủ 3 căn – bấm "Bỏ khỏi so sánh" trong bảng để đổi căn');if(cmp.length>=2)openCmp();return}cmp.push(i);cmpSync()}
+  if(cmp.length>=2)openCmp();else toast('Đã chọn căn này. Mở thêm 1–2 căn khác rồi bấm "So sánh giá"')});
 
 /* --- 3. Bản tin căn mới & link dự án --- */
 function newsText(){const d=new Date(),dd=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
@@ -831,15 +869,17 @@ function newsText(){const d=new Date(),dd=String(d.getDate()).padStart(2,'0')+'/
   const ln=(u,k)=>`${k+1}️⃣ ${pname(u.p)} · ${disp(u)}${u.pn?' · '+u.pn:''} – ${u.g!=null?fmtPrice(u.g)+' triệu':'liên hệ'}\n   🔗 ${unitUrl(u)}`;
   return [`📣 KHO CĂN HỘ ${dd} – ${units.filter(u=>u.s==='Trống').length} căn đang trống`,'',nw.length?'🆕 CĂN MỚI VỀ:':'',...nw.map(ln),soon.length?'\n⏳ SẮP TRỐNG:':'',...soon.map(u=>`• ${pname(u.p)} · ${disp(u)} – ${u.g!=null?fmtPrice(u.g)+' triệu':'liên hệ'} (trống ${u.nt.slice(8,10)}/${u.nt.slice(5,7)})`),'',`👉 Xem toàn bộ kho: ${SURL}/`].join('\n').replace(/\n{3,}/g,'\n\n').trim()}
 function openNews(){xOpen('Bản tin căn mới cho nhóm CTV',`<textarea id="ntext" aria-label="Bản tin">${esc(newsText())}</textarea><button type="button" class="go" id="ncopy">Copy bản tin</button><p class="hint">Gồm ${units.filter(isNew).length} căn mới về và các căn sắp trống gần nhất, mỗi căn có link riêng. Không có mã căn, không có thông tin chủ nhà.</p>`)}
-(function(){const tb=document.createElement('div');tb.id='ctvtools';tb.innerHTML='<button type="button" id="tnews">📣 Bản tin căn mới</button><button type="button" id="tproj" hidden>🔗 Copy link dự án</button>';
+(function(){const tb=document.createElement('div');tb.id='ctvtools';tb.innerHTML='<button type="button" id="tprice">⚖️ So sánh giá</button><button type="button" id="tnews">📣 Bản tin căn mới</button><button type="button" id="tproj" hidden>🔗 Copy link dự án</button>';
   const c=$('count');c.parentNode.insertBefore(tb,c);
-  $('tnews').addEventListener('click',openNews);
+  $('tnews').addEventListener('click',openNews);$('tprice').addEventListener('click',openPrices);
   $('tproj').addEventListener('click',async()=>{if(!fProj)return;const url=projUrl(fProj);const ok=await copyText(url);toast(ok?'Đã copy link dự án '+pname(fProj):url);window.gcEv&&gcEv('copy-link-du-an/'+slugTxt(fProj),'Copy link dự án '+pname(fProj))});
   new MutationObserver(()=>{$('tproj').hidden=!fProj;if(fProj)$('tproj').textContent='🔗 Copy link dự án '+pname(fProj)}).observe($('grid'),{childList:true});
 })();
 /* nút Tạo bài đăng trong trang chi tiết (chỉ CTV) */
 document.addEventListener('click',e=>{if(e.target.closest('#dpost')){openPost(dcur)}});
-new MutationObserver(()=>{if($('dbox').hidden||dGuest||$('dpost'))return;const a=document.querySelector('#dsh .dact');if(!a)return;const b=document.createElement('button');b.type='button';b.className='btn ghost wide';b.id='dpost';b.style.gridColumn='1/-1';b.textContent='✍️ Tạo bài đăng Facebook / Zalo';a.appendChild(b)}).observe($('dsh'),{childList:true});
+new MutationObserver(()=>{if($('dbox').hidden||$('dcmp'))return;const a=document.querySelector('#dsh .dact');if(!a)return;
+  if(!dGuest){const b=document.createElement('button');b.type='button';b.className='btn ghost';b.id='dpost';b.innerHTML=IC.send+'Zalo | Facebook';a.appendChild(b)}
+  const c=document.createElement('button');c.type='button';c.className='btn ghost'+(dGuest?' wide':'');c.id='dcmp';a.appendChild(c);dcmpSync()}).observe($('dsh'),{childList:true});
 /* mở theo link: #ss-... (so sánh) và #du-an-... (dự án) */
 function fromHash2(){const h=location.hash.slice(1);
   if(h.startsWith('ss-')){const ks=h.slice(3).split('~');cmp=ks.map(k=>units.findIndex(u=>slug(u).slice(4)===k)).filter(i=>i>=0).slice(0,3);cmpSync();if(cmp.length>=2)openCmp();else if(cmp.length===1)openD(cmp[0],false)}
