@@ -55,6 +55,8 @@ def disp(u):  # "Tầng 25 · Camellia" thay cho mã căn đầy đủ
         return 'Tầng %d · Tháp %s' % (int(m.group(2)), m.group(1).upper()) if m else 'Căn hộ'
     m = re.match(r'^(\d{1,2}[A-Z]?)(\d{2})(?!\d)', c, re.I)
     tw = tower(u)
+    tg = re.match(r'^Tầng\s*(\d{1,2})(?!\d)', c, re.I)
+    if tg: return 'Tầng ' + tg.group(1) + (' · ' + tw if tw else '')
     if m:
         f = m.group(1).lstrip('0').upper()
         if f and not f[0].isalpha(): return 'Tầng ' + f + (' · ' + tw if tw else '')

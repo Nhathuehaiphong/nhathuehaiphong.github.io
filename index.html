@@ -406,6 +406,7 @@ const towerOf=u=>{const c=(u.c||''),P=(u.p||'').toUpperCase();if(P.includes('HHC
 const FLW={vi:f=>'Tầng '+f,en:f=>'Floor '+f,ja:f=>f+'階',ko:f=>f+'층',zh:f=>f+'楼'};
 const floorOf=u=>{const c=String(u.c||'').trim();if(/^(WF|VM)-\d+/i.test(c))return null;const P=String(u.p||'').toUpperCase();
   if(P.includes('LAKE')){const m=c.match(/^([A-Z])(\d{2})(\d{2})$/i);return m?{f:String(+m[2]),tw:'Tháp '+m[1].toUpperCase()}:null}
+  const tg=c.match(/^Tầng\s*(\d{1,2})(?!\d)/i);if(tg)return{f:tg[1],tw:towerOf(u)};
   const m=c.match(/^(\d{1,2}[A-Z]?)(\d{2})(?!\d)/i);if(!m)return null;const f=m[1].replace(/^0+/,'');if(!f||/^[A-Z]/i.test(f))return null;return{f:f.toUpperCase(),tw:towerOf(u)}};
 const disp=u=>{const c=String(u.c||'');if(/^(WF|VM)-\d+/i.test(c))return c;const fl=floorOf(u);const tw=(fl&&fl.tw)||towerOf(u);
   if(fl)return (FLW[lang]||FLW.vi)(fl.f)+(tw?' · '+tw:'');return tw||(u.pn?pnL(u.pn):'')||(lang==='vi'?'Căn hộ':'Apartment')};
