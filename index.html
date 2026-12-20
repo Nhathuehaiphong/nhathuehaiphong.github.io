@@ -186,7 +186,7 @@ main{padding-block:18px 40px}
 .ctv-only{display:none!important}body.ctv .ctv-only{display:flex!important}
 .step{font-size:14px;margin:0}.step b{color:var(--black)}
 .ok1{color:#127a4a;font-weight:600}#sbox .btn{height:auto}
-#sbox.mode-tin .m-anh,#sbox.mode-anh .m-tin{display:none!important}.act .share[data-mode]{grid-column:auto}
+#sbox.mode-tin .m-anh,#sbox.mode-anh .m-tin,#sbox.mode-anh #sshare,#sbox.mode-anh #shint,#sbox.mode-anh [data-t=step2],#sbox.mode-anh [data-t=step3]{display:none!important}.act .share[data-mode]{grid-column:auto}
 </style>
 <div class="mb" id="sbox" hidden><div role="dialog" aria-labelledby="sh">
 <div class="mtop"><h3 id="sh" data-t="sTitle">Ảnh căn – lưu gửi khách</h3><button class="x" id="sx" aria-label="Đóng">✕</button></div>
@@ -393,7 +393,7 @@ const isCTV=true;
 
 const DIRW={en:{'Đông':'East','Tây':'West','Nam':'South','Bắc':'North'},ja:{'Đông':'東','Tây':'西','Nam':'南','Bắc':'北'},ko:{'Đông':'동','Tây':'서','Nam':'남','Bắc':'북'},zh:{'Đông':'东','Tây':'西','Nam':'南','Bắc':'北'}};
 let lang='vi';try{lang=localStorage.getItem('ctvLang')||'vi'}catch(e){}if(!UI[lang])lang='vi';
-const BTX={tin:{vi:'Copy tin',en:'Copy text',ja:'文をコピー',ko:'글 복사',zh:'复制文案'},anh:{vi:'Lưu ảnh',en:'Save photos',ja:'写真を保存',ko:'사진 저장',zh:'保存照片'}};const bTx=k=>BTX[k][lang]||BTX[k].vi;const BTT={tin:{vi:'Copy tin gửi khách',en:'Copy listing text'},anh:{vi:'Lưu ảnh căn',en:'Save unit photos'}};
+const BTX={tin:{vi:'Copy tin',en:'Copy text',ja:'文をコピー',ko:'글 복사',zh:'复制文案'},anh:{vi:'Lưu ảnh',en:'Save photos',ja:'写真を保存',ko:'사진 저장',zh:'保存照片'}};const bTx=k=>BTX[k][lang]||BTX[k].vi;const BLB={grid:{vi:'Tạo ảnh ghép',en:'Make collages',ja:'コラージュを作る',ko:'콜라주 만들기',zh:'生成拼图'},all:{vi:'Tải hết ảnh về',en:'Save all photos',ja:'全ての写真を保存',ko:'사진 모두 저장',zh:'保存全部照片'}};const bLbl=k=>BLB[k][lang]||BLB[k].en;const BTT={tin:{vi:'Copy tin gửi khách',en:'Copy listing text'},anh:{vi:'Lưu ảnh căn',en:'Save unit photos'}};
 const _t=(k,...a)=>{const v=(UI[lang]&&UI[lang][k]!==undefined?UI[lang][k]:UI.vi[k]);return typeof v==='function'?v(...a):v};
 const typeL=x=>lang==='vi'?x:(TYPEL[lang]?.[x]||x);
 const pnL=pn=>{if(lang==='vi'||!pn)return pn;if(pn==='Studio'||pn==='Dualkey')return typeL(pn);const m=pn.match(/^(\d)\s*ngủ\s*(\+)?/);if(!m)return pn;const b=typeL(m[1]+' ngủ');return b+(m[2]?(lang==='en'?' + study':lang==='ja'?'＋書斎':lang==='ko'?' + 서재':'+书房'):'')};
@@ -630,8 +630,8 @@ $('grid').addEventListener('click',async e=>{
   $('s1').innerHTML=copied?'<span class="ok1">'+_t('s1ok')+'</span>':_t('s1no');
   $('stext').hidden=false;$('stext').value=text;$('sphone').value=myPhone();
   $('sg').innerHTML=im.length?im.map((x,k)=>`<img src="${esc(x)}" alt="Ảnh ${k+1}">`).join(''):'<p class="step">'+_t('noPhotos')+'</p>';
-  $('ssave').hidden=!im.length;$('sgrid').hidden=!(im.length>1);{const g=im.length<=4?1:Math.ceil(im.length/4);$('sgrid').textContent=_t('gN',g,im.length);}$('gimg').hidden=true;$('ssave').textContent=_t('saveAll',im.length);{const gj=u.gj||[],gb=$('gjbox'),use=false;gb.hidden=!use;gb.innerHTML=use?gj.map((id,k)=>`<a class="btn solid" href="https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w2048" target="_blank" rel="noopener">${_t('gjBtn',k+1,gj.length)}</a>`).join('')+`<p class="step" style="text-align:center">${_t('gjHint')}</p>`:'';if(use){$('sgrid').hidden=true;$('ssave').hidden=true}document.querySelectorAll('#sbox [data-t=step2],#sbox [data-t=step3]').forEach(e=>e.hidden=use);$('sg').hidden=use;}
-  $('sbox').hidden=false;if(mode==='anh'&&u.im&&u.im.length){makeFiles(u).catch(()=>{});photoFiles(u).catch(()=>{})}if(SITE)$('ssave').textContent=_t('pAll',im.length);
+  $('ssave').hidden=!im.length;$('sgrid').hidden=!(im.length>1);{const g=im.length<=4?1:Math.ceil(im.length/4);$('sgrid').textContent=bLbl('grid');}$('gimg').hidden=true;$('ssave').textContent=bLbl('all');{const gj=u.gj||[],gb=$('gjbox'),use=false;gb.hidden=!use;gb.innerHTML=use?gj.map((id,k)=>`<a class="btn solid" href="https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w2048" target="_blank" rel="noopener">${_t('gjBtn',k+1,gj.length)}</a>`).join('')+`<p class="step" style="text-align:center">${_t('gjHint')}</p>`:'';if(use){$('sgrid').hidden=true;$('ssave').hidden=true}document.querySelectorAll('#sbox [data-t=step2],#sbox [data-t=step3]').forEach(e=>e.hidden=use);$('sg').hidden=use;}
+  $('sbox').hidden=false;if(mode==='anh'&&u.im&&u.im.length){makeFiles(u).catch(()=>{});photoFiles(u).catch(()=>{})}if(SITE)$('ssave').textContent=bLbl('all');
   if(!myPhone()&&mode==='tin')toast(_t('noPhone'));
 });
 $('scopy').addEventListener('click',async()=>{const ok=await copyText($('stext').value);toast(ok?_t('s1ok'):_t('s1no'))});
@@ -640,7 +640,7 @@ async function photoFiles(u){if(pcache.c===u.c&&pcache.files)return pcache.files
 $('ssave').addEventListener('click',async e=>{if(SITE){const u=cur,bt=$('ssave');if(!u)return;
     if(!(pcache.c===u.c&&pcache.files)){bt.disabled=true;bt.textContent=_t('zMaking');try{await photoFiles(u)}catch(_){}bt.disabled=false;bt.textContent=_t('zAgain');return}
     try{if(navigator.canShare&&navigator.canShare({files:pcache.files}))await navigator.share({files:pcache.files});else toast(_t('pNo'))}catch(err){if(err&&err.name!=='AbortError')toast(_t('pNo'))}
-    bt.textContent=_t('pAll',(u.im||[]).length);return}
+    bt.textContent=bLbl('all');return}
   const u=cur,im=(u.im||[]),bt=$('ssave');if(!dl){toast('Máy này không cho tải tự động – nhấn giữ từng ảnh bên dưới → Lưu ảnh');$('sg').scrollIntoView({behavior:'smooth'});return}bt.disabled=true;let n=0;
   for(let k=0;k<im.length;k++){
     bt.textContent=`Đang lưu ảnh ${k+1}/${im.length}…`;
