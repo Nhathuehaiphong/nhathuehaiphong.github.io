@@ -891,7 +891,6 @@ function openNews(){xOpen('Bản tin căn mới cho nhóm CTV',`<textarea id="nt
 /* nút Tạo bài đăng trong trang chi tiết (chỉ CTV) */
 document.addEventListener('click',e=>{if(e.target.closest('#dpost')){openPost(dcur)}});
 new MutationObserver(()=>{if($('dbox').hidden||$('dcmp'))return;const a=document.querySelector('#dsh .dact');if(!a)return;
-  if(!dGuest){const b=document.createElement('button');b.type='button';b.className='btn ghost';b.id='dpost';b.innerHTML=IC.send+'Zalo | Facebook';a.appendChild(b)}
   const c=document.createElement('button');c.type='button';c.className='btn ghost'+(dGuest?' wide':'');c.id='dcmp';a.appendChild(c);dcmpSync()}).observe($('dsh'),{childList:true});
 /* mở theo link: #ss-... (so sánh) và #du-an-... (dự án) */
 function fromHash2(){const h=location.hash.slice(1);
