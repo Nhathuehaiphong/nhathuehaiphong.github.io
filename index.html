@@ -519,7 +519,6 @@ function msg(u){
   const f=FIT[u.pn]||FIT[pnGroup(u.pn)];if(f)L.push('👨‍👩‍👧 '+f);
   L.push(LINE);
   L.push(u.s==='Trống'?'🟢 CĂN ĐANG TRỐNG – XEM NHÀ NGAY':'🟡 CĂN SẮP TRỐNG'+(ntD(u)?' TỪ '+ntD(u):'')+' – ĐẶT LỊCH XEM SỚM');
-  L.push(`📸 Xem ảnh & thông tin: ${unitUrl(u)}`);
   L.push(`📲 Liên hệ: ${myPhone()}`);
   return L.join('\n');
 }
@@ -553,7 +552,7 @@ function msgL(u){
   const L=[`${X.flag} ${head}`,`🏠 ${X.kind(n,plus,pn)}`,LINE,u.g!=null?X.price(u.g):X.ask];
   const sp=[u.dt?X.area(u.dt):'',u.wc?X.wc(u.wc):''].filter(Boolean);if(sp.length)L.push(sp.join('  ·  '));
   L.push(LINE,...X.perks);const fk=pn==='Studio'||pn==='Dualkey'?pn:n+(plus?'+':'');const f=X.fit[fk]||X.fit[n];if(f)L.push('👨‍👩‍👧 '+f);
-  L.push(LINE,u.s==='Trống'?X.now:X.soon,'📸 '+unitUrl(u),X.contact+myPhone());return L.join('\n');
+  L.push(LINE,u.s==='Trống'?X.now:X.soon,X.contact+myPhone());return L.join('\n');
 }
 
 function chips(el,items,cur,set){
