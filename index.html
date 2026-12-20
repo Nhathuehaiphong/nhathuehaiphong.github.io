@@ -728,7 +728,7 @@ zh:{more:'查看详情',back:'返回',home:'首页',homeAll:'返回首页 · 查
 const dt=k=>(DT[lang]&&DT[lang][k])||DT.vi[k];
 const ICO={eye:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',link:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',chat:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg>',phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17v3a2 2 0 0 1-2 2A19 19 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2l1 3-2 2a16 16 0 0 0 6 6l2-2 3 1a2 2 0 0 1 2 2z"/></svg>'};
 const unitUrl=u=>'https://nhathuehaiphong.github.io/can/'+slug(u).slice(4)+'/';
-const slug=u=>'can-'+slugTxt(u.p)+'-'+fnv(String(u.p)+'|'+String(u.c));
+const slug=u=>'can-'+slugTxt(u.p)+'-'+fnv(String(u.p)+'|'+String(u.c));window.__slug=slug;
 const fdate=s=>s&&s.length>=10?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
 let dcur=-1,dlastHash='';const dGuest=/^#(can-|ss-|du-an-)/.test(location.hash)&&!(()=>{try{return sessionStorage.getItem('ctvTab')}catch(e){}})();if(dGuest)document.body.classList.add('guest');else try{sessionStorage.setItem('ctvTab','1')}catch(e){}
 function gridBtn(i,cls){let b=document.querySelector(`#grid .${cls}[data-i="${i}"]`);if(!b){fProj='';fTw='';fPn='';M=null;$('q').value='';render();b=document.querySelector(`#grid .${cls}[data-i="${i}"]`)}return b}
@@ -1184,6 +1184,25 @@ window.__setLay=v=>{lay=v;document.body.classList.remove('lay-list','lay-photo',
 window.gcQ=[];window.gcEv=function(path,title){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:path,title:title||path,event:true})}else{window.gcQ.push([path,title])}}catch(e){}};
 window.goatcounter={path:function(p){return location.hash.startsWith('#can-')&&document.body.classList.contains('guest')?'/khach-mo-link':p}};
 setTimeout(function f(){if(window.goatcounter&&window.goatcounter.count){(window.gcQ||[]).forEach(function(x){window.gcEv(x[0],x[1])});window.gcQ=[]}else setTimeout(f,800)},800);
+</script>
+<script>
+/* Hiển thị số lượt xem / copy ngay trên thẻ căn, lấy từ GoatCounter (cần bật "Allow adding visitor counts on your website" trong Settings của GoatCounter) */
+(function(){
+var HOST='https://nhathuehaiphong.goatcounter.com/counter/',cache={},grid=document.getElementById('grid');if(!grid)return;
+var st=document.createElement('style');st.textContent='.gcstat{display:flex;gap:14px;margin:8px 0 2px;font-size:12.5px;color:#5b6472}.gcstat b{color:#1b2330;font-weight:700}.gcstat span{white-space:nowrap}#gctotal{display:block;margin-top:6px;font-size:12.5px;opacity:.85}body.guest .gcstat{display:none}';document.head.appendChild(st);
+function num(j){var n=parseInt(String((j&&j.count)||'0').replace(/\D/g,''),10);return isNaN(n)?0:n}
+function one(path){if(cache[path])return cache[path];
+ var get=function(pt){return fetch(HOST+encodeURIComponent(pt)+'.json').then(function(r){return r.ok?r.json():null})};
+ return cache[path]=get(path).then(function(j){return j||get('/'+path)}).then(num).catch(function(){return null})}
+function fill(el,u){var sl=window.__slug&&window.__slug(u);if(!sl)return;
+ Promise.all(['ctv-xem/','khach-xem/','copy-tin/','copy-tin-the/','gui-zalo/'].map(function(k){return one(k+sl)})).then(function(r){
+  if(r.every(function(x){return x===null})){el.remove();return}var v=(r[0]||0)+(r[1]||0),c=(r[2]||0)+(r[3]||0)+(r[4]||0);
+  el.innerHTML='<span>👁 Xem: <b>'+v+'</b></span><span>📋 Copy tin: <b>'+c+'</b></span>'})}
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var a=e.target.closest('article.card[data-i]'),u=(window.__units||[])[+a.dataset.i];if(u)fill(e.target,u)})},{rootMargin:'300px'}):null;
+function scan(){grid.querySelectorAll('article.card[data-i]:not([data-gc])').forEach(function(a){a.setAttribute('data-gc','1');var d=document.createElement('div');d.className='gcstat';d.innerHTML='<span>👁 …</span><span>📋 …</span>';var act=a.querySelector('.act');act?act.parentNode.insertBefore(d,act):a.appendChild(d);if(io)io.observe(d);else{var u=(window.__units||[])[+a.dataset.i];if(u)fill(d,u)}})}
+new MutationObserver(scan).observe(grid,{childList:true,subtree:true});scan();
+var f=document.querySelector('footer');if(f){var t=document.createElement('small');t.id='gctotal';f.appendChild(t);one('TOTAL').then(function(n){if(n)t.textContent='👁 Tổng lượt xem trang: '+n.toLocaleString('vi-VN')})}
+})();
 </script>
 <script data-goatcounter="https://nhathuehaiphong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
