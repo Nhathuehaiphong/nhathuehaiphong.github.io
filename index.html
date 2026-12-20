@@ -479,7 +479,7 @@ function drawBanner(list){const el=$('mban');if(!M){el.innerHTML='';return}
   el.innerHTML=`<div class="mban"><p><b>🎯 Gợi ý cho khách:</b> ${esc(critText(M.c))}</p><p>${list.length?`Tìm được <b>${list.length}</b> căn phù hợp, căn hợp nhất ở đầu.`:'Chưa có căn nào khớp – thử nới ngân sách hoặc chọn "Linh hoạt".'}</p>
   <div class="acts">${list.length?'<button class="btn zalo" id="mcopy">📋 Copy tin gợi ý gửi khách</button>':''}<button class="btn ghost" id="medit">✏️ Sửa nhu cầu</button><button class="btn ghost" id="mclear">✕ Bỏ ghép, xem tất cả</button></div></div>`;
   $('medit').onclick=openMatch;$('mclear').onclick=()=>{M=null;render()};
-  if($('mcopy'))$('mcopy').onclick=async()=>{const t=matchMsg(list.slice(0,8));const ok=await copyText(t);showMsg(t,ok);if(!myPhone())toast('Nhập SĐT ở cuối trang để tin có số của bạn')};
+  if($('mcopy'))$('mcopy').onclick=async()=>{window.gcEv&&gcEv('copy-tin-ghep','Copy tin gợi ý ghép căn');const t=matchMsg(list.slice(0,8));const ok=await copyText(t);showMsg(t,ok);if(!myPhone())toast('Nhập SĐT ở cuối trang để tin có số của bạn')};
 }
 function matchMsg(list){const c=M.c;
   const L=['🏡 GỢI Ý CĂN HỘ PHÙ HỢP CHO ANH/CHỊ',LINE,'📝 Nhu cầu: '+critText(c)];
@@ -608,6 +608,7 @@ function wire(){document.querySelectorAll('#grid .track').forEach(tr=>{const car
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.nav');if(!b)return;const tr=b.parentElement.querySelector('.track');const i=Math.round(tr.scrollLeft/tr.clientWidth)+(b.classList.contains('n')?1:-1);tr.scrollTo({left:Math.max(0,Math.min(tr.children.length-1,i))*tr.clientWidth,behavior:'smooth'})});
 $('grid').addEventListener('click',async e=>{
   const b=e.target.closest('.copy');if(!b)return;
+  try{const _u=units[+b.dataset.i];window.gcEv&&gcEv('copy-tin-the/'+slug(_u),'Copy tin (thẻ): '+pname(_u.p)+' · '+_u.c)}catch(_){}
   const text=msg(units[+b.dataset.i]);
   let ok=false;
   try{await navigator.clipboard.writeText(text);ok=true}catch(err){}
@@ -665,7 +666,7 @@ async function collage(ims){
 }
 let cache={c:null,files:null};
 async function makeFiles(u){if(cache.c===u.c&&cache.files)return cache.files;const all=await Promise.all((u.im||[]).map(ld));const gs=groups(all);const files=[];for(let i=0;i<gs.length;i++){const bl=await collage(gs[i]);files.push(new File([bl],`${safeName(u)}-${i+1}.jpg`,{type:'image/jpeg'}))}cache={c:u.c,files};return files}
-$('sshare').addEventListener('click',async()=>{const u=cur;if(!u)return;const bt=$('sshare'),sp=bt.querySelector('span'),old=sp.innerHTML;const text=msgL(u);copyText(text);
+$('sshare').addEventListener('click',async()=>{const u=cur;if(!u)return;try{window.gcEv&&gcEv('gui-zalo/'+slug(u),'Gửi Zalo (ảnh+tin): '+pname(u.p)+' · '+u.c)}catch(_){}const bt=$('sshare'),sp=bt.querySelector('span'),old=sp.innerHTML;const text=msgL(u);copyText(text);
   if(!(u.im&&u.im.length)){try{await navigator.share({text})}catch(e){}return}
   if(!(cache.c===u.c&&cache.files)){bt.disabled=true;sp.textContent=_t('zMaking');try{await makeFiles(u)}catch(e){}bt.disabled=false;sp.innerHTML=_t('zAgain');return}
   try{const files=cache.files;const data={files,text};
@@ -710,7 +711,7 @@ $('lphc').addEventListener('input',e=>{const v=e.target.value.trim();store.set('
 function drawLang(){$('slang').innerHTML=LANGS.map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${v===lang}"><span class="fl">${FLAG[v]}</span><span>${l}</span></button>`).join('')}
 $('ui-lang').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;lang=b.dataset.v;try{localStorage.setItem('ctvLang',lang)}catch(_){}applyUI();if(window.__fmt)$('upd').textContent=_t('upd')+window.__fmt;if(units.length)render();if(cur&&!$('sbox').hidden)drawLang()});
 applyUI();
-$('grid').addEventListener('click',async e=>{const b=e.target.closest('.want');if(!b)return;const u=units[+b.dataset.i];const m=_t('wantMsg',pname(u.p),disp(u),u.g!=null?_t('wantPrice',u.g):'');const ok=await copyText(m);toast(ok?_t('wantOk'):_t('wantNo')+': '+disp(u))});
+$('grid').addEventListener('click',async e=>{const b=e.target.closest('.want');if(!b)return;const u=units[+b.dataset.i];const m=_t('wantMsg',pname(u.p),disp(u),u.g!=null?_t('wantPrice',u.g):'');try{window.gcEv&&gcEv('quan-tam/'+slug(u),'Khách bấm Tôi quan tâm: '+pname(u.p)+' · '+u.c)}catch(_){}const ok=await copyText(m);toast(ok?_t('wantOk'):_t('wantNo')+': '+disp(u))});
 document.body.classList.add('ctv');
 $('slang').addEventListener('click',async e=>{const b=e.target.closest('.chip');if(!b||!cur)return;lang=b.dataset.v;try{localStorage.setItem('ctvLang',lang)}catch(_){}applyUI();if(window.__fmt)$('upd').textContent=_t('upd')+window.__fmt;render();drawLang();{const im=(cur.im||[]),g=im.length<=4?1:Math.ceil(im.length/4);$('sgrid').textContent=_t('gN',g,im.length);$('ssave').textContent=_t('saveAll',im.length)}const tx=msgL(cur);$('stext').value=tx;const ok=await copyText(tx);$('s1').innerHTML=ok?'<span class="ok1">'+_t('s1ok')+'</span>':_t('s1no');$('stext').hidden=ok});
 $('lsend').addEventListener('click',e=>{if(!$('lphk').value.trim()){e.preventDefault();toast(_t('needCus'));$('lphk').focus();return}if(!$('lname').value.trim()||!$('lphc').value.trim()){e.preventDefault();toast(_t('needMe'));return}lurl();setTimeout(()=>{$('lbox').hidden=true},800)});
