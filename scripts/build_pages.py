@@ -20,6 +20,11 @@ def load_names():
 
 def pname(p): return NAMES.get(p, p)
 
+def hidden_projects():  # dự án tạm ẩn, đọc từ index.html (const AN_DU_AN=[...]) để hai nơi luôn khớp
+    s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    m = re.search(r"const AN_DU_AN=\[(.*?)\];", s, re.S)
+    return set(re.findall(r"['\"]([^'\"]+)['\"]", m.group(1))) if m else set()
+
 def slugtxt(t):
     t = unicodedata.normalize('NFD', str(t))
     t = ''.join(ch for ch in t if unicodedata.category(ch) != 'Mn').replace('đ', 'd').replace('Đ', 'd').lower()
@@ -197,7 +202,7 @@ def build_projects(units, old, new):
 def main():
     load_names()
     data = json.load(open(os.path.join(ROOT, 'data.json'), encoding='utf-8'))
-    units = data.get('units', [])
+    units = [u for u in data.get('units', []) if u.get('p') not in hidden_projects()]
     # Chỉ vẽ lại ảnh của căn có thông tin hoặc ảnh thay đổi (ghi dấu trong og/manifest.json),
     # để chạy lại nhiều lần không tạo ra thay đổi thừa.
     os.makedirs(os.path.join(ROOT, 'og'), exist_ok=True)

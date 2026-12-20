@@ -898,7 +898,9 @@ function fromHash2(){const h=location.hash.slice(1);
 window.addEventListener('hashchange',fromHash2);
 
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
-  units=d.units||[];units.forEach(u=>{if(u.im)u.im=u.im.map(x=>x+'?v=a1')});
+  /* Dự án tạm ẩn khỏi web (anh yêu cầu 20/12). Đưa lại: xóa tên dự án khỏi AN_DU_AN. build_pages.py cũng đọc danh sách này. */
+  const AN_DU_AN=['VŨ YÊN'];
+  units=(d.units||[]).filter(u=>!AN_DU_AN.includes(u.p));units.forEach(u=>{if(u.im)u.im=u.im.map(x=>x+'?v=a1')});
   /* Quy tắc kho: căn Sắp trống chỉ hiện khi ngày trống trong 15 ngày tới */
   const T0=new Date((d.updated||'').slice(0,10)||Date.now()),DAY=864e5,dd=s=>s?Math.round((new Date(s)-T0)/DAY):null;
   units=units.filter(u=>u.s==='Trống'||!u.nt||dd(u.nt)<=15);
