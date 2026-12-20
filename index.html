@@ -185,22 +185,24 @@ main{padding-block:18px 40px}
 #lbox input,#sphone{width:100%}.gw{display:grid;gap:8px}.gw img{width:100%;border-radius:8px;display:block;-webkit-touch-callout:default;user-select:auto}
 .ctv-only{display:none!important}body.ctv .ctv-only{display:flex!important}
 .step{font-size:14px;margin:0}.step b{color:var(--black)}
-.ok1{color:#127a4a;font-weight:600}
+.ok1{color:#127a4a;font-weight:600}#sbox .btn{height:auto}
+#sbox.mode-tin .m-anh,#sbox.mode-anh .m-tin{display:none!important}.act .share[data-mode]{grid-column:auto}
 </style>
 <div class="mb" id="sbox" hidden><div role="dialog" aria-labelledby="sh">
 <div class="mtop"><h3 id="sh" data-t="sTitle">Ảnh căn – lưu gửi khách</h3><button class="x" id="sx" aria-label="Đóng">✕</button></div>
-<p class="step" id="s1"></p>
-<p class="step" data-t="msgLang">Ngôn ngữ tin gửi khách:</p><div class="row" id="slang" aria-label="Ngôn ngữ tin" style="flex-wrap:wrap"></div>
-<div class="me"><label for="sphone" data-t="contact"><b>📲 Liên hệ:</b> SĐT của bạn (tự gắn vào tin)</label><input id="sphone" type="tel" inputmode="tel" placeholder="VD: 09xx xxx xxx"></div>
-<button class="btn zalo" id="sshare" style="font-size:17px;min-height:54px">📤 <span data-t="zSend">Gửi Zalo (ảnh ghép + tin)</span></button>
-<p class="step" id="shint" data-t="zHint" style="text-align:center"></p>
-<textarea id="stext" readonly hidden style="height:140px"></textarea>
-<p class="step" data-t="step2"><b>Bước 2 – Lưu ảnh:</b> bấm tạo ảnh ghép (đủ tất cả ảnh của căn), hoặc tải từng ảnh. Máy không tải được thì <b>nhấn giữ từng ảnh → Lưu ảnh</b>.</p>
-<div id="gimg" class="gw" hidden></div><div class="sg" id="sg"></div>
-<div id="gjbox" class="gw" hidden></div>
-<button class="btn solid" id="sgrid" hidden>Lưu 1 ảnh ghép (1 lớn + 3 nhỏ) – nhanh nhất</button>
-<button class="btn ghost" id="ssave" hidden>Lưu ảnh về máy</button>
-<p class="step" data-t="step3"><b>Bước 3:</b> mở Zalo của khách → gửi ảnh vừa lưu → <b>dán tin</b> vào ô chat.</p>
+<p class="step m-tin" id="s1"></p>
+<p class="step m-tin" data-t="msgLang">Ngôn ngữ tin gửi khách:</p><div class="row m-tin" id="slang" aria-label="Ngôn ngữ tin" style="flex-wrap:wrap"></div>
+<div class="me m-tin"><label for="sphone" data-t="contact"><b>📲 Liên hệ:</b> SĐT của bạn (tự gắn vào tin)</label><input id="sphone" type="tel" inputmode="tel" placeholder="VD: 09xx xxx xxx"></div>
+<button class="btn zalo m-anh" id="sshare" style="font-size:17px;min-height:54px">📤 <span data-t="zSend">Gửi Zalo (ảnh ghép + tin)</span></button>
+<p class="step m-anh" id="shint" data-t="zHint" style="text-align:center"></p>
+<textarea id="stext" class="m-tin" readonly style="height:170px"></textarea>
+<button class="btn solid m-tin" id="scopy" style="font-size:17px;min-height:54px">📋 Copy lại tin</button>
+<p class="step m-anh" data-t="step2"><b>Bước 2 – Lưu ảnh:</b> bấm tạo ảnh ghép (đủ tất cả ảnh của căn), hoặc tải từng ảnh. Máy không tải được thì <b>nhấn giữ từng ảnh → Lưu ảnh</b>.</p>
+<div id="gimg" class="gw m-anh" hidden></div><div class="sg m-anh" id="sg"></div>
+<div id="gjbox" class="gw m-anh" hidden></div>
+<button class="btn solid m-anh" id="sgrid" hidden>Lưu 1 ảnh ghép (1 lớn + 3 nhỏ) – nhanh nhất</button>
+<button class="btn ghost m-anh" id="ssave" hidden>Lưu ảnh về máy</button>
+<p class="step m-anh" data-t="step3"><b>Bước 3:</b> mở Zalo của khách → gửi ảnh vừa lưu → <b>dán tin</b> vào ô chat.</p>
 <div class="mbot"><button class="btn solid" id="sclose" data-t="close">✕ Đóng – quay lại danh sách</button></div>
 </div></div>
 <div class="mb" id="lbox" hidden><div role="dialog" aria-labelledby="lh">
@@ -351,7 +353,7 @@ const LANGS=[['vi','Tiếng Việt'],['en','English'],['ja','日本語'],['ko','
 const UI={
 vi:{brandTag:'Kho nội bộ cộng tác viên',h1:'Kho căn hộ cho thuê',intro:'Chọn dự án, mở ảnh căn và copy tin gửi khách. Mọi thắc mắc liên hệ quản lý kho 0936-839-278.',upd:'Cập nhật ',stFree:'Căn đang trống',stSoon:'Căn sắp trống',stProj:'Dự án',lProj:'Dự án',lQ:'Tìm căn',pQ:'Tòa hoặc tầng, VD: Lotus',lSort:'Sắp xếp',so0:'Nổi bật',so1:'Giá tăng dần',so2:'Giá giảm dần',so3:'Theo dự án',allProj:n=>`Tất cả ${n} dự án`,projN:(p,n)=>`${p} (${n} căn)`,allTw:'Tất cả tòa',all:'Tất cả',count:n=>`<b>${n}</b> căn`,at:' tại ',
  kType:'Loại căn',kArea:'Diện tích',kBath:'Phòng tắm',kDir:'Hướng',kPos:'Vị trí',corner:'Căn góc',kSpec:'Thông số',updating:'Đang cập nhật',gt:'⭐ Giá tốt',nw:'Mới về',noImg:'Ảnh đang cập nhật',price:g=>'<b>'+fmtPrice(g)+'</b> triệu/tháng',priceNa:'Giá: liên hệ quản lý kho',bShare:'Copy Tin | Ảnh | Tư Vấn Khách',bLead:'Báo có khách xem căn này',empty:'Không có căn nào khớp bộ lọc. Thử bỏ bớt điều kiện.',
- sTitle:'Ảnh căn – lưu gửi khách',s1ok:'✓ Bước 1 – Tin đã được copy sẵn.',s1no:'<b>Bước 1 – Copy tin:</b> bấm vào ô dưới, chọn tất cả rồi copy.',msgLang:'Ngôn ngữ tin gửi khách:',contact:'<b>📲 Liên hệ:</b> SĐT của bạn (tự gắn vào tin)',step2:'<b>Bước 2 – Lưu ảnh:</b> bấm tạo ảnh ghép (đủ tất cả ảnh của căn), hoặc tải từng ảnh. Máy không tải được thì <b>nhấn giữ từng ảnh → Lưu ảnh</b>.',noPhotos:'Căn này chưa có ảnh – hỏi quản lý kho để xin ảnh.',g1:'Lưu 1 ảnh ghép (1 lớn + 3 nhỏ) – nhanh nhất',gN:(g,n)=>`Tạo ${g} ảnh ghép (1 lớn + 3 nhỏ) – đủ cả ${n} ảnh`,saveAll:n=>`Tải tất cả ${n} ảnh về máy`,step3:'<b>Bước 3:</b> mở Zalo của khách → gửi ảnh vừa lưu → <b>dán tin</b> vào ô chat.',close:'✕ Đóng – quay lại danh sách',making:'Đang ghép ảnh…',madeN:n=>`Đã tạo ${n} ảnh ghép – nhấn giữ từng ảnh → Lưu ảnh`,savedN:n=>`Đã lưu ${n} ảnh ghép – mở Zalo gửi khách rồi dán tin`,noPhone:'Nhập SĐT ở ô "Liên hệ" để tin có số của bạn',
+ sTitle:'Ảnh căn – lưu gửi khách',s1ok:'✓ Đã copy tin – mở Zalo của khách và dán vào.',s1no:'<b>Copy tin:</b> bấm vào ô dưới, chọn tất cả rồi copy.',msgLang:'Ngôn ngữ tin gửi khách:',contact:'<b>📲 Liên hệ:</b> SĐT của bạn (tự gắn vào tin)',step2:'<b>Lưu ảnh:</b> bấm tạo ảnh ghép (đủ tất cả ảnh của căn), hoặc tải từng ảnh. Máy không tải được thì <b>nhấn giữ từng ảnh → Lưu ảnh</b>.',noPhotos:'Căn này chưa có ảnh – hỏi quản lý kho để xin ảnh.',g1:'Lưu 1 ảnh ghép (1 lớn + 3 nhỏ) – nhanh nhất',gN:(g,n)=>`Tạo ${g} ảnh ghép (1 lớn + 3 nhỏ) – đủ cả ${n} ảnh`,saveAll:n=>`Tải tất cả ${n} ảnh về máy`,step3:'<b>Gửi khách:</b> mở Zalo của khách → gửi ảnh vừa lưu → <b>dán tin</b> (bấm nút Copy tin ở thẻ căn) vào ô chat.',close:'✕ Đóng – quay lại danh sách',making:'Đang ghép ảnh…',madeN:n=>`Đã tạo ${n} ảnh ghép – nhấn giữ từng ảnh → Lưu ảnh`,savedN:n=>`Đã lưu ${n} ảnh ghép – mở Zalo gửi khách rồi dán tin`,noPhone:'Nhập SĐT ở ô "Liên hệ" để tin có số của bạn',
  lTitle:'Báo có khách xem căn',lCan:'Căn:',lPhk:'<b>SĐT của khách</b> (bắt buộc)',lTime:'<b>Khách muốn xem lúc nào?</b>',pTime:'VD: chiều nay 5h, sáng mai…',lNote:'<b>Ghi chú về khách</b>',pNote:'Số người ở, thời gian thuê, ngân sách…',lName:'<b>Tên của bạn (CTV)</b>',lPhc:'<b>SĐT của bạn</b>',lSend:'Gửi báo khách',lHint:'Bấm <b>Gửi báo khách</b> → <b>Mở liên kết</b> → form đã điền sẵn hết, chỉ cần bấm nút <b>Gửi báo khách</b> màu xanh ở cuối form.',needCus:'Nhập SĐT của khách trước nhé',needMe:'Nhập tên và SĐT của bạn trước nhé',
  fName:'<b>Tên của bạn</b>',fPhone:'<b>SĐT của bạn</b> — tự gắn vào tin gửi khách',copy:'© Thuê Nhà Hải Phòng · Trao giá trị – Nhận niềm tin · Tài liệu nội bộ, vui lòng không chia sẻ ra ngoài',free:'Trống',soon:'Sắp Trống'},
 en:{brandTag:'Collaborator listings',h1:'Apartments for rent',intro:'Choose a project, view photos and copy the listing to send. Questions: 0936-839-278.',upd:'Updated ',stFree:'Available now',stSoon:'Available soon',stProj:'Projects',lProj:'Project',lQ:'Search',pQ:'Tower or floor, e.g. Lotus',lSort:'Sort',so0:'Featured',so1:'Price: low to high',so2:'Price: high to low',so3:'By project',allProj:n=>`All ${n} projects`,projN:(p,n)=>`${p} (${n} units)`,allTw:'All towers',all:'All',count:n=>`<b>${n}</b> units`,at:' in ',
@@ -391,6 +393,7 @@ const isCTV=true;
 
 const DIRW={en:{'Đông':'East','Tây':'West','Nam':'South','Bắc':'North'},ja:{'Đông':'東','Tây':'西','Nam':'南','Bắc':'北'},ko:{'Đông':'동','Tây':'서','Nam':'남','Bắc':'북'},zh:{'Đông':'东','Tây':'西','Nam':'南','Bắc':'北'}};
 let lang='vi';try{lang=localStorage.getItem('ctvLang')||'vi'}catch(e){}if(!UI[lang])lang='vi';
+const BTX={tin:{vi:'Copy tin',en:'Copy text',ja:'文をコピー',ko:'글 복사',zh:'复制文案'},anh:{vi:'Lưu ảnh',en:'Save photos',ja:'写真を保存',ko:'사진 저장',zh:'保存照片'}};const bTx=k=>BTX[k][lang]||BTX[k].vi;const BTT={tin:{vi:'Copy tin gửi khách',en:'Copy listing text'},anh:{vi:'Lưu ảnh căn',en:'Save unit photos'}};
 const _t=(k,...a)=>{const v=(UI[lang]&&UI[lang][k]!==undefined?UI[lang][k]:UI.vi[k]);return typeof v==='function'?v(...a):v};
 const typeL=x=>lang==='vi'?x:(TYPEL[lang]?.[x]||x);
 const pnL=pn=>{if(lang==='vi'||!pn)return pn;if(pn==='Studio'||pn==='Dualkey')return typeL(pn);const m=pn.match(/^(\d)\s*ngủ\s*(\+)?/);if(!m)return pn;const b=typeL(m[1]+' ngủ');return b+(m[2]?(lang==='en'?' + study':lang==='ja'?'＋書斎':lang==='ko'?' + 서재':'+书房'):'')};
@@ -591,8 +594,7 @@ function render(){
 <p class="price">${u.g!=null?_t('price',u.g):'<span class="na">'+_t('priceNa')+'</span>'}</p>
 ${M&&M.r.get(u)?'<p class="why">'+M.r.get(u).w.map(x=>`<span class="${x[0]==='!'?'w':''}">${esc(x.replace(/^!/,''))}</span>`).join('')+'</p>':''}
 <dl class="spec">${spec||'<div><dt>'+_t('kSpec')+'</dt><dd>'+_t('updating')+'</dd></div>'}</dl>
-<div class="act"><button class="more" type="button">${ICO.eye}${esc(dt('more'))}</button>${isCTV?`<button class="btn zalo wide share" data-i="${units.indexOf(u)}">${IC.copy}${_t('bShare')}</button>
-<button class="btn lead wide lead-b" data-i="${units.indexOf(u)}">${IC.user}${_t('bLead')}</button>`:`<button class="btn zalo wide want" data-i="${units.indexOf(u)}">${_t('want')}</button>`}</div></div></article>`}catch(err){console.error(err);return ''}}).join(''):'<div class="empty">'+_t('empty')+'</div>';
+<div class="act"><button class="more" type="button">${ICO.eye}${esc(dt('more'))}</button>${isCTV?`<button class="btn zalo share" data-mode="tin" data-i="${units.indexOf(u)}">${IC.copy}${bTx('tin')}</button><button class="btn solid share" data-mode="anh" data-i="${units.indexOf(u)}">${IC.img}${bTx('anh')}</button>`:`<button class="btn zalo wide want" data-i="${units.indexOf(u)}">${_t('want')}</button>`}</div></div></article>`}catch(err){console.error(err);return ''}}).join(''):'<div class="empty">'+_t('empty')+'</div>';
   if(feat){const cnt2=p=>units.filter(u=>u.p===p).length;const ps=[...new Set(units.map(u=>u.p))].sort((a,b)=>cnt2(b)-cnt2(a));
     $('grid').insertAdjacentHTML('beforeend',`<div class="allp"><h3>Xem theo dự án</h3><div>${ps.map(p=>`<button type="button" data-p="${esc(p)}">${esc(pname(p))} <b>${cnt2(p)}</b></button>`).join('')}</div></div>`)}
   wire();
@@ -622,15 +624,17 @@ let dl=null,cur=null;const SITE=true;
 const fname=(u,k)=>`${safeName(u)}-${k+1}.jpg`;
 $('grid').addEventListener('click',async e=>{
   const b=e.target.closest('.share');if(!b)return;
+  const mode=b.dataset.mode==='anh'?'anh':'tin';$('sbox').classList.toggle('mode-tin',mode==='tin');$('sbox').classList.toggle('mode-anh',mode==='anh');$('sh').textContent=(BTT[mode][lang]||BTT[mode].vi);
   const u=units[+b.dataset.i],text=msgL(u),im=(u.im||[]);cur=u;drawLang();
-  const copied=await copyText(text);
+  const copied=mode==='tin'?await copyText(text):true;
   $('s1').innerHTML=copied?'<span class="ok1">'+_t('s1ok')+'</span>':_t('s1no');
-  $('stext').hidden=copied;$('stext').value=text;$('sphone').value=myPhone();
+  $('stext').hidden=false;$('stext').value=text;$('sphone').value=myPhone();
   $('sg').innerHTML=im.length?im.map((x,k)=>`<img src="${esc(x)}" alt="Ảnh ${k+1}">`).join(''):'<p class="step">'+_t('noPhotos')+'</p>';
   $('ssave').hidden=!im.length;$('sgrid').hidden=!(im.length>1);{const g=im.length<=4?1:Math.ceil(im.length/4);$('sgrid').textContent=_t('gN',g,im.length);}$('gimg').hidden=true;$('ssave').textContent=_t('saveAll',im.length);{const gj=u.gj||[],gb=$('gjbox'),use=false;gb.hidden=!use;gb.innerHTML=use?gj.map((id,k)=>`<a class="btn solid" href="https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w2048" target="_blank" rel="noopener">${_t('gjBtn',k+1,gj.length)}</a>`).join('')+`<p class="step" style="text-align:center">${_t('gjHint')}</p>`:'';if(use){$('sgrid').hidden=true;$('ssave').hidden=true}document.querySelectorAll('#sbox [data-t=step2],#sbox [data-t=step3]').forEach(e=>e.hidden=use);$('sg').hidden=use;}
-  $('sbox').hidden=false;if(u.im&&u.im.length){makeFiles(u).catch(()=>{});photoFiles(u).catch(()=>{})}if(SITE)$('ssave').textContent=_t('pAll',im.length);
-  if(!myPhone())toast(_t('noPhone'));
+  $('sbox').hidden=false;if(mode==='anh'&&u.im&&u.im.length){makeFiles(u).catch(()=>{});photoFiles(u).catch(()=>{})}if(SITE)$('ssave').textContent=_t('pAll',im.length);
+  if(!myPhone()&&mode==='tin')toast(_t('noPhone'));
 });
+$('scopy').addEventListener('click',async()=>{const ok=await copyText($('stext').value);toast(ok?_t('s1ok'):_t('s1no'))});
 let pcache={c:null,files:null};
 async function photoFiles(u){if(pcache.c===u.c&&pcache.files)return pcache.files;const files=await Promise.all((u.im||[]).map((src,k)=>fetch(src).then(r=>r.blob()).then(b=>new File([b],`${u.c.replace(/[^\w-]+/g,'-')}-anh-${k+1}.jpg`,{type:'image/jpeg'}))));pcache={c:u.c,files};return files}
 $('ssave').addEventListener('click',async e=>{if(SITE){const u=cur,bt=$('ssave');if(!u)return;
@@ -750,7 +754,7 @@ ${tags.length?`<div class="dtags">${tags.map(t=>`<span>${esc(t)}</span>`).join('
 <dl class="dspec">${spec}</dl>
 <p class="dnote">${esc(dt('note'))}</p>
 ${simH}<button type="button" id="dhome" class="dhome">← ${esc(dt('homeAll'))}</button></div></div>
-<div class="dact">${(isCTV&&!dGuest)?`<button class="btn zalo wide" id="dshare">${IC.copy}${_t('bShare')}</button><button class="btn lead" id="dlead">${IC.user}${_t('bLead')}</button><button class="btn ghost" id="dcopy">${ICO.link}${esc(dt('link'))}</button>`:`<button class="btn zalo wide" id="dcopy">${ICO.link}${esc(dt('link'))}</button>`}</div>`;
+<div class="dact">${(isCTV&&!dGuest)?`<button class="btn zalo" id="dtin">${IC.copy}${bTx('tin')}</button><button class="btn solid" id="danh">${IC.img}${bTx('anh')}</button><button class="btn ghost" id="dcopy">${ICO.link}${esc(dt('link'))}</button>`:`<button class="btn zalo wide" id="dcopy">${ICO.link}${esc(dt('link'))}</button>`}</div>`;
   $('dbox').hidden=false;document.body.style.overflow='hidden';$('dsh').scrollTop=0;
   window.gcEv&&gcEv((dGuest?'khach-xem/':'ctv-xem/')+slug(u),(dGuest?'Khách xem: ':'CTV xem: ')+pname(u.p)+' · '+u.c);
   const h='#'+slug(u);if(push&&location.hash!==h){dlastHash=h;try{history.pushState({d:i},'',h)}catch(e){location.hash=h}}
@@ -768,14 +772,14 @@ $('dbox').addEventListener('click',async e=>{
   if(e.target.closest('#dhome')){closeD();try{window.scrollTo({top:0,behavior:'smooth'})}catch(_){window.scrollTo(0,0)}return}
   const s=e.target.closest('.dsim button');if(s)return openD(+s.dataset.i);
   if(e.target.closest('#dlink,#dcopy')){const u=units[dcur];window.gcEv&&gcEv('copy-link/'+slug(u),'Copy link căn: '+pname(u.p)+' · '+u.c);const url=unitUrl(u);const ok=await copyText(url);toast(ok?dt('linkOk'):url);return}
-  if(e.target.closest('#dshare')){const i=dcur;closeD(false);const b=gridBtn(i,'share');if(b)b.click();return}
-  if(e.target.closest('#dlead')){const i=dcur;closeD(false);const b=gridBtn(i,'lead-b');if(b)b.click();return}
+  if(e.target.closest('#dtin')){const i=dcur;closeD(false);const b=gridBtn(i,'share[data-mode="tin"]');if(b)b.click();return}
+  if(e.target.closest('#danh')){const i=dcur;closeD(false);const b=gridBtn(i,'share[data-mode="anh"]');if(b)b.click();return}
 });
 document.addEventListener('keydown',e=>{if($('dbox').hidden)return;if(e.key==='Escape')closeD();if(e.key==='ArrowRight'&&$('dn'))$('dn').click();if(e.key==='ArrowLeft'&&$('dp'))$('dp').click()});
 $('grid').addEventListener('click',e=>{if(e.target.closest('.nav,.btn,.dots'))return;const hit=e.target.closest('.more,.car,.code');if(!hit)return;const a=hit.closest('article[data-i]');if(a)openD(+a.dataset.i)});
 const fromHash=()=>{const h=location.hash.slice(1);if(!h.startsWith('can-')){closeD(false);return}const i=units.findIndex(u=>slug(u)===h);if(i>=0)openD(i,false)};
 window.addEventListener('popstate',fromHash);
-document.addEventListener('click',e=>{const b=e.target.closest('#grid .share,#grid .lead-b');if(!b)return;const u=units[+b.dataset.i];if(!u)return;const sh=b.classList.contains('share');window.gcEv&&gcEv((sh?'copy-tin/':'bao-khach/')+slug(u),(sh?'Copy tin + ảnh: ':'Báo có khách: ')+pname(u.p)+' · '+u.c)},true);window.addEventListener('hashchange',fromHash);
+document.addEventListener('click',e=>{const b=e.target.closest('#grid .share,#grid .lead-b');if(!b)return;const u=units[+b.dataset.i];if(!u)return;const sh=b.classList.contains('share');window.gcEv&&gcEv((sh?(b.dataset.mode==='anh'?'luu-anh/':'copy-tin/'):'bao-khach/')+slug(u),(sh?(b.dataset.mode==='anh'?'Lưu ảnh: ':'Copy tin: '):'Báo có khách: ')+pname(u.p)+' · '+u.c)},true);window.addEventListener('hashchange',fromHash);
 
 /* ===== Tạo bài đăng · So sánh căn · Bản tin căn mới · Link dự án ===== */
 const SURL='https://nhathuehaiphong.github.io';
@@ -1143,7 +1147,7 @@ body.lay-compact .more{min-height:calc(38px*var(--s))!important;font-size:calc(1
 body.lay-compact .car .nav,body.lay-compact .car .dots{display:none}
 body.lay-compact .bdg span{font-size:calc(10.5px*var(--s))!important;padding:3px 6px}
 
-body.lay-photo .act .share{font-size:0!important;gap:0}body.lay-photo .act .share svg{width:18px;height:18px}body.lay-photo .act .share::after{content:'Copy tin + ảnh';font-size:calc(13px*var(--s))}
+body.lay-photo .act .share{font-size:0!important;gap:0}body.lay-photo .act .share svg{width:18px;height:18px}body.lay-photo .act .share::after{content:'Copy tin';font-size:calc(13px*var(--s))}body.lay-photo .act .share[data-mode=anh]::after{content:'Lưu ảnh'}
 body.lay-photo .card:not(:has(.track)) .inner{background:linear-gradient(transparent,rgba(17,17,17,.9) 40%)}
 body.lay-photo .card:not(:has(.track)) .noimg{padding-bottom:55%}
 
@@ -1189,17 +1193,17 @@ setTimeout(function f(){if(window.goatcounter&&window.goatcounter.count){(window
 /* Hiển thị số lượt xem / copy ngay trên thẻ căn, lấy từ GoatCounter (cần bật "Allow adding visitor counts on your website" trong Settings của GoatCounter) */
 (function(){
 var HOST='https://nhathuehaiphong.goatcounter.com/counter/',cache={},grid=document.getElementById('grid');if(!grid)return;
-var st=document.createElement('style');st.textContent='.gcstat{display:flex;gap:10px;margin:10px 0 6px}.gcstat span{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:16px;color:#33506b;background:#eaf3fb;border:1px solid #cfe2f3;border-radius:10px;padding:9px 8px}.gcstat b{font-size:20px;font-weight:800;color:#0b3d66}#gctotal{display:block;margin-top:8px;font-size:16px;font-weight:600;opacity:.95}body.guest .gcstat{display:none}';document.head.appendChild(st);
+var st=document.createElement('style');st.textContent='.gcstat{display:flex;gap:8px;margin:10px 0 6px}.gcstat span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;font-size:14px;color:#33506b;background:#eaf3fb;border:1px solid #cfe2f3;border-radius:10px;padding:7px 4px;line-height:1.25}.gcstat b{font-size:22px;font-weight:800;color:#0b3d66}#gctotal{display:block;margin-top:8px;font-size:16px;font-weight:600;opacity:.95}body.guest .gcstat{display:none}';document.head.appendChild(st);
 function num(j){var n=parseInt(String((j&&j.count)||'0').replace(/\D/g,''),10);return isNaN(n)?0:n}
 function one(path){if(cache[path])return cache[path];
  var get=function(pt){return fetch(HOST+encodeURIComponent(pt)+'.json').then(function(r){return r.ok?r.json():null})};
  return cache[path]=get(path).then(function(j){return j||get('/'+path)}).then(num).catch(function(){return null})}
 function fill(el,u){var sl=window.__slug&&window.__slug(u);if(!sl)return;
- Promise.all(['ctv-xem/','khach-xem/','copy-tin/','copy-tin-the/','gui-zalo/'].map(function(k){return one(k+sl)})).then(function(r){
-  if(r.every(function(x){return x===null})){el.remove();return}var v=(r[0]||0)+(r[1]||0),c=(r[2]||0)+(r[3]||0)+(r[4]||0);
-  el.innerHTML='<span>👁 Xem: <b>'+v+'</b></span><span>📋 Copy tin: <b>'+c+'</b></span>'})}
+ Promise.all(['ctv-xem/','khach-xem/','copy-tin/','copy-tin-the/','luu-anh/','gui-zalo/'].map(function(k){return one(k+sl)})).then(function(r){
+  if(r.every(function(x){return x===null})){el.remove();return}var v=(r[0]||0)+(r[1]||0),c=(r[2]||0)+(r[3]||0),a=(r[4]||0)+(r[5]||0);
+  el.innerHTML='<span><b>'+v+'</b>👁 Lượt xem</span><span><b>'+c+'</b>📋 Copy tin</span><span><b>'+a+'</b>🖼 Lưu ảnh</span>'})}
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var a=e.target.closest('article.card[data-i]'),u=(window.__units||[])[+a.dataset.i];if(u)fill(e.target,u)})},{rootMargin:'300px'}):null;
-function scan(){grid.querySelectorAll('article.card[data-i]:not([data-gc])').forEach(function(a){a.setAttribute('data-gc','1');var d=document.createElement('div');d.className='gcstat';d.innerHTML='<span>👁 …</span><span>📋 …</span>';var act=a.querySelector('.act');act?act.parentNode.insertBefore(d,act):a.appendChild(d);if(io)io.observe(d);else{var u=(window.__units||[])[+a.dataset.i];if(u)fill(d,u)}})}
+function scan(){grid.querySelectorAll('article.card[data-i]:not([data-gc])').forEach(function(a){a.setAttribute('data-gc','1');var d=document.createElement('div');d.className='gcstat';d.innerHTML='<span><b>…</b>👁 Lượt xem</span><span><b>…</b>📋 Copy tin</span><span><b>…</b>🖼 Lưu ảnh</span>';var act=a.querySelector('.act');act?act.parentNode.insertBefore(d,act):a.appendChild(d);if(io)io.observe(d);else{var u=(window.__units||[])[+a.dataset.i];if(u)fill(d,u)}})}
 new MutationObserver(scan).observe(grid,{childList:true,subtree:true});scan();
 var f=document.querySelector('footer');if(f){var t=document.createElement('small');t.id='gctotal';f.appendChild(t);one('TOTAL').then(function(n){if(n)t.textContent='👁 Tổng lượt xem trang: '+n.toLocaleString('vi-VN')})}
 })();
