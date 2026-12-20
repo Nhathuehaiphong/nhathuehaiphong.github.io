@@ -25,6 +25,11 @@ def hidden_projects():  # dự án tạm ẩn, đọc từ index.html (const AN_
     m = re.search(r"const AN_DU_AN=\[(.*?)\];", s, re.S)
     return set(re.findall(r"['\"]([^'\"]+)['\"]", m.group(1))) if m else set()
 
+def min_price():  # giá tối thiểu (triệu) để lên web, đọc từ index.html (const GIA_TOI_THIEU=...)
+    s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    m = re.search(r"const GIA_TOI_THIEU=([0-9.]+);", s)
+    return float(m.group(1)) if m else 0
+
 def slugtxt(t):
     t = unicodedata.normalize('NFD', str(t))
     t = ''.join(ch for ch in t if unicodedata.category(ch) != 'Mn').replace('đ', 'd').replace('Đ', 'd').lower()
@@ -202,7 +207,8 @@ def build_projects(units, old, new):
 def main():
     load_names()
     data = json.load(open(os.path.join(ROOT, 'data.json'), encoding='utf-8'))
-    units = [u for u in data.get('units', []) if u.get('p') not in hidden_projects()]
+    units = [u for u in data.get('units', []) if u.get('p') not in hidden_projects()
+             and not (u.get('g') is not None and u['g'] < min_price())]
     # Chỉ vẽ lại ảnh của căn có thông tin hoặc ảnh thay đổi (ghi dấu trong og/manifest.json),
     # để chạy lại nhiều lần không tạo ra thay đổi thừa.
     os.makedirs(os.path.join(ROOT, 'og'), exist_ok=True)
