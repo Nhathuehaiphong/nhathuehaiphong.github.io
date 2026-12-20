@@ -1189,7 +1189,7 @@ setTimeout(function f(){if(window.goatcounter&&window.goatcounter.count){(window
 /* Hiển thị số lượt xem / copy ngay trên thẻ căn, lấy từ GoatCounter (cần bật "Allow adding visitor counts on your website" trong Settings của GoatCounter) */
 (function(){
 var HOST='https://nhathuehaiphong.goatcounter.com/counter/',cache={},grid=document.getElementById('grid');if(!grid)return;
-var st=document.createElement('style');st.textContent='.gcstat{display:flex;gap:14px;margin:8px 0 2px;font-size:12.5px;color:#5b6472}.gcstat b{color:#1b2330;font-weight:700}.gcstat span{white-space:nowrap}#gctotal{display:block;margin-top:6px;font-size:12.5px;opacity:.85}body.guest .gcstat{display:none}';document.head.appendChild(st);
+var st=document.createElement('style');st.textContent='.gcstat{display:flex;gap:10px;margin:10px 0 6px}.gcstat span{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:16px;color:#33506b;background:#eaf3fb;border:1px solid #cfe2f3;border-radius:10px;padding:9px 8px}.gcstat b{font-size:20px;font-weight:800;color:#0b3d66}#gctotal{display:block;margin-top:8px;font-size:16px;font-weight:600;opacity:.95}body.guest .gcstat{display:none}';document.head.appendChild(st);
 function num(j){var n=parseInt(String((j&&j.count)||'0').replace(/\D/g,''),10);return isNaN(n)?0:n}
 function one(path){if(cache[path])return cache[path];
  var get=function(pt){return fetch(HOST+encodeURIComponent(pt)+'.json').then(function(r){return r.ok?r.json():null})};
