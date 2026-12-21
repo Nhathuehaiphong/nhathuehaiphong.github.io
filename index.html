@@ -1186,14 +1186,11 @@ body.lay-photo #grid .card .code{color:#fff!important}body.lay-photo #grid .act 
 #dsh.isfull #dtin,#dsh.isfull #danh,#dsh.isfull #dpost,#dsh.isfull #dcmp{display:none!important}
 
 /* 21/12: thanh số liệu 5 ô (Tổng, Trống, Sắp trống, Full, Dự án), 2 hàng */
-/* 21/12 anh xem thử phương án 2: Tổng số căn to, 4 ô nhỏ bên dưới */
-.stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}
-.stats div:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;padding:10px 0 4px!important;border:0!important}
-.stats div:first-child b{font-size:44px!important;line-height:1}
-.stats div:first-child span{font-size:14px!important;font-weight:600;color:#111!important}
-.stats div:nth-child(n+2){border:1px solid #d9d9d9!important;border-radius:10px;background:#fff;text-align:center;padding:8px 4px!important}
-.stats div:nth-child(n+2) b{font-size:22px!important}
-.stats div:nth-child(n+2) span{font-size:12px!important}
+.stats{row-gap:0;grid-template-columns:repeat(6,1fr)!important}
+.stats div{grid-column:span 2;text-align:center;padding:10px 6px!important}
+.stats div:nth-child(n+4){grid-column:span 3;border-top:1px solid #d9d9d9}
+.stats div:nth-child(4){border-left:0!important}
+.stats div:first-child{padding-left:6px!important}
 /* 21/12 anh: bỏ nút So sánh giá và Bản tin căn mới ở đầu trang */
 #tprice,#tnews{display:none!important}
 #ctvtools:has(#tproj[hidden]){display:none!important}
