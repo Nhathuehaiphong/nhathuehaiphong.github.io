@@ -344,7 +344,7 @@ body.guest #ctvtools{display:none!important}
 <div id="cbar" hidden><span id="ctxt"></span><button type="button" class="go" id="cgo">So sánh giá</button><button type="button" class="clr" id="cclr">Bỏ chọn</button></div>
 <script>
 {
-const NAMES={HHCM:'Hoàng Huy Commerce',WF:'Water Front','VIN MARINA':'Vinhomes Marina',MINATO:'The Minato Residence',SENTOSA:'Sentosa','LÔ 22 LHP':'Lê Hồng Phong',NEXTSIDE:'Nextside Garden','GOLDEN CROWN':'Golden Crown',LVK:'Làng Việt Kiều',VC:'Văn Cao','LẠCH TRAY':'Lạch Tray','LÊ HỒNG PHONG':'Lê Hồng Phong','VŨ YÊN':'Vũ Yên',LAKESIDE:'Lakeside Garden','VIN IMPERIA':'Vinhomes Imperia'};
+const NAMES={HHCM:'Hoàng Huy Commerce',WF:'Water Front','VIN MARINA':'Vinhomes Marina',MINATO:'The Minato Residence',SENTOSA:'Sentosa','LÔ 22 LHP':'Lê Hồng Phong',NEXTSIDE:'Nextside Garden','GOLDEN CROWN':'Golden Crown',LVK:'Làng Việt Kiều',VC:'Văn Cao','LẠCH TRAY':'Lạch Tray','LÊ HỒNG PHONG':'Lê Hồng Phong','VŨ YÊN':'Vũ Yên',LAKESIDE:'Lakeside Garden',HHGR:'Hoàng Huy Grand','VIN IMPERIA':'Vinhomes Imperia'};
 const pname=p=>NAMES[p]||p;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -901,7 +901,7 @@ window.addEventListener('hashchange',fromHash2);
 
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   /* Dự án tạm ẩn khỏi web (anh yêu cầu 20/12). Đưa lại: xóa tên dự án khỏi AN_DU_AN. build_pages.py cũng đọc danh sách này. */
-  const AN_DU_AN=['VŨ YÊN'];
+  const AN_DU_AN=['VŨ YÊN','HHLT'];/* HHLT: anh bảo bỏ 21/12 */
   /* Không đưa lên web căn có giá dưới GIA_TOI_THIEU triệu (anh yêu cầu 20/12). build_pages.py cũng đọc số này. */
   const GIA_TOI_THIEU=5;
   units=(d.units||[]).filter(u=>!AN_DU_AN.includes(u.p)&&!(u.g!=null&&u.g<GIA_TOI_THIEU));units.forEach(u=>{if(u.im)u.im=u.im.map(x=>x+'?v=a1')});
