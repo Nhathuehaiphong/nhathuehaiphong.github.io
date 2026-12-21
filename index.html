@@ -1186,8 +1186,14 @@ body.lay-photo #grid .card .code{color:#fff!important}body.lay-photo #grid .act 
 #dsh.isfull #dtin,#dsh.isfull #danh,#dsh.isfull #dpost,#dsh.isfull #dcmp{display:none!important}
 
 /* 21/12: thanh số liệu 5 ô (Tổng, Trống, Sắp trống, Full, Dự án), 2 hàng */
-.stats{row-gap:12px}
-.stats div:nth-child(4){border-left:0!important;padding-left:0!important}
+.stats{row-gap:0;grid-template-columns:repeat(6,1fr)!important}
+.stats div{grid-column:span 2;text-align:center;padding:10px 6px!important}
+.stats div:nth-child(n+4){grid-column:span 3;border-top:1px solid #d9d9d9}
+.stats div:nth-child(4){border-left:0!important}
+.stats div:first-child{padding-left:6px!important}
+/* 21/12 anh: bỏ nút So sánh giá và Bản tin căn mới ở đầu trang */
+#tprice,#tnews{display:none!important}
+#ctvtools:has(#tproj[hidden]){display:none!important}
 .stats div:first-child b{color:#111!important}.stats div:nth-child(2) b{color:var(--acc)!important}
 .stats .sfull b{color:#b3261e!important}
 .stats span{white-space:normal!important;display:block;line-height:1.3}
