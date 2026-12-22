@@ -13,3 +13,6 @@
 - Từ STT 412 trở đi, căn Văn Cao dùng mã `VC-<STT>`, căn Vinhomes Imperia dùng mã `VI-<STT>` (giống `VM-`, `WF-`). Không đổi về số nhà/tên tòa.
 - VM-417 và VM-418 dùng chung một bộ ảnh `img/vm-418-*.jpg`.
 - Các ảnh sau trong thư mục Drive đã cố ý KHÔNG đưa lên web (có logo, có chữ, trùng ảnh hoặc có người trên TV), không thêm lại: VM-415_06; VM-418_06 đến VM-418_16; VM-425_08; VC-434_05, _06, _07.
+
+## Đã bao điện nước (thêm 22/12/2026)
+- `bdn`: true khi giá thuê đã bao điện nước (Ghi chú trong Airtable có "ĐÃ BAO điện nước"). Web hiện dòng này dưới giá và trong tin copy. Khi cập nhật kho phải giữ nguyên trường này; nếu giá đổi sang loại chưa bao thì bỏ đi.
