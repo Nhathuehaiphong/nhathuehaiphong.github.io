@@ -39,3 +39,4 @@
 - `g` là giá dài hạn, `gn` là giá ngắn hạn, cùng đơn vị triệu/tháng (Airtable: cột "Giá ngắn hạn"). Có `gn` nghĩa là chủ nhà nhận khách ngắn hạn; để trống thì không ghi trường này.
 - Nút Dài hạn / Ngắn hạn trên trang chỉ hiện khi có ít nhất 1 căn chưa Full có `gn`. Không chia theo số tháng (anh chốt).
 - Danh sách dự án homestay ở `duan` trong `homestay/data.json`; dự án chưa có căn tự hiện mờ "sắp có".
+- Ảnh homestay bên MP: `img/hs-mp-<số>-<n>.jpg`, lấy từ album nhóm Zalo ngày 22/12/2026. MP-12 đã cố ý bỏ 6 ảnh (có người soi gương/bóng người, ảnh ghép), không thêm lại. MP-02, 05, 08, 10, 18, 19 chưa có ảnh.
