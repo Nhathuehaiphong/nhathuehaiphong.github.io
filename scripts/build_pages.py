@@ -210,7 +210,7 @@ def main():
     data = json.load(open(os.path.join(ROOT, 'data.json'), encoding='utf-8'))
     units = [u for u in data.get('units', []) if u.get('p') not in hidden_projects()
              and not (u.get('g') is not None and u['g'] < min_price())
-             and u.get('s') != 'Full']  # căn Full chỉ hiện mờ trên trang chủ, không tạo trang riêng
+             and u.get('s') != 'Full']  # căn Full chỉ hiện trên trang chủ (dòng đỏ "ĐÃ CHO THUÊ"), không tạo trang riêng
     # Chỉ vẽ lại ảnh của căn có thông tin hoặc ảnh thay đổi (ghi dấu trong og/manifest.json),
     # để chạy lại nhiều lần không tạo ra thay đổi thừa.
     os.makedirs(os.path.join(ROOT, 'og'), exist_ok=True)
