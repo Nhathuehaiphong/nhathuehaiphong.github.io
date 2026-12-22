@@ -5,6 +5,6 @@
 - Căn Sắp trống: chỉ hiện khi ngày trống `nt` trong vòng 15 ngày tới; chưa có `nt` thì gắn "Cần xác minh ngày trống".
 - Trang chủ chỉ hiện 6 căn: tối đa 3 căn Giá tốt (`gt`) + căn Mới về; muốn xem hết thì chọn dự án hoặc bộ lọc.
 
-## Ảnh căn trên web (quy tắc từ 17/12/2026)
-- Mọi ảnh lên web dùng **kiểu A "sáng tự nhiên"**. Đẩy ảnh gốc vào `img/` là GitHub tự làm sáng (scripts/lam_sang_anh.py); ảnh đã xử lý ghi trong `img/.da-lam-sang.json` nên không bị làm sáng 2 lần.
-- Ảnh có người, bóng người hoặc người phản chiếu: bỏ hẳn, không đưa lên web, không cắt.
+## Ảnh căn trên web (quy tắc từ 20/12/2026, thay quy tắc 17/12)
+- Ảnh để NGUYÊN như anh gửi: không làm sáng, không chỉnh màu. GitHub không còn tự làm sáng ảnh (scripts/lam_sang_anh.py chỉ dùng khi anh yêu cầu).
+- Giữ TẤT CẢ ảnh anh gửi cho một căn (quy tắc 18/12), không bỏ ảnh, không hỏi lại.
