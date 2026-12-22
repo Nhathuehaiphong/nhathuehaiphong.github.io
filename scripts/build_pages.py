@@ -78,7 +78,7 @@ def price(g):
 
 def specs(u):
     a = [u.get('pn') or '']
-    if u.get('dt'): a.append(('%g' % u['dt']).replace('.', ',') + ' m²')
+    if u.get('dt'): a.append(('%g' % u['dt']) + ' m²')
     if u.get('wc'): a.append('%s WC' % u['wc'])
     if u.get('h'): a.append('Hướng ' + u['h'])
     if u.get('bdn'): a.append('Đã bao điện nước')

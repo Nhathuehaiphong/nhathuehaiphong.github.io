@@ -490,7 +490,7 @@ function matchMsg(list){const c=M.c;
   const L=['🏡 GỢI Ý CĂN HỘ PHÙ HỢP CHO ANH/CHỊ',LINE,'📝 Nhu cầu: '+critText(c)];
   if(c.note)L.push('💬 '+c.note);
   L.push(LINE);
-  list.forEach((u,i)=>{const sp=[u.pn,u.dt?String(u.dt).replace('.',',')+' m²':'',u.goc?'căn góc':''].filter(Boolean).join(' · ');
+  list.forEach((u,i)=>{const sp=[u.pn,u.dt?String(u.dt)+' m²':'',u.goc?'căn góc':''].filter(Boolean).join(' · ');
     L.push(`${i+1}️⃣ ${pname(u.p)}${tower(u.c)?' – '+(/cml/i.test(tower(u.c))?'Camellia':tower(u.c)):''} – ${disp(u)}`);
     L.push(`   ${sp||'Căn hộ'} | ${u.g!=null?fmtPrice(u.g)+' triệu/tháng':'giá liên hệ'} | ${u.s==='Trống'?'🟢 trống':'🟡 sắp trống'+(ntD(u)?' từ '+ntD(u):'')}`)});
   L.push(LINE,'👉 Anh/chị ưng căn nào nhắn em mã căn để em gửi ảnh chi tiết và hẹn lịch xem nhà nhé!');
@@ -519,7 +519,7 @@ function msg(u){
   const t=tower(u.c),k=hash(u.c);
   const L=[`🇻🇳🇻🇳🇻🇳 ${pname(u.p).toUpperCase()}${t?' – TÒA '+t.toUpperCase():''}`,`🏠 ${kind(u.pn)}`,LINE];
   L.push(u.g!=null?`🏷️ Giá thuê: ${fmtPrice(u.g)} triệu/tháng`:'🏷️ Giá thuê: liên hệ');if(u.bdn&&u.g!=null)L.push('⚡ '+BDN.vi);
-  const sp=[u.dt?`📐 Diện tích: ${String(u.dt).replace('.',',')} m²`:'',u.wc?`🚿 ${u.wc} WC`:''].filter(Boolean);
+  const sp=[u.dt?`📐 Diện tích: ${String(u.dt)} m²`:'',u.wc?`🚿 ${u.wc} WC`:''].filter(Boolean);
   if(sp.length)L.push(sp.join('  ·  '));
   L.push(LINE);
   PERKS.forEach((v,i)=>L.push(v[(k+i)%v.length]));
@@ -590,7 +590,7 @@ function render(){
   $('count').innerHTML=feat?`<b>${list.length}</b> căn nổi bật · ${allN} căn trong kho, chọn dự án để xem hết`:`${_t('count',list.length)}${fProj?_t('at')+esc(pname(fProj)):''}${fTw?' · '+esc(fTw):''}${fPn?' · '+esc(typeL(fPn)):''}`;
   $('grid').innerHTML=list.length?list.map((u,i)=>{try{
     const row=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
-    const row4=(k,v)=>`<div><dt>${k}</dt><dd>${v?esc(v):'<span class="na">—</span>'}</dd></div>`;const spec=row4(_t('kType'),pnL(u.pn))+row4(_t('kArea'),u.dt?(lang==='vi'?String(u.dt).replace('.',','):String(u.dt))+' m²':'')+row4(_t('kBath'),u.wc?u.wc+' WC':'')+row4(_t('kDir'),[dirL(u.h),u.goc?_t('corner'):''].filter(Boolean).join(' · '));
+    const row4=(k,v)=>`<div><dt>${k}</dt><dd>${v?esc(v):'<span class="na">—</span>'}</dd></div>`;const spec=row4(_t('kType'),pnL(u.pn))+row4(_t('kArea'),u.dt?String(u.dt)+' m²':'')+row4(_t('kBath'),u.wc?u.wc+' WC':'')+row4(_t('kDir'),[dirL(u.h),u.goc?_t('corner'):''].filter(Boolean).join(' · '));
     const im=u.im||[];
     const bdg=(u.gt||isNew(u)||u.xm)?`<div class="bdg">${u.gt?'<span class="gt">'+_t('gt')+'</span>':''}${isNew(u)?'<span class="nw">'+_t('nw')+'</span>':''}${u.xm?'<span class="xm ctv-only">'+(u.xm==='old'?'Cần xác minh':'Cần xác minh ngày trống')+'</span>':''}</div>`:'';
     const car=im.length?`<div class="car">${bdg}<div class="track">${im.map((x,k)=>`<img src="${esc(x)}" alt="Ảnh ${k+1} ${esc(disp(u))}" loading="lazy">`).join('')}</div>${im.length>1?`<button class="nav p" aria-label="Ảnh trước">‹</button><button class="nav n" aria-label="Ảnh sau">›</button><span class="cnt">1/${im.length}</span><div class="dots">${im.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>`:''}</div>`:`<div class="car">${bdg}<div class="noimg"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:.4" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>${_t('noImg')}</div></div>`;
@@ -743,7 +743,7 @@ function gridBtn(i,cls){let b=document.querySelector(`#grid .${cls}[data-i="${i}
 function openD(i,push=true){const u=units[i];if(!u)return;dcur=i;
   const im=u.im||[],tw=towerOf(u);
   const row=(k,v)=>v?`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`:'';const rowA=(k,v)=>`<div><dt>${esc(k)}</dt><dd${v?'':' class="na"'}>${esc(v||dt('na'))}</dd></div>`;
-  const area=u.dt?(lang==='vi'?String(u.dt).replace('.',','):String(u.dt))+' m²':'';
+  const area=u.dt?String(u.dt)+' m²':'';
   const spec=rowA(dt('type'),pnL(u.pn))+rowA(dt('area'),area)+rowA(dt('wc'),u.wc?u.wc+' WC':'')+rowA(dt('dir'),dirL(u.h))+row(dt('proj'),pname(u.p))+row(dt('tw'),tw)+(u.goc?row(dt('pos'),dt('corner')):'')+row(dt('st'),stL(u.s))+(u.s==='Sắp Trống'&&u.nt?row(dt('free'),fdate(u.nt)):'')+row(dt('upd'),fdate(u.t));
   const tags=[u.gt?dt('hot'):'',isNew(u)?dt('nw'):'',u.goc?dt('corner'):'',im.length?im.length+' '+dt('photo'):''].filter(Boolean);
   const gal=im.length?`<div class="dgal"><div class="dtr" id="dtr">${im.map((x,k)=>`<img src="${esc(x)}" alt="Ảnh ${k+1} ${esc(disp(u))}" ${k>1?'loading="lazy"':''}>`).join('')}</div>${im.length>1?`<button class="nav p" id="dp" aria-label="${esc(dt('prev'))}">‹</button><button class="nav n" id="dn" aria-label="${esc(dt('next'))}">›</button>`:''}<span class="dcnt" id="dcnt">1/${im.length}</span></div>${im.length>1?`<div class="dth" id="dth">${im.map((x,k)=>`<button data-k="${k}" aria-current="${k===0}" aria-label="Ảnh ${k+1}"><img src="${esc(x)}" alt=""></button>`).join('')}</div>`:''}`:`<div class="dgal"><div class="dnoimg">${esc(dt('noimg'))}</div></div>`;
@@ -791,7 +791,7 @@ const tagOf=t=>'#'+slugTxt(t).replace(/-/g,'');
 const projUrl=p=>SURL+'/du-an/'+slugTxt(p)+'/';
 const stTxt=u=>u.s==='Trống'?'Trống – xem nhà ngay':('Sắp trống'+(u.nt?' từ '+u.nt.slice(8,10)+'/'+u.nt.slice(5,7):''));
 const priceTxt=u=>u.g!=null?fmtPrice(u.g)+' triệu/tháng':'Giá: liên hệ';
-const areaTxt=u=>u.dt?String(u.dt).replace('.',',')+' m²':'';
+const areaTxt=u=>u.dt?String(u.dt)+' m²':'';
 function xOpen(title,html){$('xtitle').textContent=title;$('xbody').innerHTML=html;$('xbox').hidden=false;document.body.style.overflow='hidden';$('xbody').scrollTop=0}
 function xClose(){$('xbox').hidden=true;if($('dbox').hidden)document.body.style.overflow=''}
 $('xclose').addEventListener('click',xClose);
