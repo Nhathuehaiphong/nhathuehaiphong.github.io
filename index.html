@@ -407,11 +407,11 @@ const IC={img:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" wid
 let units=[],fProj='',fPn='',fTw='';
 const towerOf=u=>{const c=(u.c||''),P=(u.p||'').toUpperCase();if(P.includes('HHCM')){if(/tulip/i.test(c))return'Tulip';if(/cml|camellia/i.test(c))return'Camellia';if(/lotus/i.test(c))return'Lotus';return''}if(P.includes('MINATO')){const m=c.match(/CT\s*([12])/i);return m?'CT'+m[1]:''}if(P.includes('LAKE')){const m=c.trim().match(/^([AB])\b|^([AB])\d|\b([AB])$/i);const t=m&&(m[1]||m[2]||m[3]);return t?'Tháp '+t.toUpperCase():''}return''};
 const FLW={vi:f=>'Tầng '+f,en:f=>'Floor '+f,ja:f=>f+'階',ko:f=>f+'층',zh:f=>f+'楼'};
-const floorOf=u=>{const c=String(u.c||'').trim();if(/^(WF|VM)-\d+/i.test(c))return null;const P=String(u.p||'').toUpperCase();
+const floorOf=u=>{const c=String(u.c||'').trim();if(/^(WF|VM|VC|VI)-\d+/i.test(c))return null;const P=String(u.p||'').toUpperCase();
   if(P.includes('LAKE')){const m=c.match(/^([A-Z])(\d{2})(\d{2})$/i);return m?{f:String(+m[2]),tw:'Tháp '+m[1].toUpperCase()}:null}
   const tg=c.match(/^Tầng\s*(\d{1,2})(?!\d)/i);if(tg)return{f:tg[1],tw:towerOf(u)};
   const m=c.match(/^(\d{1,2}[A-Z]?)(\d{2})(?!\d)/i);if(!m)return null;const f=m[1].replace(/^0+/,'');if(!f||/^[A-Z]/i.test(f))return null;return{f:f.toUpperCase(),tw:towerOf(u)}};
-const disp=u=>{const c=String(u.c||'');if(/^(WF|VM)-\d+/i.test(c))return c;const fl=floorOf(u);const tw=(fl&&fl.tw)||towerOf(u);
+const disp=u=>{const c=String(u.c||'');if(/^(WF|VM|VC|VI)-\d+/i.test(c))return c;const fl=floorOf(u);const tw=(fl&&fl.tw)||towerOf(u);
   if(fl)return (FLW[lang]||FLW.vi)(fl.f)+(tw?' · '+tw:'');return tw||(u.pn?pnL(u.pn):'')||(lang==='vi'?'Căn hộ':'Apartment')};
 const fnv=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
 const slugTxt=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');

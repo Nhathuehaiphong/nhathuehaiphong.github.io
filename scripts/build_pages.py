@@ -59,7 +59,7 @@ def tower(u):
 
 def disp(u):  # "Tầng 25 · Camellia" thay cho mã căn đầy đủ
     c, P = str(u.get('c', '')).strip(), str(u.get('p', '')).upper()
-    if re.match(r'^(WF|VM)-\d+', c, re.I): return c
+    if re.match(r'^(WF|VM|VC|VI)-\d+', c, re.I): return c
     if 'LAKE' in P:
         m = re.match(r'^([A-Z])(\d{2})(\d{2})$', c, re.I)
         return 'Tầng %d · Tháp %s' % (int(m.group(2)), m.group(1).upper()) if m else 'Căn hộ'
