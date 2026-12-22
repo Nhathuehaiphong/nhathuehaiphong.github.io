@@ -24,9 +24,10 @@ h1{font-size:clamp(32px,8.5vw,48px);line-height:1.08;font-weight:800;margin:26px
 <nav class="kn"><a href="/">Căn hộ thuê tháng</a><a href="/homestay/" aria-current="page">Homestay</a></nav>
 <main class="w">
 <h1>Homestay Hải Phòng</h1>
-<p class="lead">Chọn giờ nhận và giờ trả phòng, trang hiện căn còn trống và tính sẵn tổng tiền.</p>
+<p class="lead">Chọn giờ nhận và giờ trả phòng, trang đưa ra căn phù hợp và tính sẵn tổng tiền.</p>
 <p class="upd" id="upd">Đang tải lịch…</p>
 <style>
+.mh{font-size:22px;line-height:1.2;font-weight:800;margin:22px 0 0}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 0 20px;border-bottom:1px solid var(--ink)}
 .form label,.lb{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
 .form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important}
@@ -36,9 +37,9 @@ h1{font-size:clamp(32px,8.5vw,48px);line-height:1.08;font-weight:800;margin:26px
 .lh{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;font-size:18px}.lh button{height:48px;border:0;background:none;font-size:28px;font-weight:700}.lh button:disabled{color:#ccc}
 #lg{margin:0 0 8px;text-align:center;font-weight:600;font-size:14.5px;color:var(--deep)}
 .ld{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px}.ld span{text-align:center;font-size:13px;font-weight:600;color:var(--mute);padding-bottom:4px}
-.ld button{min-height:54px;border:0;background:none;padding:4px 0;font-weight:700;font-size:17px;line-height:1.15}.ld button small{display:block;font-size:13px;font-weight:600;color:var(--ok)}
-.ld .le{color:#b3261e}.ld .h0 small{color:#8a857a;font-weight:500}.ld button:disabled{color:#c4c0b6}
-.ld .in{background:#f3e6c4}.ld .dau,.ld .cuoi{background:var(--gold);color:#fff}.ld .dau small,.ld .cuoi small{color:#fff}
+.ld button{min-height:46px;border:0;background:none;padding:4px 0;font-weight:700;font-size:17px;line-height:1.15}
+.ld .le{color:#b3261e}.ld button:disabled{color:#c4c0b6}
+.ld .in{background:#f3e6c4}.ld .dau,.ld .cuoi{background:var(--gold);color:#fff}
 .tq{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tq button{min-height:84px;border:2px solid var(--ink);border-radius:2px;background:#fff;text-align:left;padding:8px 12px}
 .tq span{display:block;font-size:14px;font-weight:600}.tq b{display:block;font-size:24px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}.tq i{font-style:normal;font-weight:600;font-size:15px}
 .tq button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -55,6 +56,7 @@ h1{font-size:clamp(32px,8.5vw,48px);line-height:1.08;font-weight:800;margin:26px
 @media(max-width:520px){.ng{grid-template-columns:1fr 1fr}.ng>div:first-child{grid-column:1/-1}}
 @media(min-width:800px){.form{grid-template-columns:repeat(4,1fr)}}
 </style>
+<h2 class="mh">Chọn theo nhu cầu</h2>
 <div class="form">
 <div class="full"><label for="da">Dự án</label><select id="da"></select></div>
 <div class="full tq" id="tq"></div>
@@ -64,7 +66,7 @@ h1{font-size:clamp(32px,8.5vw,48px);line-height:1.08;font-weight:800;margin:26px
 <div class="full"><span class="lb">Loại căn</span><div class="chips" id="loai"></div></div>
 </div>
 <style>
-.sum{font-size:18px;font-weight:700;margin:20px 0 12px}
+.mh.sum{margin:24px 0 14px}
 #list{display:grid;gap:16px}@media(min-width:800px){#list{grid-template-columns:1fr 1fr}}
 article{border-top:4px solid var(--ink);background:#fff;padding:16px;display:grid;gap:12px;align-content:start}
 article h2{margin:0;font-size:24px;line-height:1.15;font-weight:800;color:var(--navy)}
@@ -82,7 +84,7 @@ article .s{margin:2px 0 0;color:var(--mute);font-size:15px}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;font-weight:600;font-size:15px;width:max-content;max-width:92vw}
 </style>
-<p class="sum" id="sum" role="status"></p>
+<h2 class="mh sum" id="sum" role="status"></h2>
 <div id="list"></div>
 </main>
 <div id="toast" role="status" hidden></div>
@@ -143,8 +145,8 @@ function veLich(){const t=ym(today)+S.m,y=Math.floor(t/12),m=t%12,a=ix(`${y}-${S
   $('lg').textContent=S.p?'Chọn ngày trả phòng':'Chọn ngày nhận phòng';
  const us=D.u.filter(loc),d1=ng(S.a),d2=ng(S.b);let s=['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<span>${x}</span>`).join('')+(S.m?'<i></i>'.repeat((wd(a)+6)%7):'');
  const dau=S.m?a:Math.max(a,today-(wd(today)+6)%7);if(!S.m&&dau===a)s+='<i></i>'.repeat((wd(a)+6)%7);
- for(let k=dau;k<a+n;k++){const off=k<(S.p?d1:today)||k>D.last,c=off?0:us.filter(u=>nightFree(u,k)).length,cl=[c?'':'h0',us.some(u=>u.le.has(iso(k)))?'le':'',k===d1?'dau':k===d2?'cuoi':k>d1&&k<d2?'in':''].join(' ');
-  s+=`<button type="button" data-k="${k}" class="${cl}"${off?' disabled':''} aria-label="${TH[wd(k)]} ${dm(k)}, ${c} căn trống">${k-a+1}<small>${off?'&nbsp;':c?c+' căn':'kín'}</small></button>`}
+ for(let k=dau;k<a+n;k++){const off=k<(S.p?d1:today)||k>D.last,cl=[us.some(u=>u.le.has(iso(k)))?'le':'',k===d1?'dau':k===d2?'cuoi':k>d1&&k<d2?'in':''].join(' ');
+  s+=`<button type="button" data-k="${k}" class="${cl}"${off?' disabled':''} aria-label="${TH[wd(k)]} ${dm(k)}">${k-a+1}</button>`}
  $('ld').innerHTML=s;
  const x=S.p?S.b:S.a,k=ng(x);
  $('tq').innerHTML=[['Nhận phòng',S.a],['Trả phòng',S.b]].map(([l,v],i)=>`<button type="button" data-p="${i}" aria-pressed="${S.p===i}"><span>${l}</span><b>${hh(v)}</b><i>${TH[wd(ng(v))]} ${dm(ng(v))}</i></button>`).join('');
@@ -154,11 +156,11 @@ function veLich(){const t=ym(today)+S.m,y=Math.floor(t/12),m=t%12,a=ix(`${y}-${S
 function ve(){
  veLich();
  $('ng').innerHTML=[['nl','Người lớn',1],['t2','Trẻ 6–12 tuổi',0],['t1','Trẻ dưới 6 tuổi',0]].map(([k,l,m])=>`<div><span class="lb">${l}</span><div class="st"><button type="button" data-k="${k}" data-d="-1" aria-label="Bớt ${l}"${S[k]<=m?' disabled':''}>−</button><span>${S[k]}</span><button type="button" data-k="${k}" data-d="1" aria-label="Thêm ${l}"${S[k]>=10?' disabled':''}>+</button></div></div>`).join('');
- $('da').innerHTML=[['','Tất cả dự án',D.u.length],...DA.map(x=>[x,x,D.u.filter(u=>daOf(u)===x).length])].map(([v,l,n])=>`<option value="${esc(v)}"${S.da===v?' selected':''}${n?'':' disabled'}>${esc(l)} ${n?`(${n} căn)`:'· sắp có'}</option>`).join('');
+ $('da').innerHTML=[['','Tất cả dự án',D.u.length],...DA.map(x=>[x,x,D.u.filter(u=>daOf(u)===x).length])].map(([v,l,n])=>`<option value="${esc(v)}"${S.da===v?' selected':''}${n?'':' disabled'}>${esc(l)} ${n?'':'· sắp có'}</option>`).join('');
  $('loai').innerHTML=[['','Tất cả'],['1','1 ngủ +'],['2','2 ngủ'],['3','3 ngủ']].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${S.loai===v}">${l}</button>`).join('');
  const past=S.a<nowH;
  const all=D.u.filter(loc).map(tinhGan);kq=past?[]:all.filter(r=>r.ok).sort((a,b)=>(a.lech||0)-(b.lech||0)||a.sum-b.sum);
- $('sum').textContent=past?'Giờ nhận đã qua, hãy chọn giờ khác':(n=>n===kq.length&&n?`${n} căn trống, nhưng lệch vài tiếng`:n?`${kq.length-n} căn trống đúng giờ, ${n} căn lệch vài tiếng`:`${kq.length} căn còn trống`)(kq.filter(x=>x.lech).length);
+ $('sum').textContent=past?'Giờ nhận đã qua, hãy chọn giờ khác':'Các lựa chọn phù hợp';
  $('list').innerHTML=kq.length?kq.map((r,i)=>`<article>${(r.u.im||[]).length?`<div class="gw"><div class="gal">${r.u.im.map(x=>`<img src="/${esc(x)}" alt="Ảnh căn ${esc(r.u.so)}" loading="lazy">`).join('')}</div>${r.u.im.length>1?'<button type="button" class="gp" aria-label="Ảnh trước">‹</button><button type="button" class="gn" aria-label="Ảnh sau">›</button>':''}<span>1/${r.u.im.length}</span></div>`:''}<div><h2>${ten(r.u)}</h2><p class="s">${esc(r.u.so)} · ${esc(daOf(r.u))} · ${r.G.n}${r.u.dt?' · '+String(r.u.dt)+' m²':''}${(r.u.im||[]).length?'':' · ảnh đang cập nhật'}</p></div>${r.lech?`<p class="lu">${r.lu.filter(x=>x.startsWith('Lệch')).join('. ')}</p>`:''}<div class="tot"><b>${tien(r.sum)}</b><span>${r.mt}</span></div><ul class="ct">${r.ct.map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul>${r.lu.filter(x=>!x.startsWith('Lệch')).map(x=>`<p class="lu">${x}</p>`).join('')}<div class="rq"><p>Quy định căn này</p><ul>${quy(r.u).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div${(r.u.im||[]).length?' class="hai"':' style="display:grid"'}><button type="button" class="cp tin" data-i="${i}">Copy tin</button>${(r.u.im||[]).length?`<button type="button" class="cp anh" data-i="${i}">Lưu ảnh (${r.u.im.length})</button>`:''}</div></article>`).join(''):`<p class="emp">Không có căn trống đúng giờ này. Thử đổi ngày, giờ hoặc loại căn.</p>`;
 }
 $('ng').onclick=e=>{const b=e.target.closest('button');if(b){S[b.dataset.k]+=+b.dataset.d;ve()}};
