@@ -52,3 +52,4 @@
 - Tiêu chuẩn khách và tiền thêm người gắn vào TỪNG CĂN, vì mỗi chủ nhà một kiểu (anh chốt 23/12/2026); không làm bảng chung. Căn khác quy định chung của chủ thì ghi `gia.nl`, `gia.te` và `them` {nl, tre} vào chính căn đó.
 - Hai ô Check-in (xanh đậm) và Check-out (vàng đậm) đặt CẠNH NHAU, to và nổi bật như nhau; lịch và giờ nằm chung bên dưới, đổi màu theo ô đang chọn (anh yêu cầu 23/12/2026).
 - Ảnh homestay Mopius lấy từ 2 nhóm Zalo: "CTV Mopius Apartment - HHCM" và "Nhà Thuê HP - Mopius" (tên căn nằm NGAY DƯỚI bộ ảnh). MP-05, MP-10 lấy 23/12/2026; MP-05 bỏ 2 ảnh có người trong gương. Còn thiếu ảnh: MP-02, 08, 18, 19.
+- Mục số khách (người lớn, trẻ em) đặt ĐẦU TIÊN trong form homestay. Căn chưa có tiêu chuẩn / mức thêm người thì tạm tính phụ thu 0đ; căn nào có `nl` + `them` thì tự cộng (anh chốt 23/12/2026).
