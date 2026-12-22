@@ -53,4 +53,4 @@
 - Hai ô Check-in (xanh đậm) và Check-out (vàng đậm) đặt CẠNH NHAU, to và nổi bật như nhau; lịch và giờ nằm chung bên dưới, đổi màu theo ô đang chọn (anh yêu cầu 23/12/2026).
 - Ảnh homestay Mopius lấy từ 2 nhóm Zalo: "CTV Mopius Apartment - HHCM" và "Nhà Thuê HP - Mopius" (tên căn nằm NGAY DƯỚI bộ ảnh). MP-05, MP-10 lấy 23/12/2026; MP-05 bỏ 2 ảnh có người trong gương. Còn thiếu ảnh: MP-02, 08, 18, 19.
 - Mục số khách (người lớn, trẻ em) đặt ĐẦU TIÊN trong form homestay. Căn chưa có tiêu chuẩn / mức thêm người thì tạm tính phụ thu 0đ; căn nào có `nl` + `them` thì tự cộng (anh chốt 23/12/2026).
-- Căn vướng khách khác vài tiếng ("lệch giờ") xếp nhóm riêng dưới tiêu đề "Căn không ở đủ giờ khách chọn", ghi rõ giá tính đến giờ nào.
+- Căn KHÔNG trống đủ giờ khách chọn (dù chỉ vướng 1 tiếng) thì ẨN HẲN, không hiện "lệch giờ" (anh chốt 23/12/2026).
