@@ -48,3 +48,5 @@
 - Mục `lx` trong `homestay/data.json`: 32 căn mã VM-/VC-/VI- (412–443), cũng cho thuê tháng ở trang chủ, dùng chung ảnh với trang chủ. Dự án của từng căn ghi ở `duan` của căn.
 - `gia.g` = [ngày thường, thứ 6, thứ 7, lễ], nghìn đồng; `null` = bên cho thuê chưa báo giá lễ, trang tạm tính giá cuối tuần và ghi cần xác nhận. `khonggio`: không có giá theo giờ, nên khách chọn tới 6 tiếng thì không hiện. `khonglich`: bên này chỉ báo còn/hết phòng, không có lịch theo ngày.
 - Airtable: cột "Giá homestay ngày thường" và "Giá homestay cuối tuần" (nghìn/đêm). Căn chuyển Full thì bỏ khỏi `lx`.
+- Bấm vào căn mở trang chi tiết (`/homestay/#mp-07`): ảnh lớn, tổng tiền, thông tin căn, bảng giá, quy định, copy link. Quy định nằm ở trang chi tiết và trong tin copy, thẻ căn chỉ để thông tin chính (23/12/2026).
+- Tiền thêm người hiện ngay dưới chỗ chọn số khách; bên không có `them` (LX) thì ghi "hỏi lại".
