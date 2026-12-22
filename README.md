@@ -43,3 +43,8 @@
 - Khách tự bấm giờ nhận và giờ trả (22/12/2026, thay kiểu Theo đêm / Theo giờ). Tới 6 tiếng tính theo giờ (tối thiểu 3 tiếng); lâu hơn tính theo đêm, cộng giờ nhận sớm / trả muộn; sớm hoặc muộn quá 6 tiếng tính thêm 1 ngày.
 - Trên thẻ căn KHÔNG hiện lịch 14 đêm, ngày kín hay danh sách căn kín (anh bỏ 22/12/2026): chỉ hiện căn hợp với giờ khách chọn.
 - Lịch chọn ngày và ô dự án KHÔNG ghi số căn (anh bỏ 22/12/2026). Bố cục: trên là "Chọn theo nhu cầu", dưới là "Các lựa chọn phù hợp".
+
+## Homestay bên LX (thêm 23/12/2026)
+- Mục `lx` trong `homestay/data.json`: 32 căn mã VM-/VC-/VI- (412–443), cũng cho thuê tháng ở trang chủ, dùng chung ảnh với trang chủ. Dự án của từng căn ghi ở `duan` của căn.
+- `gia.g` = [ngày thường, thứ 6, thứ 7, lễ], nghìn đồng; `null` = bên cho thuê chưa báo giá lễ, trang tạm tính giá cuối tuần và ghi cần xác nhận. `khonggio`: không có giá theo giờ, nên khách chọn tới 6 tiếng thì không hiện. `khonglich`: bên này chỉ báo còn/hết phòng, không có lịch theo ngày.
+- Airtable: cột "Giá homestay ngày thường" và "Giá homestay cuối tuần" (nghìn/đêm). Căn chuyển Full thì bỏ khỏi `lx`.

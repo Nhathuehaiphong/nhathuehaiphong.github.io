@@ -111,30 +111,34 @@ const hit=(u,a,b)=>u.b.some(x=>x[0]<b&&x[1]>a);
 const nightFree=(u,k)=>k<=u.last&&!hit(u,k*24+18,k*24+34);
 const dai=V=>{const t=S.b-S.a,n=ng(S.b)-ng(S.a);return theoGio(V)?t+' tiếng':n?n+' đêm':t+' tiếng, tính 1 ngày'};
 function tinh(u){const G=u.G,V=u.ben,r={u,G,ct:[],lu:[]};
- if(S.nl>G.nl+2)return {...r,ok:false,cho:1};
- if(S.nl>G.nl)r.lu.push('Vượt số khách tiêu chuẩn, cần hỏi lại trước khi nhận');
- let sum=0;const ngL=Math.max(0,S.nl-G.nl),ngT=Math.max(0,S.t2-G.te);
+ /* khonggio: bên không báo giá theo giờ, số khách tiêu chuẩn, giá lễ; khonglich: bên không có lịch trống theo ngày */
+ const KG=V.khonggio,tc=KG?(G.k==='s'?2:2*G.k):G.nl;r.hoi=[];
+ if(S.nl>tc+(KG?1:2)||KG&&theoGio(V))return {...r,ok:false,cho:1};
+ if(S.nl>tc)r.lu.push('Vượt số khách tiêu chuẩn, cần hỏi lại trước khi nhận');
+ if(V.khonglich)r.hoi.push('Chưa có lịch trống theo ngày của căn này, hỏi lại quản lý trước khi báo khách');
+ let sum=0;const ngL=KG?0:Math.max(0,S.nl-G.nl),ngT=KG?0:Math.max(0,S.t2-G.te);
  const {a,b}=S,A=ng(a),B=ng(b),them=(t,v)=>{sum+=v;r.ct.push([t,tien(v)])};
  if(b>(u.last+1)*24+12||hit(u,a,b))return {...r,ok:false};
  if(theoGio(V)){const n=Math.max(b-a,V.giodau);them(V.giodau+' giờ đầu',G.h[0]);if(n>V.giodau)them(`${n-V.giodau} giờ tiếp theo × ${tien(G.h[1])}`,(n-V.giodau)*G.h[1]);
   if(ngL)them(`Thêm ${ngL} người lớn`,ngL*V.them.nl);if(ngT)them(`Thêm ${ngT} trẻ 6–12 tuổi`,ngT*V.them.tre)}
- else{const gia=k=>G.g[kind(u,k)[0]],le=k=>kind(u,k)[0]===3?' (lễ)':'';let n=B-A;
+ else{const gia=k=>{const x=kind(u,k)[0],v=G.g[x];if(v!=null)return v;r.chuale=1;return G.g[1]},le=k=>kind(u,k)[0]===3?' (lễ)':'';let n=B-A;
   if(!n){n=1;them(`1 ngày ${TH[wd(A)]} ${dm(A)}${le(A)}`,gia(A))}
   else{const som=Math.max(0,V.nhan-gi(a)),muon=Math.max(0,gi(b)-V.tra);
-   if(som>V.maxgio)them(`Nhận sớm ${som} tiếng, tính 1 ngày`,gia(A));else if(som)them(`Nhận sớm ${som} tiếng × ${tien(G.h[1])}`,som*G.h[1]);
+   if(som>V.maxgio)them(`Nhận sớm ${som} tiếng, tính 1 ngày`,gia(A));else if(som&&KG)r.chuagio=1;else if(som)them(`Nhận sớm ${som} tiếng × ${tien(G.h[1])}`,som*G.h[1]);
    for(let k=A;k<B;k++)them(`Đêm ${TH[wd(k)]} ${dm(k)}${le(k)}`,gia(k));
-   if(muon>V.maxgio)them(`Trả muộn ${muon} tiếng, tính 1 ngày`,gia(B));else if(muon)them(`Trả muộn ${muon} tiếng × ${tien(G.h[1])}`,muon*G.h[1])}
+   if(muon>V.maxgio)them(`Trả muộn ${muon} tiếng, tính 1 ngày`,gia(B));else if(muon&&KG)r.chuagio=1;else if(muon)them(`Trả muộn ${muon} tiếng × ${tien(G.h[1])}`,muon*G.h[1])}
   if(ngL)them(`Thêm ${ngL} người lớn × ${n} đêm`,ngL*V.them.nl*n);if(ngT)them(`Thêm ${ngT} trẻ 6–12 tuổi × ${n} đêm`,ngT*V.them.tre*n)}
+ if(r.chuale)r.lu.push('Đêm lễ đang tạm tính theo giá cuối tuần, giá lễ cần xác nhận lại');if(r.chuagio)r.lu.push('Chưa gồm phí nhận sớm hoặc trả muộn, cần xác nhận lại');
  r.mt=`${luc(a)} đến ${luc(b)} · ${dai(V)}`;
  return {...r,ok:true,sum}}
 /* căn chỉ vướng tối đa 4 tiếng ở đầu hoặc cuối: tính theo giờ thực nhận / thực trả được */
 function tinhGan(u){const r=tinh(u);if(r.ok||r.cho)return r;const {a,b}=S,v=u.b.find(x=>x[0]<=a&&x[1]>a),s=u.b.find(x=>x[0]>a&&x[0]<b),a2=v?v[1]:a,b2=s?s[0]:b;
  if(a2-a>4||b-b2>4||b2-a2<1)return r;S.a=a2;S.b=b2;const q=tinh(u);S.a=a;S.b=b;if(!q.ok)return r;
  if(v)q.lu.unshift('Lệch giờ: nhận được từ '+luc(a2));if(s)q.lu.unshift('Lệch giờ: phải trả trước '+luc(b2));q.lech=1;return q}
-const ten=u=>`Tầng ${esc(u.f)} · ${esc(u.tw)}`;const quy=u=>[`Tiêu chuẩn ${u.G.nl} người lớn, ${u.G.te} trẻ em`,`Nhận sớm hoặc trả muộn: ${tien(u.G.h[1])}/tiếng, quá ${u.ben.maxgio} tiếng tính thêm 1 ngày`,...u.ben.qd,...(u.qd||[])];
+const ten=u=>u.f?`Tầng ${esc(u.f)} · ${esc(u.tw)}`:esc(u.so);const quy=u=>u.ben.khonggio?[...(u.qd||[]),`Giá ngày thường ${tien(u.G.g[0])}, cuối tuần (đêm thứ 6, thứ 7) ${tien(u.G.g[1])}`,...u.ben.qd]:[`Tiêu chuẩn ${u.G.nl} người lớn, ${u.G.te} trẻ em`,`Nhận sớm hoặc trả muộn: ${tien(u.G.h[1])}/tiếng, quá ${u.ben.maxgio} tiếng tính thêm 1 ngày`,...u.ben.qd,...(u.qd||[])];
 let dt='';try{dt=localStorage.getItem('ctvPhone')||''}catch(e){}
 const nguoi=()=>[S.nl+' người lớn',S.t2?S.t2+' trẻ 6–12 tuổi':'',S.t1?S.t1+' trẻ dưới 6 tuổi':''].filter(Boolean).join(', ');
-function tin(r){return ['🏡 HOMESTAY '+daOf(r.u).toUpperCase(),`🏢 ${r.u.so} · Tầng ${r.u.f} ${r.u.tw} – ${r.G.n}`,`📅 ${r.mt}`,`👥 ${nguoi()}`,'━━━━━━━━━━━━━━',...r.ct.map(x=>`• ${x[0]}: ${x[1]}`),`💰 Tổng: ${tien(r.sum)}`,...r.lu.map(x=>'⏰ '+x),'━━━━━━━━━━━━━━','📌 Quy định căn này:',...quy(r.u).map(x=>'- '+x),dt?'📲 Liên hệ: '+dt:''].filter(Boolean).join('\n')}
+function tin(r){return ['🏡 HOMESTAY '+daOf(r.u).toUpperCase(),`🏢 ${r.u.so}${r.u.f?` · Tầng ${r.u.f} ${r.u.tw}`:''} – ${r.G.n}${r.u.dt?` · ${r.u.dt} m²`:''}`,r.u.dd?'✨ '+r.u.dd[0].toUpperCase()+r.u.dd.slice(1):'',`📅 ${r.mt}`,`👥 ${nguoi()}`,'━━━━━━━━━━━━━━',...r.ct.map(x=>`• ${x[0]}: ${x[1]}`),`💰 Tổng: ${tien(r.sum)}`,...r.lu.map(x=>'⏰ '+x),r.u.ben.khonglich?'⏰ Phòng trống sẽ được xác nhận lại trước khi đặt':'','━━━━━━━━━━━━━━','📌 Quy định căn này:',...quy(r.u).map(x=>'- '+x),dt?'📲 Liên hệ: '+dt:''].filter(Boolean).join('\n')}
 /* DB.duan: danh sách dự án homestay; dự án chưa có căn hiện mờ "sắp có". Căn có thể ghi duan riêng, không thì lấy của bên cho thuê */
 const daOf=u=>u.duan||u.ben.duan,DA=[...new Set([...(DB.duan||[]),...D.u.map(daOf)])],loc=u=>(!S.da||daOf(u)===S.da)&&(!S.loai||u.G.k===S.loai);
 let kq=[];
@@ -157,11 +161,11 @@ function ve(){
  veLich();
  $('ng').innerHTML=[['nl','Người lớn',1],['t2','Trẻ 6–12 tuổi',0],['t1','Trẻ dưới 6 tuổi',0]].map(([k,l,m])=>`<div><span class="lb">${l}</span><div class="st"><button type="button" data-k="${k}" data-d="-1" aria-label="Bớt ${l}"${S[k]<=m?' disabled':''}>−</button><span>${S[k]}</span><button type="button" data-k="${k}" data-d="1" aria-label="Thêm ${l}"${S[k]>=10?' disabled':''}>+</button></div></div>`).join('');
  $('da').innerHTML=[['','Tất cả dự án',D.u.length],...DA.map(x=>[x,x,D.u.filter(u=>daOf(u)===x).length])].map(([v,l,n])=>`<option value="${esc(v)}"${S.da===v?' selected':''}${n?'':' disabled'}>${esc(l)} ${n?'':'· sắp có'}</option>`).join('');
- $('loai').innerHTML=[['','Tất cả'],['1','1 ngủ +'],['2','2 ngủ'],['3','3 ngủ']].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${S.loai===v}">${l}</button>`).join('');
+ $('loai').innerHTML=[['','Tất cả'],['s','Studio'],['1','1 ngủ'],['2','2 ngủ'],['3','3 ngủ']].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${S.loai===v}">${l}</button>`).join('');
  const past=S.a<nowH;
  const all=D.u.filter(loc).map(tinhGan);kq=past?[]:all.filter(r=>r.ok).sort((a,b)=>(a.lech||0)-(b.lech||0)||a.sum-b.sum);
  $('sum').textContent=past?'Giờ nhận đã qua, hãy chọn giờ khác':'Các lựa chọn phù hợp';
- $('list').innerHTML=kq.length?kq.map((r,i)=>`<article>${(r.u.im||[]).length?`<div class="gw"><div class="gal">${r.u.im.map(x=>`<img src="/${esc(x)}" alt="Ảnh căn ${esc(r.u.so)}" loading="lazy">`).join('')}</div>${r.u.im.length>1?'<button type="button" class="gp" aria-label="Ảnh trước">‹</button><button type="button" class="gn" aria-label="Ảnh sau">›</button>':''}<span>1/${r.u.im.length}</span></div>`:''}<div><h2>${ten(r.u)}</h2><p class="s">${esc(r.u.so)} · ${esc(daOf(r.u))} · ${r.G.n}${r.u.dt?' · '+String(r.u.dt)+' m²':''}${(r.u.im||[]).length?'':' · ảnh đang cập nhật'}</p></div>${r.lech?`<p class="lu">${r.lu.filter(x=>x.startsWith('Lệch')).join('. ')}</p>`:''}<div class="tot"><b>${tien(r.sum)}</b><span>${r.mt}</span></div><ul class="ct">${r.ct.map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul>${r.lu.filter(x=>!x.startsWith('Lệch')).map(x=>`<p class="lu">${x}</p>`).join('')}<div class="rq"><p>Quy định căn này</p><ul>${quy(r.u).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div${(r.u.im||[]).length?' class="hai"':' style="display:grid"'}><button type="button" class="cp tin" data-i="${i}">Copy tin</button>${(r.u.im||[]).length?`<button type="button" class="cp anh" data-i="${i}">Lưu ảnh (${r.u.im.length})</button>`:''}</div></article>`).join(''):`<p class="emp">Không có căn trống đúng giờ này. Thử đổi ngày, giờ hoặc loại căn.</p>`;
+ $('list').innerHTML=kq.length?kq.map((r,i)=>`<article>${(r.u.im||[]).length?`<div class="gw"><div class="gal">${r.u.im.map(x=>`<img src="/${esc(x)}" alt="Ảnh căn ${esc(r.u.so)}" loading="lazy">`).join('')}</div>${r.u.im.length>1?'<button type="button" class="gp" aria-label="Ảnh trước">‹</button><button type="button" class="gn" aria-label="Ảnh sau">›</button>':''}<span>1/${r.u.im.length}</span></div>`:''}<div><h2>${ten(r.u)}</h2><p class="s">${r.u.f?esc(r.u.so)+' · ':''}${esc(daOf(r.u))} · ${r.G.n}${r.u.dt?' · '+String(r.u.dt)+' m²':''}${(r.u.im||[]).length?'':' · ảnh đang cập nhật'}</p>${r.u.dd?`<p class="s">${esc(r.u.dd[0].toUpperCase()+r.u.dd.slice(1))}</p>`:''}</div>${r.hoi.map(x=>`<p class="lu">${x}</p>`).join('')}${r.lech?`<p class="lu">${r.lu.filter(x=>x.startsWith('Lệch')).join('. ')}</p>`:''}<div class="tot"><b>${tien(r.sum)}</b><span>${r.mt}</span></div><ul class="ct">${r.ct.map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul>${r.lu.filter(x=>!x.startsWith('Lệch')).map(x=>`<p class="lu">${x}</p>`).join('')}<div class="rq"><p>Quy định căn này</p><ul>${quy(r.u).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div${(r.u.im||[]).length?' class="hai"':' style="display:grid"'}><button type="button" class="cp tin" data-i="${i}">Copy tin</button>${(r.u.im||[]).length?`<button type="button" class="cp anh" data-i="${i}">Lưu ảnh (${r.u.im.length})</button>`:''}</div></article>`).join(''):`<p class="emp">Không có căn trống đúng giờ này. Thử đổi ngày, giờ hoặc loại căn.</p>`;
 }
 $('ng').onclick=e=>{const b=e.target.closest('button');if(b){S[b.dataset.k]+=+b.dataset.d;ve()}};
 $('da').onchange=e=>{S.da=e.target.value;ve()};
