@@ -38,3 +38,4 @@
 ## Giá dài hạn / ngắn hạn (thêm 22/12/2026)
 - `g` là giá dài hạn, `gn` là giá ngắn hạn, cùng đơn vị triệu/tháng (Airtable: cột "Giá ngắn hạn"). Có `gn` nghĩa là chủ nhà nhận khách ngắn hạn; để trống thì không ghi trường này.
 - Nút Dài hạn / Ngắn hạn trên trang chỉ hiện khi có ít nhất 1 căn chưa Full có `gn`. Không chia theo số tháng (anh chốt).
+- Danh sách dự án homestay ở `duan` trong `homestay/data.json`; dự án chưa có căn tự hiện mờ "sắp có".
