@@ -25,3 +25,6 @@
 - Khung thẻ y hệt căn trống: ảnh rõ nét, không mờ, không gắn chữ hay nhãn lên ảnh; giá giữ nguyên cỡ và màu, không gạch.
 - Dòng ngang đỏ "ĐÃ CHO THUÊ" nằm đúng ô hai nút Copy tin / Lưu ảnh. Góc trên phải ghi "Full" chữ đỏ.
 - Tự áp dụng khi `s` = "Full" trong data.json, không phải chỉnh tay từng căn. Lịch cập nhật hằng ngày không đổi kiểu này.
+
+## Cách ghi giá thuê (anh chốt 22/12/2026)
+- Giá thuê luôn dùng dấu chấm: 6.5 triệu/tháng, không ghi 6,5. Áp dụng cho web, tin copy, ảnh xem trước link. Diện tích vẫn ghi dấu phẩy (70,8 m²).

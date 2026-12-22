@@ -74,7 +74,7 @@ def disp(u):  # "Tầng 25 · Camellia" thay cho mã căn đầy đủ
 
 def price(g):
     if g is None: return 'Giá: liên hệ'
-    return (('%g' % g).replace('.', ',')) + ' triệu/tháng'
+    return ('%g' % g) + ' triệu/tháng'
 
 def specs(u):
     a = [u.get('pn') or '']
@@ -171,7 +171,7 @@ def proj_image(p, us, out):
     line1 = '%d căn đang trống' % free if free else '%d căn sắp trống' % len(us)
     d.text((x0, 330), line1, font=fit(d, line1, maxw, 52, 'ExtraBold'), fill=GOLD)
     if gs:
-        line2 = 'Giá từ ' + ('%g' % min(gs)).replace('.', ',') + ' triệu/tháng'
+        line2 = 'Giá từ ' + ('%g' % min(gs)) + ' triệu/tháng'
         d.text((x0, 410), line2, font=fit(d, line2, maxw, 36, 'SemiBold', 22), fill=INK)
     pns = sorted({u.get('pn') for u in us if u.get('pn')})
     if pns:
@@ -198,7 +198,7 @@ def build_projects(units, old, new):
         out = os.path.join(ROOT, 'og', key + '.jpg')
         if old.get(key) != h or not os.path.exists(out): proj_image(p, us, out)
         title = 'Căn hộ cho thuê %s · %s' % (pname(p), ('%d căn đang trống' % free) if free else ('%d căn sắp trống' % len(us)))
-        desc = ' · '.join(x for x in [('Giá từ ' + ('%g' % min(gs)).replace('.', ',') + ' triệu/tháng') if gs else '', ', '.join(sorted({u.get('pn') for u in us if u.get('pn')})), 'Bấm để xem ảnh từng căn'] if x)
+        desc = ' · '.join(x for x in [('Giá từ ' + ('%g' % min(gs)) + ' triệu/tháng') if gs else '', ', '.join(sorted({u.get('pn') for u in us if u.get('pn')})), 'Bấm để xem ảnh từng căn'] if x)
         os.makedirs(os.path.join(ROOT, 'du-an', sp), exist_ok=True)
         open(os.path.join(ROOT, 'du-an', sp, 'index.html'), 'w', encoding='utf-8').write(PPAGE.format(
             title=e(title), desc=e(desc), img=e('%s/og/%s.jpg?v=%s' % (SITE, key, h[:8])),
