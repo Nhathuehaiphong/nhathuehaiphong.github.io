@@ -50,3 +50,4 @@
 - Airtable: cột "Giá homestay ngày thường" và "Giá homestay cuối tuần" (nghìn/đêm). Căn chuyển Full thì bỏ khỏi `lx`.
 - Bấm vào căn mở trang chi tiết (`/homestay/#mp-07`): ảnh lớn, tổng tiền, thông tin căn, bảng giá, quy định, copy link. Quy định nằm ở trang chi tiết và trong tin copy, thẻ căn chỉ để thông tin chính (23/12/2026).
 - Tiêu chuẩn khách và tiền thêm người gắn vào TỪNG CĂN, vì mỗi chủ nhà một kiểu (anh chốt 23/12/2026); không làm bảng chung. Căn khác quy định chung của chủ thì ghi `gia.nl`, `gia.te` và `them` {nl, tre} vào chính căn đó.
+- Hai ô Check-in (xanh đậm) và Check-out (vàng đậm) đặt CẠNH NHAU, to và nổi bật như nhau; lịch và giờ nằm chung bên dưới, đổi màu theo ô đang chọn (anh yêu cầu 23/12/2026).

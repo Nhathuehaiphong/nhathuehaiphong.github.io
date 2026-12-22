@@ -33,19 +33,23 @@ h1{font-size:clamp(32px,8.5vw,48px);line-height:1.08;font-weight:800;margin:26px
 .form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important}
 .form input,.form select{width:100%;height:50px;border:1px solid var(--ink);border-radius:2px;background:#fff;padding:0 10px;font-size:16px;font-weight:600;-webkit-appearance:none;appearance:none}
 .full{grid-column:1/-1}
-.kb{border:2px solid var(--ink);border-radius:2px;background:#fff}
-.kt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;width:100%;border:0;background:none;text-align:left;padding:12px}
-.kt span{font-weight:600;font-size:15px}.kt b{grid-column:1;font-size:23px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}.kt i{grid-column:2;grid-row:1/3;font-style:normal;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}
-#k0 .kt[aria-expanded=true]{background:var(--navy);color:#fff}#k1 .kt[aria-expanded=true]{background:var(--gold);color:#fff}
+.hk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:-6px}
+.kt{display:block;width:100%;height:100%;border:0;border-radius:2px;text-align:left;padding:12px;color:#fff;position:relative}#k0 .kt{background:var(--navy)}#k1 .kt{background:#8f6400}
+.kt strong{display:block;font-size:20px;line-height:1.2;font-weight:800}.kt span{display:block;font-size:14px;font-weight:600}.kt b{display:block;margin-top:8px;font-size:32px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}.kt em{display:block;font-style:normal;font-weight:700;font-size:16.5px}
+.kt i{display:inline-block;margin-top:9px;padding:5px 11px;border:1.5px solid #fff;border-radius:2px;font-style:normal;font-weight:700;font-size:14px}
+.kt[aria-expanded=true] i{background:#fff;color:var(--ink)}.kt[aria-expanded=true]::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-12px;border:12px solid transparent;border-bottom:0;border-top-color:var(--navy)}#k1 .kt[aria-expanded=true]::after{border-top-color:#8f6400}
+.lt{background:#fff;border:3px solid var(--navy);border-radius:2px}.lt.ra{border-color:#8f6400}
+.dc{margin:-8px -8px 4px;padding:14px 12px 10px;background:var(--navy);color:#fff;font-weight:800;font-size:18px;text-align:center}.ra .dc{background:#8f6400}
+.tiep{width:100%;min-height:54px;margin-top:12px;border:0;border-radius:2px;background:#8f6400;color:#fff;font-weight:800;font-size:17px}.ra .tiep{background:var(--ink)}
 .lt{padding:8px}
 .lh{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;font-size:18px}.lh button{height:48px;border:0;background:none;font-size:28px;font-weight:700}.lh button:disabled{color:#ccc}
 #lg{margin:0 0 8px;text-align:center;font-weight:600;font-size:14.5px;color:var(--deep)}
 .ld{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px}.ld span{text-align:center;font-size:13px;font-weight:600;color:var(--mute);padding-bottom:4px}
 .ld button{min-height:46px;border:0;background:none;padding:4px 0;font-weight:700;font-size:17px;line-height:1.15}
 .ld .le{color:#b3261e}.ld button:disabled{color:#c4c0b6}
-.ld .in{background:#f3e6c4}.ld .dau{background:var(--navy);color:#fff}.ld .cuoi{background:var(--gold);color:#fff}.ld button small{display:block;font-size:13px;font-weight:600;line-height:1.1}
+.ld .in{background:#f3e6c4}.ld .dau{background:var(--navy);color:#fff}.ld .cuoi{background:#8f6400;color:#fff}.ld button small{display:block;font-size:13px;font-weight:600;line-height:1.1}
 .gh{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:10px}.gh button{min-height:44px;padding:0;border:1px solid var(--line);border-radius:2px;background:#fff;font-weight:700;font-size:15.5px;font-variant-numeric:tabular-nums}
-.gh button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}.gh button:disabled{color:#c4c0b6;background:#f3f1ea}
+.gh button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.ra .gh button[aria-pressed=true]{background:#8f6400;border-color:#8f6400}.gh button:disabled{color:#c4c0b6;background:#f3f1ea}
 .gt{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-weight:700;font-size:15px}
 .tl{margin:0;padding:12px;background:#f3e6c4;font-weight:700;text-align:center}
 .ng{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -53,6 +57,7 @@ h1{font-size:clamp(32px,8.5vw,48px);line-height:1.08;font-weight:800;margin:26px
 .st button{height:48px;border:0;background:none;font-size:22px}
 .st button:disabled{color:#bbb}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:2px;background:#fff;font-weight:600;font-size:15px}
+#loai{gap:6px}#loai button{flex:1 1 auto;padding:0 8px}
 .chips button:disabled{border-color:var(--line);color:#8a857a;background:none;cursor:default}.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
 @media(max-width:520px){.ng{grid-template-columns:1fr 1fr}.ng>div:first-child{grid-column:1/-1}}
 @media(min-width:800px){.form{grid-template-columns:repeat(4,1fr)}}
@@ -60,9 +65,8 @@ h1{font-size:clamp(32px,8.5vw,48px);line-height:1.08;font-weight:800;margin:26px
 <h2 class="mh">Chọn theo nhu cầu</h2>
 <div class="form">
 <div class="full"><label for="da">Dự án</label><select id="da"></select></div>
-<div class="full kb" id="k0"></div>
-<div class="full kb" id="k1"></div>
-<div class="lt" id="lt"><div class="lh"><button type="button" id="lp" aria-label="Tháng trước">‹</button><b id="lm"></b><button type="button" id="ln" aria-label="Tháng sau">›</button></div><p id="lg"></p><div class="ld" id="ld"></div><p class="gt" id="gt"></p><div class="gh" id="gh"></div></div>
+<div class="full hk"><div class="kb" id="k0"></div><div class="kb" id="k1"></div></div>
+<div class="full lt" id="lt"><p class="dc" id="dc"></p><div class="lh"><button type="button" id="lp" aria-label="Tháng trước">‹</button><b id="lm"></b><button type="button" id="ln" aria-label="Tháng sau">›</button></div><p id="lg"></p><div class="ld" id="ld"></div><p class="gt" id="gt"></p><div class="gh" id="gh"></div><button type="button" class="tiep" id="tiep"></button></div>
 <p class="full tl" id="tl"></p>
 <div class="full ng" id="ng"></div>
 <div class="full"><span class="lb">Loại căn</span><div class="chips" id="loai"></div></div>
@@ -178,17 +182,18 @@ const ym=k=>{const s=iso(k);return +s.slice(0,4)*12+ +s.slice(5,7)-1},thang=k=>y
 function veLich(){const t=ym(today)+S.m,y=Math.floor(t/12),m=t%12,a=ix(`${y}-${String(m+1).padStart(2,'0')}-01`),n=new Date(Date.UTC(y,m+1,0)).getUTCDate();
  $('lm').textContent=`Tháng ${m+1}/${y}`;$('lp').disabled=S.m<=0;$('ln').disabled=t>=ym(D.last);
 const tra=S.p===1,TD=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
- [['1. Nhận phòng (check-in)',S.a],['2. Trả phòng (check-out)',S.b]].forEach(([l,v],i)=>{const o=$('k'+i);let b=o.querySelector('.kt');if(!b){b=document.createElement('button');b.type='button';b.className='kt';b.dataset.p=i;o.appendChild(b)}
-  b.setAttribute('aria-expanded',S.p===i);b.innerHTML=`<span>${l}</span><b>${hh(v)}, ${TD[wd(ng(v))]} ${dm(ng(v))}</b><i>${S.p===i?'Xong':'Đổi'}</i>`});
- $('lt').hidden=S.p>1;if(S.p<2&&$('lt').parentNode!==$('k'+S.p))$('k'+S.p).appendChild($('lt'));
- $('lg').textContent=tra?'Bấm ngày khách trả phòng':'Bấm ngày khách nhận phòng';
+ [['Check-in','Nhận phòng',S.a],['Check-out','Trả phòng',S.b]].forEach(([l,l2,v],i)=>{const o=$('k'+i);let b=o.querySelector('.kt');if(!b){b=document.createElement('button');b.type='button';b.className='kt';b.dataset.p=i;o.appendChild(b)}
+  b.setAttribute('aria-expanded',S.p===i);b.innerHTML=`<strong>${l}</strong><span>${l2}</span><b>${hh(v)}</b><em>${TD[wd(ng(v))]}, ${dm(ng(v))}</em><i>${S.p===i?'Đang chọn':'Bấm để đổi'}</i>`});
+ $('lt').hidden=S.p>1;$('lt').classList.toggle('ra',tra);
+ $('dc').textContent=tra?'Chọn ngày giờ CHECK-OUT':'Chọn ngày giờ CHECK-IN';$('tiep').textContent=tra?'Xong':'Tiếp theo: chọn check-out ›';
+ $('lg').textContent=tra?'1. Bấm ngày trả phòng':'1. Bấm ngày nhận phòng';
  const us=D.u.filter(loc),d1=ng(S.a),d2=ng(S.b);let s=['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<span>${x}</span>`).join('')+(S.m?'<i></i>'.repeat((wd(a)+6)%7):'');
  const dau=S.m?a:Math.max(a,today-(wd(today)+6)%7);if(!S.m&&dau===a)s+='<i></i>'.repeat((wd(a)+6)%7);
  for(let k=dau;k<a+n;k++){const off=k<(tra?d1:today)||k>D.last,cl=[us.some(u=>u.le.has(iso(k)))?'le':'',k===d1?'dau':k===d2?'cuoi':k>d1&&k<d2?'in':''].join(' ');
   s+=`<button type="button" data-k="${k}" class="${cl}"${off?' disabled':''} aria-label="${TH[wd(k)]} ${dm(k)}">${k-a+1}${k===d1||k===d2?`<small>${k===d1&&k===d2?'Nhận, trả':k===d1?'Nhận':'Trả'}</small>`:''}</button>`}
  $('ld').innerHTML=s;
  const x=tra?S.b:S.a,k=ng(x);
- $('gt').textContent=(tra?'Bấm giờ trả, ':'Bấm giờ nhận, ')+TD[wd(k)].toLowerCase()+' '+dm(k);
+ $('gt').textContent=(tra?'2. Bấm giờ trả phòng, ':'2. Bấm giờ nhận phòng, ')+TD[wd(k)].toLowerCase()+' '+dm(k);
  $('gh').innerHTML=Array.from({length:24},(_,i)=>{const v=k*24+i,off=tra?v<=S.a:v<nowH;return `<button type="button" data-v="${v}" aria-pressed="${v===x}"${off?' disabled':''}>${i}:00</button>`}).join('');
  $('tl').textContent=`${luc(S.a)} đến ${luc(S.b)}: ${dai(DB.ben[0])}`}
 function ve(){
@@ -209,8 +214,10 @@ $('lp').onclick=()=>{S.m--;ve()};$('ln').onclick=()=>{S.m++;ve()};
 const sua=()=>{if(S.b<=S.a)S.b=(ng(S.a)+1)*24+12;const mx=(D.last+1)*24+12;if(S.b>mx)S.b=mx};
 $('ld').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;
  if(S.p===1){S.b=k*24+gi(S.b);if(S.b<=S.a)S.b=S.a+3}else{const t=S.b-S.a;S.a=Math.max(k*24+gi(S.a),nowH);S.b=S.a+t;sua()}ve()};
-$('gh').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;if(S.p===1){S.b=v;S.p=2;ve();return}S.a=v;sua();S.p=1;S.m=thang(ng(S.b));ve();$('k0').scrollIntoView({behavior:'smooth',block:'start'})};
-['k0','k1'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('.kt');if(!b)return;const q=+b.dataset.p;S.p=S.p===q?2:q;if(S.p<2)S.m=thang(ng(S.p?S.b:S.a));ve()}));
+$('gh').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;if(S.p===1){S.b=v;ve();return}S.a=v;sua();sangRa()};
+const sangRa=()=>{S.p=1;S.m=thang(ng(S.b));ve();$('k0').scrollIntoView({behavior:'smooth',block:'start'})};
+$('tiep').onclick=()=>{if(S.p===1){S.p=2;ve();$('k0').scrollIntoView({behavior:'smooth',block:'start'})}else sangRa()};
+['k0','k1'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('.kt');if(!b)return;const q=+b.dataset.p;S.p=q;S.m=thang(ng(S.p?S.b:S.a));ve()}));
 /* ảnh: vuốt hoặc bấm mũi tên; Lưu ảnh: lần 1 chuẩn bị, lần 2 mở bảng Lưu / gửi Zalo của điện thoại */
 ['list','ctb'].forEach(id=>$(id).addEventListener('scroll',e=>{const g=e.target;if(g.classList&&g.classList.contains('gal')){const k=Math.round(g.scrollLeft/g.clientWidth);g.parentNode.querySelector('span').textContent=(k+1)+'/'+g.children.length;if(id==='ctb')$('ctb').querySelectorAll('.nho button').forEach((b,j)=>b.setAttribute('aria-current',j===k))}},true));
 ['list','ctb'].forEach(id=>$(id).addEventListener('click',async e=>{const m=e.target.closest('.gp,.gn');if(m){const g=m.parentNode.querySelector('.gal'),n=g.children.length,k=(Math.round(g.scrollLeft/g.clientWidth)+(m.className==='gn'?1:n-1))%n;g.scrollTo({left:k*g.clientWidth,behavior:'smooth'});return}
