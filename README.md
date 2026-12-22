@@ -28,3 +28,9 @@
 
 ## Cách ghi giá thuê và diện tích (anh chốt 22/12/2026)
 - Giá thuê luôn dùng dấu chấm: 6.5 triệu/tháng, không ghi 6,5. Áp dụng cho web, tin copy, ảnh xem trước link. Diện tích cũng dùng dấu chấm: 70.8 m².
+
+## Mục Homestay (thêm 22/12/2026)
+- Trang `/homestay/`, dữ liệu `homestay/data.json`. Mỗi bên cho thuê là một mục trong `ben` với bảng giá, quy định (`qd`) và lịch riêng. Giá tính bằng nghìn đồng.
+- Quy định phải hiện trên từng căn và trong tin copy (anh yêu cầu). Căn có yêu cầu riêng thì ghi thêm vào `qd` của căn đó; giá riêng ghi vào `gia`; ảnh ghi vào `im`.
+- Trang công khai: KHÔNG ghi tên khách, tên bên cho thuê, SĐT chủ, hoa hồng.
+- Cập nhật lịch bên MP: `python3 -I scripts/homestay_mp.py lich.xlsx homestay/data.json`. Số MP-01 đến MP-17 trùng số thứ tự trong lịch tháng 12/2026 của bên đó.

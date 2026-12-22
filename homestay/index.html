@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homestay Hải Phòng – Hải Phòng Living</title>
+<meta name="description" content="Homestay tại Hải Phòng thuê theo đêm hoặc theo giờ: xem căn còn trống, tổng tiền tính sẵn và quy định từng căn.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#faf8f3;--ink:#111;--mute:#5a5a5a;--line:#d9d6cd;--gold:#b8860b;--deep:#7a5800;--navy:#0b2a4f;--ok:#1f7a4d}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:1080px;margin:0 auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.note{margin:0;padding:10px 16px;background:var(--gold);color:#fff;font-weight:600;font-size:14px;text-align:center}
+header{border-bottom:1px solid var(--ink)}header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+header b{font-weight:800;font-size:15px;letter-spacing:.02em}
+h1{font-size:clamp(32px,8.5vw,48px);line-height:1.08;font-weight:800;margin:26px 0 8px}
+.lead{margin:0 0 4px;color:var(--mute)}.upd{margin:0 0 20px;color:var(--deep);font-weight:600;font-size:15px}
+.kn{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ink)}.kn a{display:flex;align-items:center;justify-content:center;min-height:50px;font-weight:700;color:var(--ink);text-decoration:none}.kn a[aria-current]{background:var(--ink);color:#fff}
+</style>
+<header><div class="w"><b>HẢI PHÒNG LIVING</b></div></header>
+<nav class="kn"><a href="/">Căn hộ thuê tháng</a><a href="/homestay/" aria-current="page">Homestay</a></nav>
+<main class="w">
+<h1>Homestay Hải Phòng</h1>
+<p class="lead">Chọn ngày hoặc giờ, trang hiện căn còn trống và tính sẵn tổng tiền.</p>
+<p class="upd" id="upd">Đang tải lịch…</p>
+<style>
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:2px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;min-height:52px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 0 20px;border-bottom:1px solid var(--ink)}
+.form label,.lb{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+.form input,.form select{width:100%;height:50px;border:1px solid var(--ink);border-radius:2px;background:#fff;padding:0 10px;font-size:16px;font-weight:600;-webkit-appearance:none;appearance:none}
+.full{grid-column:1/-1}
+.ng{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st{display:grid;grid-template-columns:44px 1fr 44px;border:1px solid var(--ink);border-radius:2px;background:#fff;align-items:center;text-align:center;font-weight:700}
+.st button{height:48px;border:0;background:none;font-size:22px}
+.st button:disabled{color:#bbb}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:2px;background:#fff;font-weight:600;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+@media(max-width:520px){.ng{grid-template-columns:1fr 1fr}.ng>div:first-child{grid-column:1/-1}}
+@media(min-width:800px){.form{grid-template-columns:repeat(4,1fr)}}
+</style>
+<div class="seg" id="mode"><button type="button" data-v="dem">Theo đêm</button><button type="button" data-v="gio">Theo giờ</button></div>
+<div class="form">
+<div class="dem"><label for="d1">Ngày nhận phòng</label><input type="date" id="d1"></div>
+<div class="dem"><label for="d2">Ngày trả phòng</label><input type="date" id="d2"></div>
+<div class="gio full"><label for="d3">Ngày thuê</label><input type="date" id="d3"></div>
+<div class="gio"><label for="h1">Giờ vào</label><select id="h1"></select></div>
+<div class="gio"><label for="hn">Thuê mấy tiếng</label><select id="hn"><option value="3">3 tiếng</option><option value="4">4 tiếng</option><option value="5">5 tiếng</option><option value="6">6 tiếng</option></select></div>
+<div class="full ng" id="ng"></div>
+<div class="full"><span class="lb">Loại căn</span><div class="chips" id="loai"></div></div>
+</div>
+<style>
+.sum{font-size:18px;font-weight:700;margin:20px 0 12px}
+#list{display:grid;gap:16px}@media(min-width:800px){#list{grid-template-columns:1fr 1fr}}
+article{border-top:4px solid var(--ink);background:#fff;padding:16px;display:grid;gap:12px;align-content:start}
+article h2{margin:0;font-size:24px;line-height:1.15;font-weight:800;color:var(--navy)}
+article .s{margin:2px 0 0;color:var(--mute);font-size:15px}
+.tot b{display:block;font-size:32px;line-height:1.1;font-weight:800;color:var(--deep);font-variant-numeric:tabular-nums}
+.tot span{font-size:15px;color:var(--mute)}
+.ct{margin:0;padding:0;list-style:none;font-size:15px;border-top:1px solid var(--line)}
+.ct li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.ct li span:last-child{font-weight:600;white-space:nowrap}
+.lu{margin:0;padding:8px 10px;background:#f6eedb;font-size:14.5px;font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal i{font-style:normal;text-align:center;padding:5px 0;font-size:14px;line-height:1.2;font-weight:700;border:1px solid var(--ok);color:var(--ok);background:#fff}
+.cal i small{display:block;font-size:13px;font-weight:500}
+.cal .k{background:#e7e4dc;border-color:#e7e4dc;color:#6b675e;text-decoration:line-through}.cal .k small{text-decoration:none}
+.cal .c{outline:3px solid var(--gold);outline-offset:-1px}
+.cl{margin:0 0 6px;font-weight:600;font-size:14.5px}
+.cp{min-height:50px;border:0;border-radius:2px;background:var(--navy);color:#fff;font-weight:700}
+.emp{padding:24px 16px;border:1px dashed var(--ink);margin:0}
+.full2{margin:22px 0;font-size:15px}.full2 summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.full2 li{padding:3px 0}
+.rq p{margin:0 0 4px;font-weight:700;font-size:15px}.rq ul{margin:0;padding-left:18px;font-size:14.5px;color:#333}.rq li{padding:2px 0}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:-16px -16px 0;scrollbar-width:none}.gal img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;font-weight:600;font-size:15px;width:max-content;max-width:92vw}
+</style>
+<p class="sum" id="sum" role="status"></p>
+<div id="list"></div>
+<details class="full2" id="kin"><summary></summary><ul></ul></details>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+/* Dữ liệu: homestay/data.json. Mỗi bên cho thuê là 1 mục trong "ben" với bảng giá, quy định, lịch riêng.
+   Căn có thể có qd (quy định riêng, cộng thêm), gia (giá riêng, đè giá chung), im (ảnh). Giá tính bằng nghìn đồng. */
+const $=i=>document.getElementById(i),DAY=864e5,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(DB=>{
+const B0=DB.ben.map(b=>b.t0).sort()[0],D={t0:B0,last:0,u:[]};
+DB.ben.forEach(b=>{const dx=Math.round((Date.parse(b.t0)-Date.parse(B0))/DAY);D.last=Math.max(D.last,b.last+dx);
+ b.can.forEach(c=>D.u.push({...c,ben:b,G:{...b.gia[c.t],...(c.gia||{})},last:b.last+dx,le:new Set(b.le),b:c.b.map(x=>[x[0]+dx*24,x[1]+dx*24])}))});
+const T0=Date.parse(D.t0+'T00:00:00Z'),ix=s=>Math.round((Date.parse(s+'T00:00:00Z')-T0)/DAY),iso=k=>new Date(T0+k*DAY).toISOString().slice(0,10);
+const dm=k=>{const s=iso(k);return s.slice(8)+'/'+s.slice(5,7)},wd=k=>new Date(T0+k*DAY).getUTCDay(),TH=['CN','T2','T3','T4','T5','T6','T7'];
+const tien=n=>(n*1000).toLocaleString('vi-VN')+'đ';
+const now=new Date(),nowH=Math.max(0,(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours())-T0)/36e5),today=Math.floor(nowH/24);
+let S={mode:'dem',d1:iso(today+1),d2:iso(today+2),d3:iso(today+1),h1:'14',hn:'3',nl:2,t2:0,t1:0,loai:''};
+const kind=(u,k)=>u.le.has(iso(k))?[3,'lễ']:wd(k)===5?[1,'thứ 6']:wd(k)===6?[2,'thứ 7']:[0,'ngày thường'];
+const hit=(u,a,b)=>u.b.some(x=>x[0]<b&&x[1]>a);
+const nightFree=(u,k)=>k<=u.last&&!hit(u,k*24+18,k*24+34);
+function tinh(u){const G=u.G,V=u.ben,r={u,G,ct:[],lu:[]};
+ if(S.nl>G.nl+2)return {...r,ok:false,cho:1};
+ if(S.nl>G.nl)r.lu.push('Vượt số khách tiêu chuẩn, cần hỏi lại trước khi nhận');
+ let sum=0;const ngL=Math.max(0,S.nl-G.nl),ngT=Math.max(0,S.t2-G.te);
+ if(S.mode==='dem'){const a=ix(S.d1),b=ix(S.d2);
+  if(b-1>u.last||hit(u,a*24+18,b*24+10))return {...r,ok:false};
+  const vao=u.b.find(x=>x[0]<a*24+V.nhan&&x[1]>a*24+V.nhan),ra=u.b.find(x=>x[0]<b*24+V.tra&&x[0]>=b*24+10);
+  if(vao)r.lu.push('Khách trước trả muộn, nhận phòng từ '+(vao[1]-a*24)+'h');if(ra)r.lu.push('Trả phòng trước '+(ra[0]-b*24)+'h');
+  for(let k=a;k<b;k++){const [i,t]=kind(u,k);sum+=G.g[i];r.ct.push([`Đêm ${TH[wd(k)]} ${dm(k)}${i===3?' (lễ)':''}`,tien(G.g[i])])}
+  const n=b-a;if(ngL){sum+=ngL*V.them.nl*n;r.ct.push([`Thêm ${ngL} người lớn × ${n} đêm`,tien(ngL*V.them.nl*n)])}if(ngT){sum+=ngT*V.them.tre*n;r.ct.push([`Thêm ${ngT} trẻ 6–12 tuổi × ${n} đêm`,tien(ngT*V.them.tre*n)])}
+  r.mt=`${n} đêm, ${dm(a)} đến ${dm(b)}`}
+ else{const a=ix(S.d3)*24+ +S.h1,n=+S.hn;if(n<V.giodau||n>V.maxgio||hit(u,a,a+n))return {...r,ok:false};
+  sum=G.h[0];r.ct.push([V.giodau+' giờ đầu',tien(G.h[0])]);if(n>V.giodau){sum+=(n-V.giodau)*G.h[1];r.ct.push([`${n-V.giodau} giờ tiếp theo`,tien((n-V.giodau)*G.h[1])])}
+  if(ngL){sum+=ngL*V.them.nl;r.ct.push([`Thêm ${ngL} người lớn`,tien(ngL*V.them.nl)])}if(ngT){sum+=ngT*V.them.tre;r.ct.push([`Thêm ${ngT} trẻ 6–12 tuổi`,tien(ngT*V.them.tre)])}
+  r.mt=`${n} tiếng, ${S.h1}h đến ${+S.h1+n}h ngày ${dm(ix(S.d3))}`}
+ return {...r,ok:true,sum}}
+const ten=u=>`Tầng ${esc(u.f)} · ${esc(u.tw)}`;const quy=u=>[`Tiêu chuẩn ${u.G.nl} người lớn, ${u.G.te} trẻ em`,...u.ben.qd,...(u.qd||[])];
+let dt='';try{dt=localStorage.getItem('ctvPhone')||''}catch(e){}
+const lich=u=>{const c0=S.mode==='dem'?ix(S.d1):ix(S.d3),c1=S.mode==='dem'?ix(S.d2):c0+1;return Array.from({length:14},(_,j)=>{const k=c0+j;if(k>D.last)return'';const f=nightFree(u,k);return `<i class="${f?'':'k'}${k<c1?' c':''}" aria-label="${dm(k)} ${f?'trống':'kín'}"><small>${TH[wd(k)]}</small>${dm(k)}</i>`}).join('')};
+const nguoi=()=>[S.nl+' người lớn',S.t2?S.t2+' trẻ 6–12 tuổi':'',S.t1?S.t1+' trẻ dưới 6 tuổi':''].filter(Boolean).join(', ');
+function tin(r){return ['🏡 HOMESTAY '+r.u.ben.duan.toUpperCase(),`🏢 ${r.u.so} · Tầng ${r.u.f} ${r.u.tw} – ${r.G.n}`,`📅 ${r.mt}`,`👥 ${nguoi()}`,'━━━━━━━━━━━━━━',...r.ct.map(x=>`• ${x[0]}: ${x[1]}`),`💰 Tổng: ${tien(r.sum)}`,...r.lu.map(x=>'⏰ '+x),'━━━━━━━━━━━━━━','📌 Quy định căn này:',...quy(r.u).map(x=>'- '+x),dt?'📲 Liên hệ: '+dt:''].filter(Boolean).join('\n')}
+let kq=[];
+function ve(){
+ document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.mode));
+ document.querySelectorAll('.dem').forEach(e=>e.hidden=S.mode!=='dem');document.querySelectorAll('.gio').forEach(e=>e.hidden=S.mode!=='gio');
+ ['d1','d2','d3','h1','hn'].forEach(i=>$(i).value=S[i]);$('d1').min=$('d3').min=iso(today);$('d2').min=iso(ix(S.d1)+1);$('d1').max=$('d3').max=iso(D.last-1);$('d2').max=iso(D.last);
+ $('ng').innerHTML=[['nl','Người lớn',1],['t2','Trẻ 6–12 tuổi',0],['t1','Trẻ dưới 6 tuổi',0]].map(([k,l,m])=>`<div><span class="lb">${l}</span><div class="st"><button type="button" data-k="${k}" data-d="-1" aria-label="Bớt ${l}"${S[k]<=m?' disabled':''}>−</button><span>${S[k]}</span><button type="button" data-k="${k}" data-d="1" aria-label="Thêm ${l}"${S[k]>=10?' disabled':''}>+</button></div></div>`).join('');
+ $('loai').innerHTML=[['','Tất cả'],['1','1 ngủ +'],['2','2 ngủ'],['3','3 ngủ']].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${S.loai===v}">${l}</button>`).join('');
+ const past=S.mode==='gio'&&ix(S.d3)*24+ +S.h1<nowH;
+ const all=D.u.filter(u=>!S.loai||u.G.k===S.loai).map(tinh);kq=past?[]:all.filter(r=>r.ok).sort((a,b)=>a.sum-b.sum);const kin=all.filter(r=>!r.ok&&!r.cho);
+ $('sum').textContent=past?'Giờ này đã qua, hãy chọn giờ khác':`${kq.length} căn còn trống`;
+ $('list').innerHTML=kq.length?kq.map((r,i)=>`<article>${(r.u.im||[]).length?`<div class="gal">${r.u.im.map(x=>`<img src="/${esc(x)}" alt="Ảnh căn ${esc(r.u.so)}" loading="lazy">`).join('')}</div>`:''}<div><h2>${ten(r.u)}</h2><p class="s">${esc(r.u.so)} · ${esc(r.u.ben.duan)} · ${r.G.n}${r.u.dt?' · '+String(r.u.dt).replace('.',',')+' m²':''}${(r.u.im||[]).length?'':' · ảnh đang cập nhật'}</p></div><div class="tot"><b>${tien(r.sum)}</b><span>${r.mt}</span></div><ul class="ct">${r.ct.map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul>${r.lu.map(x=>`<p class="lu">${x}</p>`).join('')}<div><p class="cl">Lịch 14 đêm: ô gạch ngang là đã kín</p><div class="cal">${lich(r.u)}</div></div><div class="rq"><p>Quy định căn này</p><ul>${quy(r.u).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><button type="button" class="cp" data-i="${i}">Copy tin gửi khách</button></article>`).join(''):`<p class="emp">Không còn căn phù hợp. Thử đổi ngày, giờ hoặc loại căn.</p>`;
+ $('kin').hidden=!kin.length;$('kin').querySelector('summary').textContent=`${kin.length} căn đã kín lịch lúc này`;$('kin').querySelector('ul').innerHTML=kin.map(r=>{let k=S.mode==='dem'?ix(S.d1):ix(S.d3);while(k<=D.last&&!nightFree(r.u,k))k++;return `<li>${esc(r.u.so)} · ${ten(r.u)}, ${r.G.n}: ${k<=D.last?'trống lại từ đêm '+dm(k):'chưa có lịch trống'}</li>`}).join('');
+}
+$('h1').innerHTML=Array.from({length:16},(_,i)=>`<option value="${i+7}">${i+7}h</option>`).join('');
+$('mode').onclick=e=>{const b=e.target.closest('button');if(b){S.mode=b.dataset.v;ve()}};
+$('ng').onclick=e=>{const b=e.target.closest('button');if(b){S[b.dataset.k]+=+b.dataset.d;ve()}};
+$('loai').onclick=e=>{const b=e.target.closest('button');if(b){S.loai=b.dataset.v;ve()}};
+['d1','d2','d3','h1','hn'].forEach(i=>$(i).onchange=e=>{const v=e.target.value;if(v){if(i[0]==='d'){const k=Math.min(Math.max(ix(v),today+(i==='d2')),D.last-(i!=='d2'));S[i]=iso(k)}else S[i]=v}if(ix(S.d2)<=ix(S.d1))S.d2=iso(ix(S.d1)+1);ve()});
+let tm;$('list').onclick=async e=>{const b=e.target.closest('.cp');if(!b)return;try{window.goatcounter?.count?.({path:'homestay-copy/'+kq[+b.dataset.i].u.so,title:'Copy tin homestay '+kq[+b.dataset.i].u.so,event:true})}catch(_){}let ok=true;try{await navigator.clipboard.writeText(tin(kq[+b.dataset.i]))}catch(_){ok=false}$('toast').textContent=ok?'Đã copy tin, dán vào Zalo gửi khách':'Chưa copy được, hãy thử lại';$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,2500)};
+window.__t={tin:i=>tin(kq[i]),set:o=>{Object.assign(S,o);ve();return kq.map(r=>r.u.c+'='+r.sum+(r.lu.length?'!'+r.lu:'')).join(' | ')}};
+const cap=DB.ben.map(b=>b.cap).sort()[0],cu=(Date.now()-Date.parse(cap))/36e5;
+$('upd').textContent=`Lịch cập nhật lúc ${cap.slice(11,16)}, ${cap.slice(8,10)}/${cap.slice(5,7)}/${cap.slice(0,4)}. `+(cu>12?'Lịch đã hơn 12 tiếng, hãy hỏi lại trước khi nhận cọc.':'Hỏi lại trước khi nhận cọc.');
+ve();
+}).catch(e=>{console.error(e);$('upd').textContent='Không tải được lịch. Vui lòng tải lại trang.'});
+}
+</script>
+<script data-goatcounter="https://nhathuehaiphong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
