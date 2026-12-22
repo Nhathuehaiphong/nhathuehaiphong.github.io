@@ -34,3 +34,7 @@
 - Quy định phải hiện trên từng căn và trong tin copy (anh yêu cầu). Căn có yêu cầu riêng thì ghi thêm vào `qd` của căn đó; giá riêng ghi vào `gia`; ảnh ghi vào `im`.
 - Trang công khai: KHÔNG ghi tên khách, tên bên cho thuê, SĐT chủ, hoa hồng.
 - Cập nhật lịch bên MP: `python3 -I scripts/homestay_mp.py lich.xlsx homestay/data.json`. Số MP-01 đến MP-17 trùng số thứ tự trong lịch tháng 12/2026 của bên đó.
+
+## Giá dài hạn / ngắn hạn (thêm 22/12/2026)
+- `g` là giá dài hạn, `gn` là giá ngắn hạn, cùng đơn vị triệu/tháng (Airtable: cột "Giá ngắn hạn"). Có `gn` nghĩa là chủ nhà nhận khách ngắn hạn; để trống thì không ghi trường này.
+- Nút Dài hạn / Ngắn hạn trên trang chỉ hiện khi có ít nhất 1 căn chưa Full có `gn`. Không chia theo số tháng (anh chốt).
