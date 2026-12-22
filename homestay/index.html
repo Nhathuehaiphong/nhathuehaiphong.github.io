@@ -74,15 +74,8 @@ article .s{margin:2px 0 0;color:var(--mute);font-size:15px}
 .ct{margin:0;padding:0;list-style:none;font-size:15px;border-top:1px solid var(--line)}
 .ct li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.ct li span:last-child{font-weight:600;white-space:nowrap}
 .lu{margin:0;padding:8px 10px;background:#f6eedb;font-size:14.5px;font-weight:600}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.cal i{font-style:normal;text-align:center;padding:5px 0;font-size:14px;line-height:1.2;font-weight:700;border:1px solid var(--ok);color:var(--ok);background:#fff}
-.cal i small{display:block;font-size:13px;font-weight:500}
-.cal .k{background:#e7e4dc;border-color:#e7e4dc;color:#6b675e;text-decoration:line-through}.cal .k small{text-decoration:none}
-.cal .c{outline:3px solid var(--gold);outline-offset:-1px}
-.cl{margin:0 0 6px;font-weight:600;font-size:14.5px}
 .cp{min-height:50px;border:0;border-radius:2px;background:var(--navy);color:#fff;font-weight:700}
 .emp{padding:24px 16px;border:1px dashed var(--ink);margin:0}
-.full2{margin:22px 0;font-size:15px}.full2 summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.full2 li{padding:3px 0}
 .rq p{margin:0 0 4px;font-weight:700;font-size:15px}.rq ul{margin:0;padding-left:18px;font-size:14.5px;color:#333}.rq li{padding:2px 0}
 .gw{position:relative;margin:-16px -16px 0}.gw button{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:rgba(255,255,255,.92);font-size:24px;font-weight:700}.gw .gp{left:8px}.gw .gn{right:8px}.gw span{position:absolute;right:8px;top:8px;background:rgba(17,17,17,.8);color:#fff;font-size:14px;font-weight:600;padding:3px 9px}
 .hai{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cp.anh{background:var(--gold)}
@@ -91,7 +84,6 @@ article .s{margin:2px 0 0;color:var(--mute);font-size:15px}
 </style>
 <p class="sum" id="sum" role="status"></p>
 <div id="list"></div>
-<details class="full2" id="kin"><summary></summary><ul></ul></details>
 </main>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -139,8 +131,6 @@ function tinhGan(u){const r=tinh(u);if(r.ok||r.cho)return r;const {a,b}=S,v=u.b.
  if(v)q.lu.unshift('Lệch giờ: nhận được từ '+luc(a2));if(s)q.lu.unshift('Lệch giờ: phải trả trước '+luc(b2));q.lech=1;return q}
 const ten=u=>`Tầng ${esc(u.f)} · ${esc(u.tw)}`;const quy=u=>[`Tiêu chuẩn ${u.G.nl} người lớn, ${u.G.te} trẻ em`,`Nhận sớm hoặc trả muộn: ${tien(u.G.h[1])}/tiếng, quá ${u.ben.maxgio} tiếng tính thêm 1 ngày`,...u.ben.qd,...(u.qd||[])];
 let dt='';try{dt=localStorage.getItem('ctvPhone')||''}catch(e){}
-const lich=u=>{const c0=ng(S.a),c1=Math.max(ng(S.b),c0+1);return Array.from({length:14},(_,j)=>{const k=c0+j;if(k>D.last)return'';const f=nightFree(u,k);return `<i class="${f?'':'k'}${k<c1?' c':''}" aria-label="${dm(k)} ${f?'trống':'kín'}"><small>${TH[wd(k)]}</small>${dm(k)}</i>`}).join('')};
-const lien=u=>{const a=ng(S.a);let k=a;while(k<=u.last&&nightFree(u,k))k++;return `<p class="cl">Trống liền ${k-a} đêm từ ${dm(a)}</p>`};
 const nguoi=()=>[S.nl+' người lớn',S.t2?S.t2+' trẻ 6–12 tuổi':'',S.t1?S.t1+' trẻ dưới 6 tuổi':''].filter(Boolean).join(', ');
 function tin(r){return ['🏡 HOMESTAY '+daOf(r.u).toUpperCase(),`🏢 ${r.u.so} · Tầng ${r.u.f} ${r.u.tw} – ${r.G.n}`,`📅 ${r.mt}`,`👥 ${nguoi()}`,'━━━━━━━━━━━━━━',...r.ct.map(x=>`• ${x[0]}: ${x[1]}`),`💰 Tổng: ${tien(r.sum)}`,...r.lu.map(x=>'⏰ '+x),'━━━━━━━━━━━━━━','📌 Quy định căn này:',...quy(r.u).map(x=>'- '+x),dt?'📲 Liên hệ: '+dt:''].filter(Boolean).join('\n')}
 /* DB.duan: danh sách dự án homestay; dự án chưa có căn hiện mờ "sắp có". Căn có thể ghi duan riêng, không thì lấy của bên cho thuê */
@@ -167,10 +157,9 @@ function ve(){
  $('da').innerHTML=[['','Tất cả dự án',D.u.length],...DA.map(x=>[x,x,D.u.filter(u=>daOf(u)===x).length])].map(([v,l,n])=>`<option value="${esc(v)}"${S.da===v?' selected':''}${n?'':' disabled'}>${esc(l)} ${n?`(${n} căn)`:'· sắp có'}</option>`).join('');
  $('loai').innerHTML=[['','Tất cả'],['1','1 ngủ +'],['2','2 ngủ'],['3','3 ngủ']].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${S.loai===v}">${l}</button>`).join('');
  const past=S.a<nowH;
- const all=D.u.filter(loc).map(tinhGan);kq=past?[]:all.filter(r=>r.ok).sort((a,b)=>(a.lech||0)-(b.lech||0)||a.sum-b.sum);const kin=all.filter(r=>!r.ok&&!r.cho);
+ const all=D.u.filter(loc).map(tinhGan);kq=past?[]:all.filter(r=>r.ok).sort((a,b)=>(a.lech||0)-(b.lech||0)||a.sum-b.sum);
  $('sum').textContent=past?'Giờ nhận đã qua, hãy chọn giờ khác':(n=>n===kq.length&&n?`${n} căn trống, nhưng lệch vài tiếng`:n?`${kq.length-n} căn trống đúng giờ, ${n} căn lệch vài tiếng`:`${kq.length} căn còn trống`)(kq.filter(x=>x.lech).length);
- $('list').innerHTML=kq.length?kq.map((r,i)=>`<article>${(r.u.im||[]).length?`<div class="gw"><div class="gal">${r.u.im.map(x=>`<img src="/${esc(x)}" alt="Ảnh căn ${esc(r.u.so)}" loading="lazy">`).join('')}</div>${r.u.im.length>1?'<button type="button" class="gp" aria-label="Ảnh trước">‹</button><button type="button" class="gn" aria-label="Ảnh sau">›</button>':''}<span>1/${r.u.im.length}</span></div>`:''}<div><h2>${ten(r.u)}</h2><p class="s">${esc(r.u.so)} · ${esc(daOf(r.u))} · ${r.G.n}${r.u.dt?' · '+String(r.u.dt)+' m²':''}${(r.u.im||[]).length?'':' · ảnh đang cập nhật'}</p></div>${r.lech?`<p class="lu">${r.lu.filter(x=>x.startsWith('Lệch')).join('. ')}</p>`:''}<div class="tot"><b>${tien(r.sum)}</b><span>${r.mt}</span></div><ul class="ct">${r.ct.map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul>${r.lu.filter(x=>!x.startsWith('Lệch')).map(x=>`<p class="lu">${x}</p>`).join('')}<div>${lien(r.u)}<p class="cl">Lịch 14 đêm: ô gạch ngang là đã kín</p><div class="cal">${lich(r.u)}</div></div><div class="rq"><p>Quy định căn này</p><ul>${quy(r.u).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div${(r.u.im||[]).length?' class="hai"':' style="display:grid"'}><button type="button" class="cp tin" data-i="${i}">Copy tin</button>${(r.u.im||[]).length?`<button type="button" class="cp anh" data-i="${i}">Lưu ảnh (${r.u.im.length})</button>`:''}</div></article>`).join(''):`<p class="emp">Không còn căn phù hợp. Thử đổi ngày, giờ hoặc loại căn.</p>`;
- $('kin').hidden=!kin.length;$('kin').querySelector('summary').textContent=`${kin.length} căn đã kín, bấm xem ngày trống lại`;$('kin').querySelector('ul').innerHTML=kin.map(r=>{let k=ng(S.a);while(k<=D.last&&!nightFree(r.u,k))k++;return `<li>${esc(r.u.so)} · ${ten(r.u)}, ${r.G.n}: ${k<=D.last?'trống lại từ đêm '+dm(k):'chưa có lịch trống'}</li>`}).join('');
+ $('list').innerHTML=kq.length?kq.map((r,i)=>`<article>${(r.u.im||[]).length?`<div class="gw"><div class="gal">${r.u.im.map(x=>`<img src="/${esc(x)}" alt="Ảnh căn ${esc(r.u.so)}" loading="lazy">`).join('')}</div>${r.u.im.length>1?'<button type="button" class="gp" aria-label="Ảnh trước">‹</button><button type="button" class="gn" aria-label="Ảnh sau">›</button>':''}<span>1/${r.u.im.length}</span></div>`:''}<div><h2>${ten(r.u)}</h2><p class="s">${esc(r.u.so)} · ${esc(daOf(r.u))} · ${r.G.n}${r.u.dt?' · '+String(r.u.dt)+' m²':''}${(r.u.im||[]).length?'':' · ảnh đang cập nhật'}</p></div>${r.lech?`<p class="lu">${r.lu.filter(x=>x.startsWith('Lệch')).join('. ')}</p>`:''}<div class="tot"><b>${tien(r.sum)}</b><span>${r.mt}</span></div><ul class="ct">${r.ct.map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul>${r.lu.filter(x=>!x.startsWith('Lệch')).map(x=>`<p class="lu">${x}</p>`).join('')}<div class="rq"><p>Quy định căn này</p><ul>${quy(r.u).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div${(r.u.im||[]).length?' class="hai"':' style="display:grid"'}><button type="button" class="cp tin" data-i="${i}">Copy tin</button>${(r.u.im||[]).length?`<button type="button" class="cp anh" data-i="${i}">Lưu ảnh (${r.u.im.length})</button>`:''}</div></article>`).join(''):`<p class="emp">Không có căn trống đúng giờ này. Thử đổi ngày, giờ hoặc loại căn.</p>`;
 }
 $('ng').onclick=e=>{const b=e.target.closest('button');if(b){S[b.dataset.k]+=+b.dataset.d;ve()}};
 $('da').onchange=e=>{S.da=e.target.value;ve()};
