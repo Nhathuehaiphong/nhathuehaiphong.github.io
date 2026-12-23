@@ -61,5 +61,6 @@
 - Không thêm lại ảnh có biển ghi tên bên cho thuê (LA-01).
 - LA-18 chưa có giá và ảnh từ bên cho thuê (23/12/2026): đang dùng giá của LA-09, ghi chú ở `luu` của căn. Có giá thật thì sửa `gia` và xóa `luu`.
 - Trường thông tin thêm của từng căn: `dc` địa chỉ, `gan` gần đâu, `tn` danh sách tiện nghi (hiện ở trang chi tiết và tin copy).
-- Màn hình từ 1000px: homestay xếp 2 cột, ô chọn đứng yên bên trái, danh sách căn bên phải; trang chi tiết cũng 2 cột. Điện thoại giữ 1 cột.
-- Căn DOJI ghi tên tòa là "Diamond Crown" (anh yêu cầu 23/12/2026).
+- Trang Homestay dùng CÙNG KIỂU với trang Căn hộ thuê tháng (đầu trang, thẻ căn, cỡ chữ, lưới 3 cột trên máy tính). Sửa kiểu ở một trang thì sửa cả trang kia (anh yêu cầu 23/12/2026).
+- Tên dự án ghi GIỐNG NHAU ở cả hai trang. DOJI luôn hiện là "Diamond Crown". Dự án một tòa thì tiêu đề chỉ ghi "Tầng 18", không lặp tên dự án.
+- Homestay có ô "Sắp xếp": Giá tăng dần (mặc định), Giá giảm dần, tính theo tổng tiền khách chọn.
