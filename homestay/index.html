@@ -177,10 +177,10 @@ const nightFree=(u,k)=>k<=u.last&&!hit(u,k*24+18,k*24+34);
 const dai=V=>{const t=S.b-S.a,n=ng(S.b)-ng(S.a);return theoGio(V)?t+' tiếng':n?n+' đêm':t+' tiếng, tính 1 ngày'};
 function tinh(u){const G=u.G,V=u.ben,r={u,G,ct:[],lu:[]};
  /* khonggio: bên không báo giá theo giờ, số khách tiêu chuẩn, giá lễ; khonglich: bên không có lịch trống theo ngày */
- const KG=V.khonggio,tc=G.nl||(G.k==='s'?2:2*G.k),TN=G.nl&&themC(u);r.hoi=[];
+ const KG=V.khonggio||!G.h,tc=G.nl||(G.k==='s'?2:2*G.k),TN=G.nl&&themC(u);r.hoi=[];
  if(u.full)r.full=1;
  const mx=G.mx||tc+2;if(S.nl>tc+2||G.mx&&tong()>G.mx)r.kh=`Tối đa ${mx} khách`;
- if(KG&&theoGio(V))return {...r,ok:false,kh:r.kh||'Không thuê theo giờ',sum:G.g[0],ct:[['Giá đêm ngày thường',tien(G.g[0])],['Giá đêm thứ 6, thứ 7',tien(G.g[1])]],mt:'Giá theo đêm · 1 đêm'};
+ if(KG&&theoGio(V))return {...r,ok:false,kh:r.kh||'Không thuê theo giờ',sum:G.g[0],ct:[['Giá đêm ngày thường',tien(G.g[0])],...(G.g[1]!==G.g[2]?[['Giá đêm thứ 7, lễ',tien(G.g[2])]]:[['Giá đêm thứ 6, thứ 7',tien(G.g[1])]])],mt:'Giá theo đêm · 1 đêm'};
  if(S.nl>tc)r.lu.push((G.nl?'Vượt số khách tiêu chuẩn, cần hỏi lại trước khi nhận':'Đông khách, cần hỏi lại trước khi nhận'));
  let sum=0;const ngL=TN?Math.max(0,S.nl-G.nl):0,ngT=TN?Math.max(0,S.t2-(G.te||0)):0;
  const {a,b}=S,A=ng(a),B=ng(b),them=(t,v)=>{sum+=v;r.ct.push([t,tien(v)])};
@@ -199,7 +199,7 @@ function tinh(u){const G=u.G,V=u.ben,r={u,G,ct:[],lu:[]};
  if(r.chuagio)r.lu.push('Chưa gồm phí nhận sớm hoặc trả muộn, cần xác nhận lại');
  r.mt=`${luc(a)} đến ${luc(b)} · ${dai(V)}`;
  return {...r,ok:!r.full&&!r.kh,sum}}
-const ten=u=>u.f?`Tầng ${esc(u.f)}${u.tw?' · '+esc(u.tw):''}`:esc(u.so);const quy=u=>u.ben.khonggio?[...(u.qd||[]),`Giá ngày thường ${tien(u.G.g[0])}, cuối tuần (đêm thứ 6, thứ 7) ${tien(u.G.g[1])}`,...u.ben.qd]:[`Nhận sớm hoặc trả muộn: ${u.G.gs?tien(u.G.gs[0])+'/tiếng khi 2 khách, '+tien(u.G.gs[1])+'/tiếng khi đông hơn':tien(u.G.h[1])+'/tiếng'}, quá ${u.ben.maxgio} tiếng tính thêm 1 ngày`,...u.ben.qd,...(u.qd||[])];
+const ten=u=>u.f?`Tầng ${esc(u.f)}${u.tw?' · '+esc(u.tw):''}`:esc(u.so);const quy=u=>u.ben.khonggio||!u.G.h?[...(u.qd||[]),u.G.g[1]!==u.G.g[2]?`Giá đêm chủ nhật đến thứ 6 ${tien(u.G.g[0])}, đêm thứ 7 và lễ ${tien(u.G.g[2])}`:`Giá ngày thường ${tien(u.G.g[0])}, cuối tuần (đêm thứ 6, thứ 7) ${tien(u.G.g[1])}`,...u.ben.qd]:[`Nhận sớm hoặc trả muộn: ${u.G.gs?tien(u.G.gs[0])+'/tiếng khi 2 khách, '+tien(u.G.gs[1])+'/tiếng khi đông hơn':tien(u.G.h[1])+'/tiếng'}, quá ${u.ben.maxgio} tiếng tính thêm 1 ngày`,...u.ben.qd,...(u.qd||[])];
 let dt='';try{dt=localStorage.getItem('ctvPhone')||''}catch(e){}
 /* Tiêu chuẩn khách và tiền thêm người theo TỪNG CĂN: lấy của căn (gia.nl, gia.te, them), không có thì lấy của chủ nhà */
 const themC=u=>u.them||u.ben.them;

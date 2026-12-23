@@ -86,3 +86,9 @@
 ## Ngày trống lại của căn Full (anh yêu cầu 23/12/2026)
 - Thuê tháng: `nt` của căn Full hiện ở góc trên phải thẻ căn, NGAY DƯỚI chữ "Full": "Trống từ 21/01/2027". Thanh đỏ chỉ một dòng "ĐÃ CHO THUÊ", không thêm gì (anh chốt 23/12/2026). Lấy từ cột "Ngày trống" trong Airtable. Chỉ biết tháng thì ghi `YYYY-MM` (Airtable để trống cột ngày, tháng nằm ở Ghi chú). Cập nhật kho phải GIỮ `nt`; không biết ngày thì bỏ trống, không đoán.
 - Homestay: cùng kiểu, "Trống từ dd/mm/yyyy" tự tính từ lịch chủ nhà theo số giờ khách chọn. Bên chỉ báo còn/hết phòng (LX) thì không có ngày.
+
+## Homestay bên LG (thêm 23/12/2026)
+- Mục `lg` trong `homestay/data.json`: 10 căn LG-01…LG-10, đều ở Diamond Crown, ảnh `img/hs-lg-<số>-<n>.jpg`. Lịch cập nhật bằng `python3 -I scripts/homestay_lg.py lich.xlsx homestay/data.json` (chỉ đổi giờ kín, giữ nguyên giá và ảnh). Mã căn ứng với số phòng ghi trong Airtable (STT 479).
+- Giá thứ 6 bằng ngày thường, chỉ thứ 7 và lễ giá cao. Căn 3 ngủ không có giá theo giờ (không ghi `h` trong bảng giá): trang tự báo "Không thuê theo giờ".
+- Chưa có từ chủ nhà: tiền thêm người, tiêu chuẩn khách căn studio, giờ nhận phòng chính thức (đang ghi dự kiến 14h). Chưa có ảnh: LG-08, 09, 10.
+- LG-05 cũng cho thuê tháng ở trang chủ, dùng chung ảnh. KHÔNG ghi hoa hồng lên web.
