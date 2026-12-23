@@ -54,7 +54,7 @@
 - Ảnh homestay Mopius lấy từ 2 nhóm Zalo: "CTV Mopius Apartment - HHCM" và "Nhà Thuê HP - Mopius" (tên căn nằm NGAY DƯỚI bộ ảnh). MP-05, MP-10 lấy 23/12/2026; MP-05 bỏ 2 ảnh có người trong gương. Còn thiếu ảnh: MP-02, 08, 18, 19.
 - Mục số khách (người lớn, trẻ em) đặt ĐẦU TIÊN trong form homestay. Căn chưa có tiêu chuẩn / mức thêm người thì tạm tính phụ thu 0đ; căn nào có `nl` + `them` thì tự cộng (anh chốt 23/12/2026).
 - Đưa HẾT các căn lên web (anh chốt 23/12/2026, thay kiểu ẩn): căn trống lên trước, căn không hợp số khách/giờ kế tiếp, căn đã có khách đúng giờ đang chọn xếp cuối, ghi Full đỏ và thanh ĐÃ CHO THUÊ như trang thuê tháng. Ngoài khoảng lịch của chủ nhà thì ghi "Hỏi lại lịch".
-- `full:1` ở căn bên LX = bảng của họ ghi HẾT PHÒNG. Mã LX-01…16 là căn đang hết, chưa có ảnh.
+- `full:1` ở căn bên LX = bảng của họ ghi HẾT PHÒNG. Mã LX-01…16 là căn đang hết. Ảnh `img/hs-lx-<số>-<n>.jpg` lấy từ link thư mục trong bảng của họ (LX-04 dùng chung ảnh LX-03; LX-06, LX-16 họ chưa có link ảnh). Đã bỏ 9 ảnh lộ logo/tên bên cho thuê hoặc biển số xe, không thêm lại.
 
 ## Homestay bên LA (thêm 23/12/2026)
 - Mục `la` trong `homestay/data.json`: 17 căn LA-01…LA-17 (Hoàng Huy Grand, DOJI, Sentosa), ảnh `img/hs-la-<số>-<n>.jpg`. Lịch cập nhật bằng `scripts/homestay_la.py` (chỉ đổi giờ kín, giữ nguyên giá và ảnh).
