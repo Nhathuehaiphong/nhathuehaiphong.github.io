@@ -415,7 +415,7 @@ function applyUI(){document.documentElement.lang=lang;document.querySelectorAll(
   const ub=$('ui-lang');if(ub)ub.innerHTML=LANGS.map(([v,l])=>`<button class="chip" title="${l}" data-v="${v}" aria-pressed="${v===lang}"><span class="fl">${FLAG[v]}</span><span class="ln">${l}</span></button>`).join('')}
 
 const IC={img:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',send:'<span class="bi bi-b" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 13.4l7.2 4.2M15.6 6.4l-7.2 4.2"/></svg></span>',user:'<span class="bi bi-g" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>',copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>'};
-let units=[],fProj='',fPn='',fTw='';
+let units=[],fProj='',fPn='',fTw='';window.__proj=()=>fProj;
 /* Hai mức giá: u.g = giá dài hạn, u.gn = giá ngắn hạn (triệu/tháng). Có u.gn nghĩa là chủ nhà nhận khách ngắn hạn.
    fNh: '' = đang xem giá dài hạn (tất cả căn), 'n' = đang xem giá ngắn hạn (căn có u.gn, kể cả Full). uMode: căn được bấm đổi giá riêng */
 let fNh='';const uMode=new Map();
@@ -1242,6 +1242,8 @@ body.lay-list #grid .card.full .act .rented,body.lay-compact #grid .card.full .a
 /* 21/12 anh: bỏ nút So sánh giá và Bản tin căn mới ở đầu trang */
 #tprice,#tnews{display:none!important}
 #ctvtools:has(#tproj[hidden]){display:none!important}
+/* Căn bị lọc nhanh phải ẩn ở MỌI kiểu xem, kể cả lưới máy tính và Danh sách (23/12/2026) */
+html body #grid#grid#grid .card[hidden]{display:none!important}#qf.coda [data-g=t],#qf.coda [data-g=t]+.sep{display:none!important}
 .stats div:first-child b{color:#111!important}.stats div:nth-child(2) b{color:var(--acc)!important}
 .stats .sfull b{color:#b3261e!important}
 .stats span{white-space:normal!important;display:block;line-height:1.3}
@@ -1263,7 +1265,9 @@ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 let lay='grid',busy=false;
 function cards(){return [...grid.querySelectorAll('article.card[data-i]')]}
 function flat(){grid.querySelectorAll('.pgrp').forEach(g=>{g.querySelectorAll('article.card').forEach(a=>grid.insertBefore(a,g));g.remove()})}
-function post(){if(busy)return;busy=true;try{
+/* Đã chọn dự án thì dùng hàng loại căn của dự án (#pn), ẩn hàng loại căn ở lọc nhanh để hai hàng không chọi nhau */
+function hopLoai(){const p=!!(window.__proj&&window.__proj());bar.classList.toggle('coda',p);if(!p||!q.t)return;const f=QF.find(f=>f&&f[0]==='t'&&f[1]===q.t);q.t=undefined;bar.querySelectorAll('[data-g=t]').forEach(x=>x.setAttribute('aria-pressed','false'));const c=f&&document.querySelector('#pn .chip[data-v="'+f[2]+'"]');c?c.click():window.__render&&window.__render()}
+function post(){if(busy)return;hopLoai();busy=true;try{
  flat();const us=U();let n=0;
  const act=QF.filter(f=>f&&q[f[0]]===f[1]);
  cards().forEach(a=>{const u=us[+a.dataset.i];const ok=!u||act.every(f=>f[3](u));a.hidden=!ok;if(ok)n++});
