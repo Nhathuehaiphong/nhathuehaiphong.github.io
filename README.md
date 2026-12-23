@@ -64,4 +64,4 @@
 - Trang Homestay dùng CÙNG KIỂU với trang Căn hộ thuê tháng (đầu trang, thẻ căn, cỡ chữ, lưới 3 cột trên máy tính). Sửa kiểu ở một trang thì sửa cả trang kia (anh yêu cầu 23/12/2026).
 - Tên dự án ghi GIỐNG NHAU ở cả hai trang. DOJI luôn hiện là "Diamond Crown". Dự án một tòa thì tiêu đề chỉ ghi "Tầng 18", không lặp tên dự án.
 - Homestay có ô "Sắp xếp": Giá tăng dần (mặc định), Giá giảm dần, tính theo tổng tiền khách chọn.
-- Cả hai trang xếp 2 căn một hàng trên mọi màn hình (anh chốt 23/12/2026), các dòng của hai căn thẳng hàng nhau bằng CSS subgrid. Trên điện thoại thẻ homestay rút gọn: chỉ hiện dòng phụ thu, phần còn lại ở Xem chi tiết.
+- Điện thoại: 1 căn 1 hàng (đã thử 2 căn một hàng ngày 23/12/2026, anh chê nhỏ, không làm lại). Máy tính: 3 căn một hàng, các dòng thẳng nhau bằng CSS subgrid.

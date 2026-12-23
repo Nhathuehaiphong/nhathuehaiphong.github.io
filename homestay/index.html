@@ -107,7 +107,7 @@ article .s{margin:2px 0 0;color:var(--mute);font-size:15px}
 h1{font-size:clamp(33.6px,5.15vw,65px);line-height:1.05;font-weight:700;letter-spacing:-.025em}
 .lead{font-size:17.5px;color:#444}.upd{color:var(--gold);font-size:15px}
 .mh{font-weight:700}
-#list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:stretch}#list>.emp{grid-column:1/-1}
+#list{grid-template-columns:minmax(0,1fr);gap:32px 24px}#list>.emp{grid-column:1/-1}
 #list article{background:none;padding:0;display:block;border-top:4px solid var(--ink)}#list .gw{margin:0}
 #list .gw button{width:34px;height:34px;font-size:20px;font-weight:400;line-height:1}#list .gw span{right:10px;top:10px;background:#111;font-size:13.5px;font-weight:400;padding:4px 10px}
 .inner{display:grid;gap:12px;padding-top:14px}.ch{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0}
@@ -124,15 +124,9 @@ h1{font-size:clamp(33.6px,5.15vw,65px);line-height:1.05;font-weight:700;letter-s
 .act .tin{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='8' y='8' width='13' height='13' rx='2'/%3E%3Cpath d='M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3'/%3E%3C/svg%3E")}
 .act .anh{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3C/svg%3E")}
 .ds{display:grid;grid-template-columns:1.35fr 1fr;gap:8px}.ds select{text-overflow:ellipsis;padding-right:28px!important}.ka{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:#eeebe3;color:#666;font-size:15px}
-@supports(grid-template-rows:subgrid){#list article{display:grid;grid-template-rows:subgrid;grid-row:span 9;row-gap:0;grid-template-columns:minmax(0,1fr)}#list .inner{display:contents}#list article>*{margin-top:0}
-#list .gw,#list .ka{grid-row:1}#list .ch{grid-row:2;margin-top:14px;align-self:start}#list h2{grid-row:3;margin-top:8px}#list .tot{grid-row:4;margin-top:8px}#list .spec{grid-row:5;margin-top:12px}#list .ct{grid-row:6;margin-top:10px}#list .tc{grid-row:7;margin-top:10px}#list .gc{grid-row:8;margin-top:10px}#list .gc:empty{margin:0}#list .act{grid-row:9;margin:12px 0 34px;align-self:start}}
-.gc{display:grid;gap:8px;align-content:start}.gon{display:none}
-@media(max-width:699px){#list{gap:0 12px}#list .ch{flex-direction:column;align-items:flex-start;gap:3px}.pj{font-size:13.5px}.ch .st{font-size:13px}#list h2{font-size:18.5px;line-height:1.25}
-#list .tot p{font-size:13.5px}#list .tot b{font-size:19px;line-height:1.25}#list .tot span{font-size:13px;line-height:1.4;display:block}
-.spec{gap:8px;padding:8px 0}.spec dt{font-size:12.5px;line-height:1.35}.spec dd{font-size:14px;line-height:1.35}
-#list .ct li:not(.pt),#list .tc,#list .gc .lu:not(.gon){display:none}#list .ct{margin-top:0}#list .ct li{display:block;font-size:13px;padding:6px 0;line-height:1.4}#list .ct li:first-child{padding-top:6px}#list .ct li span{display:block}#list .ct li span:last-child{color:var(--deep)}
-.gon{display:block;font-size:13px;padding:6px 8px;line-height:1.35}.act{gap:6px}.act .cp{font-size:13.5px;min-height:44px;padding:0 4px}.act .tin::before,.act .anh::before{display:none}
-#list .gw button{width:28px;height:32px}#list .gw .gp{left:0}#list .gw .gn{right:0}#list .gw span{right:6px;top:6px;font-size:12px;padding:2px 7px}.ka{font-size:13px}}
+@media(min-width:700px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}@supports(grid-template-rows:subgrid){#list{row-gap:0;align-items:stretch}#list article{display:grid;grid-template-rows:subgrid;grid-row:span 9;row-gap:0;grid-template-columns:minmax(0,1fr)}#list .inner{display:contents}#list article>*{margin-top:0}
+#list .gw,#list .ka{grid-row:1}#list .ch{grid-row:2;margin-top:14px;align-self:start}#list h2{grid-row:3;margin-top:8px}#list .tot{grid-row:4;margin-top:8px}#list .spec{grid-row:5;margin-top:12px}#list .ct{grid-row:6;margin-top:10px}#list .tc{grid-row:7;margin-top:10px}#list .gc{grid-row:8;margin-top:10px}#list .gc:empty{margin:0}#list .act{grid-row:9;margin:12px 0 34px;align-self:start}}}@media(min-width:1000px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gc{display:grid;gap:8px;align-content:start}.gc:empty{display:none}
 .cn h2{font-weight:700}.gia .tot b,.cn .tot b{color:var(--gold);font-weight:700}
 @media(min-width:800px){.form{grid-template-columns:repeat(4,1fr)}.form>.ng{grid-column:1/3}.form>.ds{grid-column:3/5;grid-template-columns:1fr 1fr}
 .kt{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:20px;align-items:center;padding:12px 16px}.kt strong{grid-area:1/1}.kt span{grid-area:2/1}.kt b{grid-area:1/2;margin:0;font-size:28px}.kt em{grid-area:2/2}.kt i{grid-area:1/3/3/4;margin:0}
@@ -251,8 +245,8 @@ function ve(){
 <h2>${ten(r.u)}</h2>
 <div class="tot"><p><b>${tien(r.sum)}</b> / ${r.mt.split(' · ')[1]}</p><span>${r.mt.split(' · ')[0]}</span></div>
 <dl class="spec">${[['Loại căn',r.G.n.split(' · ')[0]],['Diện tích',r.u.dt?r.u.dt+' m²':''],['Phòng tắm',r.G.n.split(' · ')[1]],['Tiêu chuẩn',r.G.nl?`${r.G.nl} lớn, ${r.G.te||0} trẻ`:'']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]||'<span class="na">—</span>'}</dd></div>`).join('')}</dl>
-<ul class="ct">${[...r.ct,...(r.G.mx?[[nguoi(),S.nl<=r.G.nl?'không phụ thu':'tạm tính 0đ']]:!r.G.nl||!themC(r.u)?[[nguoi(),'tạm tính 0đ']]:S.nl<=r.G.nl&&S.t2<=r.G.te?[[nguoi(),'không phụ thu']]:[])].map(x=>`<li${/^(Thêm|Trả muộn|Nhận sớm)/.test(x[0])||x[1]==='tạm tính 0đ'&&/\D[3-9] người|\d\d người|trẻ/.test(' '+x[0])?' class="pt"':''}><span>${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul>
-<p class="tc">Tiêu chuẩn căn này: ${chuan(r.u)}</p><div class="gc">${[...r.hoi,...r.lu].map(x=>`<p class="lu">${x}</p>`).join('')}${r.lu.length?'<p class="lu gon">Có lưu ý về giá</p>':''}</div>
+<ul class="ct">${[...r.ct,...(r.G.mx?[[nguoi(),S.nl<=r.G.nl?'không phụ thu':'tạm tính 0đ']]:!r.G.nl||!themC(r.u)?[[nguoi(),'tạm tính 0đ']]:S.nl<=r.G.nl&&S.t2<=r.G.te?[[nguoi(),'không phụ thu']]:[])].map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul>
+<p class="tc">Tiêu chuẩn căn này: ${chuan(r.u)}</p><div class="gc">${[...r.hoi,...r.lu].map(x=>`<p class="lu">${x}</p>`).join('')}</div>
 <div class="act"><button type="button" class="cp xem" data-i="${i}">Xem chi tiết</button><button type="button" class="cp tin" data-i="${i}">Copy tin</button>${(r.u.im||[]).length?`<button type="button" class="cp anh" data-i="${i}">Lưu ảnh</button>`:''}</div></div></article>`).join(''):`<p class="emp">Không có căn trống đúng giờ này. Thử đổi ngày, giờ hoặc loại căn.</p>`;
 }
 $('ng').onclick=e=>{const b=e.target.closest('button');if(b){S[b.dataset.k]+=+b.dataset.d;ve()}};
