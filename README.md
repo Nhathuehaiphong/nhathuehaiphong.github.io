@@ -79,3 +79,6 @@
 - Căn chưa có giá tháng (716, 2905 Tulip, 12A05 Lotus) và căn chưa chắc còn nhận thuê tháng (2005 Lotus) chỉ để trong Airtable, chưa lên web thuê tháng.
 - `tho`: true = căn thô, chưa nội thất, chưa bao phí, thuê từ 6 tháng (2408 Lotus). Hiện dưới giá và trong tin copy. Khi cập nhật kho phải giữ trường này.
 - Ảnh các căn Full dùng chung file `img/hs-mp-*` với trang Homestay.
+
+## Trang tự lấy bản mới (23/12/2026)
+- Đoạn script đầu `<head>` của `index.html` và `homestay/index.html` so ngày trang đang mở với ngày trên máy chủ; trang cũ thì tự mở lại kèm `?v=` rồi xóa `?v=` khỏi địa chỉ. Giữ đoạn này khi sửa trang, vì trình duyệt trong Zalo giữ trang cũ lâu.
