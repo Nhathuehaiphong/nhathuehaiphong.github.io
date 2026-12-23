@@ -99,6 +99,16 @@ article .s{margin:2px 0 0;color:var(--mute);font-size:15px}
 .cc{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg);border-top:1px solid var(--ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}.cc .lk{grid-column:1/-1;min-height:44px}
 #toast{z-index:30;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;font-weight:600;font-size:15px;width:max-content;max-width:92vw}
 </style>
+<style>
+.cn dt{white-space:nowrap}
+@media(min-width:1000px){.w{max-width:1280px;padding-inline:24px}
+main.w{display:grid;grid-template-columns:392px minmax(0,1fr);column-gap:32px;align-items:start}
+main>h1,main>.lead,main>.upd{grid-column:1/-1}main>.mh{grid-column:1;grid-row:4;margin:0 0 12px}main>.mh.sum{grid-column:2;margin:0 0 12px}
+main>.form{grid-column:1;grid-row:5;grid-template-columns:1fr 1fr;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;padding:0 8px 12px 0;border:0}main>#list{grid-column:2;grid-row:5}
+.ng{gap:8px}.ng .lb{font-size:13px;white-space:nowrap}.ng .st{grid-template-columns:34px 1fr 34px}.gh button{min-height:38px}
+.cs{max-width:1200px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:24px;align-items:start}
+.cs>.cb,.cs>.cc{grid-column:1/-1}.cs>.gw,.cs>.cb+.lu{grid-column:1;grid-row:2}.cs>.nho{grid-column:1;grid-row:3}.cs>.cn{grid-column:2;grid-row:2/5}.cs>.cc{grid-row:5;grid-template-columns:1fr 1fr 1fr}.cc .lk{grid-column:auto;min-height:50px}}
+</style>
 <h2 class="mh sum" id="sum" role="status"></h2>
 <div id="list"></div>
 </main>
@@ -216,8 +226,10 @@ const sua=()=>{if(S.b<=S.a)S.b=(ng(S.a)+1)*24+12;const mx=(D.last+1)*24+12;if(S.
 $('ld').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;
  if(S.p===1){S.b=k*24+gi(S.b);if(S.b<=S.a)S.b=S.a+3}else{const t=S.b-S.a;S.a=Math.max(k*24+gi(S.a),nowH);S.b=S.a+t;sua()}ve()};
 $('gh').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;if(S.p===1){S.b=v;ve();return}S.a=v;sua();sangRa()};
-const sangRa=()=>{S.p=1;S.m=thang(ng(S.b));ve();$('k0').scrollIntoView({behavior:'smooth',block:'start'})};
-$('tiep').onclick=()=>{if(S.p===1){S.p=2;ve();$('k0').scrollIntoView({behavior:'smooth',block:'start'})}else sangRa()};
+/* máy tính: ô chọn đứng yên bên trái nên không cần cuộn */
+const cuon=o=>{if(innerWidth<1000)o.scrollIntoView({behavior:'smooth',block:'start'})};
+const sangRa=()=>{S.p=1;S.m=thang(ng(S.b));ve();cuon($('k0'))};
+$('tiep').onclick=()=>{if(S.p===1){S.p=2;ve();cuon($('k0'))}else sangRa()};
 ['k0','k1'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('.kt');if(!b)return;const q=+b.dataset.p;S.p=q;S.m=thang(ng(S.p?S.b:S.a));ve()}));
 /* ảnh: vuốt hoặc bấm mũi tên; Lưu ảnh: lần 1 chuẩn bị, lần 2 mở bảng Lưu / gửi Zalo của điện thoại */
 ['list','ctb'].forEach(id=>$(id).addEventListener('scroll',e=>{const g=e.target;if(g.classList&&g.classList.contains('gal')){const k=Math.round(g.scrollLeft/g.clientWidth);g.parentNode.querySelector('span').textContent=(k+1)+'/'+g.children.length;if(id==='ctb')$('ctb').querySelectorAll('.nho button').forEach((b,j)=>b.setAttribute('aria-current',j===k))}},true));

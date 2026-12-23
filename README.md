@@ -61,3 +61,5 @@
 - Không thêm lại ảnh có biển ghi tên bên cho thuê (LA-01).
 - LA-18 chưa có giá và ảnh từ bên cho thuê (23/12/2026): đang dùng giá của LA-09, ghi chú ở `luu` của căn. Có giá thật thì sửa `gia` và xóa `luu`.
 - Trường thông tin thêm của từng căn: `dc` địa chỉ, `gan` gần đâu, `tn` danh sách tiện nghi (hiện ở trang chi tiết và tin copy).
+- Màn hình từ 1000px: homestay xếp 2 cột, ô chọn đứng yên bên trái, danh sách căn bên phải; trang chi tiết cũng 2 cột. Điện thoại giữ 1 cột.
+- Căn DOJI ghi tên tòa là "Diamond Crown" (anh yêu cầu 23/12/2026).
