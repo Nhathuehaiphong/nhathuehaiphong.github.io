@@ -146,6 +146,7 @@ function tinh(u){const G=u.G,V=u.ben,r={u,G,ct:[],lu:[]};
    for(let k=A;k<B;k++)them(`Đêm ${TH[wd(k)]} ${dm(k)}${le(k)}`,gia(k));
    if(muon>V.maxgio)them(`Trả muộn ${muon} tiếng, tính 1 ngày`,gia(B));else if(muon&&KG){r.chuagio=1;r.ct.push([`Trả muộn ${muon} tiếng`,'tạm tính 0đ'])}else if(muon)them(`Trả muộn ${muon} tiếng × ${tien(gsH(G))}`,muon*gsH(G))}
   if(ngL)them(`Thêm ${ngL} người lớn × ${n} đêm`,ngL*themC(u).nl*n);if(ngT)them(`Thêm ${ngT} trẻ 6–12 tuổi × ${n} đêm`,ngT*themC(u).tre*n)}
+ if(u.luu)r.lu.push(u.luu);
  if(r.mot)r.lu.push(`Đây là giá 2 khách${G.k==='1'?'':', mở 1 phòng ngủ'}. Giá ${G.k==='1'?'đủ khách':'dùng cả căn'}: ${tien(G.g[0])}/đêm thường, ${tien(G.g[1])}/đêm cuối tuần`);
  if(r.chuale)r.lu.push('Đêm lễ đang tạm tính theo giá cuối tuần, giá lễ cần xác nhận lại');if(r.chuagio)r.lu.push('Chưa gồm phí nhận sớm hoặc trả muộn, cần xác nhận lại');
  r.mt=`${luc(a)} đến ${luc(b)} · ${dai(V)}`;

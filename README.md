@@ -59,3 +59,4 @@
 - Mục `la` trong `homestay/data.json`: 17 căn LA-01…LA-17 (Hoàng Huy Grand, DOJI, Sentosa), ảnh `img/hs-la-<số>-<n>.jpg`. Lịch cập nhật bằng `scripts/homestay_la.py` (chỉ đổi giờ kín, giữ nguyên giá và ảnh).
 - `gia.g2`: giá đêm khi tối đa 2 khách, mở 1 phòng ngủ. `gia.hw`: giá giờ thứ 6, thứ 7. `gia.gs`: giờ nhận sớm / trả muộn [2 khách, đông hơn]. `gia.mx`: tổng khách tối đa, quá thì ẩn căn.
 - Không thêm lại ảnh có biển ghi tên bên cho thuê (LA-01).
+- LA-18 chưa có giá và ảnh từ bên cho thuê (23/12/2026): đang dùng giá của LA-09, ghi chú ở `luu` của căn. Có giá thật thì sửa `gia` và xóa `luu`.
