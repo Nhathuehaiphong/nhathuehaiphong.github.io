@@ -96,4 +96,4 @@
 ## Căn chưa đủ thông tin từ chủ nhà (anh chốt 23/12/2026)
 - Chưa có tiền thêm người hoặc tiêu chuẩn khách thì ghi "hỏi lại chủ nhà", không ghi "tạm không tính". Có số thật thì điền `nl`, `te`, `them`.
 - Bên LG: giá Tết giữ đúng bảng của chủ nhà (3 ngủ 2 triệu). Bên LX và LA chưa có giá lễ: giữ bằng giá cuối tuần.
-- Bên LX báo 23/12: 1 ngủ 2 người lớn, 2 ngủ 4 người lớn; studio, trẻ em, tiền thêm người chưa báo.
+- Bên LX báo 23/12: 1 ngủ 2 người lớn, 2 ngủ 4 người lớn; studio tính như 1 ngủ (anh chốt 23/12). Trẻ em, tiền thêm người chưa báo.
