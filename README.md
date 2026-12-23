@@ -66,3 +66,8 @@
 - Homestay có ô "Sắp xếp": Giá tăng dần (mặc định), Giá giảm dần, tính theo tổng tiền khách chọn.
 - Điện thoại: 1 căn 1 hàng (đã thử 2 căn một hàng ngày 23/12/2026, anh chê nhỏ, không làm lại). Máy tính: 3 căn một hàng, các dòng thẳng nhau bằng CSS subgrid.
 - KHÔNG hiện câu "Chưa có lịch trống theo ngày…" và "Đêm lễ đang tạm tính…" trên thẻ và trang chi tiết (anh bỏ 23/12/2026). Căn chưa có lịch chỉ ghi trạng thái "Hỏi lại lịch"; tin copy có 1 dòng xác nhận lại.
+
+## Diện tích tra theo mặt bằng (23/12/2026)
+- Căn thiếu diện tích thì TỰ TRA mặt bằng tầng của dự án theo số căn rồi điền (anh yêu cầu), điền cả Airtable. Dùng diện tích thông thủy.
+- Hoàng Huy Commerce (3 tòa): hoanghuy-commerce.vn/san-pham. Hoàng Huy Grand: duandatcang.com (ảnh CHxx). Sentosa: sentosasky.com (mặt bằng 7-24, tầng 5 riêng). Diamond Crown: diamondcrownhaiphong.com/du-an (trang này ghi ngược nhãn thông thủy / tim tường, lấy số nhỏ). Minato: chungcuminatohaiphong.com.
+- Căn dual-key Sentosa (số 21): chỉ có diện tích cả căn, ghi `dtg` = "cả căn A và B".
