@@ -53,7 +53,8 @@
 - Hai ô Check-in (xanh đậm) và Check-out (vàng đậm) đặt CẠNH NHAU, to và nổi bật như nhau; lịch và giờ nằm chung bên dưới, đổi màu theo ô đang chọn (anh yêu cầu 23/12/2026).
 - Ảnh homestay Mopius lấy từ 2 nhóm Zalo: "CTV Mopius Apartment - HHCM" và "Nhà Thuê HP - Mopius" (tên căn nằm NGAY DƯỚI bộ ảnh). MP-05, MP-10 lấy 23/12/2026; MP-05 bỏ 2 ảnh có người trong gương. Còn thiếu ảnh: MP-02, 08, 18, 19.
 - Mục số khách (người lớn, trẻ em) đặt ĐẦU TIÊN trong form homestay. Căn chưa có tiêu chuẩn / mức thêm người thì tạm tính phụ thu 0đ; căn nào có `nl` + `them` thì tự cộng (anh chốt 23/12/2026).
-- Căn KHÔNG trống đủ giờ khách chọn (dù chỉ vướng 1 tiếng) thì ẨN HẲN, không hiện "lệch giờ" (anh chốt 23/12/2026).
+- Đưa HẾT các căn lên web (anh chốt 23/12/2026, thay kiểu ẩn): căn trống lên trước, căn không hợp số khách/giờ kế tiếp, căn đã có khách đúng giờ đang chọn xếp cuối, ghi Full đỏ và thanh ĐÃ CHO THUÊ như trang thuê tháng. Ngoài khoảng lịch của chủ nhà thì ghi "Hỏi lại lịch".
+- `full:1` ở căn bên LX = bảng của họ ghi HẾT PHÒNG. Mã LX-01…16 là căn đang hết, chưa có ảnh.
 
 ## Homestay bên LA (thêm 23/12/2026)
 - Mục `la` trong `homestay/data.json`: 17 căn LA-01…LA-17 (Hoàng Huy Grand, DOJI, Sentosa), ảnh `img/hs-la-<số>-<n>.jpg`. Lịch cập nhật bằng `scripts/homestay_la.py` (chỉ đổi giờ kín, giữ nguyên giá và ảnh).
@@ -70,4 +71,4 @@
 ## Diện tích tra theo mặt bằng (23/12/2026)
 - Căn thiếu diện tích thì TỰ TRA mặt bằng tầng của dự án theo số căn rồi điền (anh yêu cầu), điền cả Airtable. Dùng diện tích thông thủy.
 - Hoàng Huy Commerce (3 tòa): hoanghuy-commerce.vn/san-pham. Hoàng Huy Grand: duandatcang.com (ảnh CHxx). Sentosa: sentosasky.com (mặt bằng 7-24, tầng 5 riêng). Diamond Crown: diamondcrownhaiphong.com/du-an (trang này ghi ngược nhãn thông thủy / tim tường, lấy số nhỏ). Minato: chungcuminatohaiphong.com.
-- Căn dual-key Sentosa (số 21): chỉ có diện tích cả căn, ghi `dtg` = "cả căn A và B".
+- Căn dual-key Sentosa (số 21, cả căn 66 m²) theo bản vẽ DK1: phần A 39.3 m² (khách bếp 16.5, ngủ 10, phòng nhỏ 5.5, WC 3.7, lô gia và giặt 3.6), phần B 20 m² (ngủ 16.3, WC 3.7).
