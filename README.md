@@ -92,3 +92,8 @@
 - Giá thứ 6 bằng ngày thường, chỉ thứ 7 và lễ giá cao. Căn 3 ngủ không có giá theo giờ (không ghi `h` trong bảng giá): trang tự báo "Không thuê theo giờ".
 - Chưa có từ chủ nhà: tiền thêm người, tiêu chuẩn khách căn studio, giờ nhận phòng chính thức (đang ghi dự kiến 14h). Chưa có ảnh: LG-08, 09, 10.
 - LG-05 cũng cho thuê tháng ở trang chủ, dùng chung ảnh. KHÔNG ghi hoa hồng lên web.
+
+## Căn chưa đủ thông tin từ chủ nhà (anh chốt 23/12/2026)
+- Chưa có tiền thêm người hoặc tiêu chuẩn khách thì ghi "hỏi lại chủ nhà", không ghi "tạm không tính". Có số thật thì điền `nl`, `te`, `them`.
+- Bên LG: giá Tết giữ đúng bảng của chủ nhà (3 ngủ 2 triệu). Bên LX và LA chưa có giá lễ: giữ bằng giá cuối tuần.
+- Bên LX báo 23/12: 1 ngủ 2 người lớn, 2 ngủ 4 người lớn; studio, trẻ em, tiền thêm người chưa báo.
