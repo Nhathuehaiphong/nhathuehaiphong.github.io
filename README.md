@@ -37,7 +37,7 @@
 
 ## Giá dài hạn / ngắn hạn (thêm 22/12/2026)
 - `g` là giá dài hạn, `gn` là giá ngắn hạn, cùng đơn vị triệu/tháng (Airtable: cột "Giá ngắn hạn"). Có `gn` nghĩa là chủ nhà nhận khách ngắn hạn; để trống thì không ghi trường này.
-- Nút Dài hạn / Ngắn hạn trên trang chỉ hiện khi có ít nhất 1 căn chưa Full có `gn`. Không chia theo số tháng (anh chốt).
+- Mục Ngắn hạn hiện TẤT CẢ căn có `gn`, kể cả căn Full (xếp cuối, thanh ĐÃ CHO THUÊ), anh yêu cầu 23/12/2026. Không chia theo số tháng (anh chốt).
 - Danh sách dự án homestay ở `duan` trong `homestay/data.json`; dự án chưa có căn tự hiện mờ "sắp có".
 - Ảnh homestay bên MP: `img/hs-mp-<số>-<n>.jpg`, lấy từ album nhóm Zalo ngày 22/12/2026. MP-12 đã cố ý bỏ 6 ảnh (có người soi gương/bóng người, ảnh ghép), không thêm lại. MP-02, 05, 08, 10, 18, 19 chưa có ảnh.
 - Khách tự bấm giờ nhận và giờ trả (22/12/2026, thay kiểu Theo đêm / Theo giờ). Tới 6 tiếng tính theo giờ (tối thiểu 3 tiếng); lâu hơn tính theo đêm, cộng giờ nhận sớm / trả muộn; sớm hoặc muộn quá 6 tiếng tính thêm 1 ngày.
