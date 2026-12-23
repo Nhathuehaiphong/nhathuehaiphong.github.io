@@ -169,7 +169,6 @@ function tinh(u){const G=u.G,V=u.ben,r={u,G,ct:[],lu:[]};
  const KG=V.khonggio,tc=G.nl||(G.k==='s'?2:2*G.k),TN=G.nl&&themC(u);r.hoi=[];
  if(S.nl>tc+2||G.mx&&tong()>G.mx||KG&&theoGio(V))return {...r,ok:false,cho:1};
  if(S.nl>tc)r.lu.push((G.nl?'Vượt số khách tiêu chuẩn, cần hỏi lại trước khi nhận':'Đông khách, cần hỏi lại trước khi nhận'));
- if(V.khonglich)r.hoi.push('Chưa có lịch trống theo ngày của căn này, hỏi lại quản lý trước khi báo khách');
  let sum=0;const ngL=TN?Math.max(0,S.nl-G.nl):0,ngT=TN?Math.max(0,S.t2-(G.te||0)):0;
  const {a,b}=S,A=ng(a),B=ng(b),them=(t,v)=>{sum+=v;r.ct.push([t,tien(v)])};
  if(b>(u.last+1)*24+12||hit(u,a,b))return {...r,ok:false};
@@ -184,7 +183,7 @@ function tinh(u){const G=u.G,V=u.ben,r={u,G,ct:[],lu:[]};
   if(ngL)them(`Thêm ${ngL} người lớn × ${n} đêm`,ngL*themC(u).nl*n);if(ngT)them(`Thêm ${ngT} trẻ 6–12 tuổi × ${n} đêm`,ngT*themC(u).tre*n)}
  if(u.luu)r.lu.push(u.luu);
  if(r.mot)r.lu.push(`Đây là giá 2 khách${G.k==='1'?'':', mở 1 phòng ngủ'}. Giá ${G.k==='1'?'đủ khách':'dùng cả căn'}: ${tien(G.g[0])}/đêm thường, ${tien(G.g[1])}/đêm cuối tuần`);
- if(r.chuale)r.lu.push('Đêm lễ đang tạm tính theo giá cuối tuần, giá lễ cần xác nhận lại');if(r.chuagio)r.lu.push('Chưa gồm phí nhận sớm hoặc trả muộn, cần xác nhận lại');
+ if(r.chuagio)r.lu.push('Chưa gồm phí nhận sớm hoặc trả muộn, cần xác nhận lại');
  r.mt=`${luc(a)} đến ${luc(b)} · ${dai(V)}`;
  return {...r,ok:true,sum}}
 const ten=u=>u.f?`Tầng ${esc(u.f)}${u.tw?' · '+esc(u.tw):''}`:esc(u.so);const quy=u=>u.ben.khonggio?[...(u.qd||[]),`Giá ngày thường ${tien(u.G.g[0])}, cuối tuần (đêm thứ 6, thứ 7) ${tien(u.G.g[1])}`,...u.ben.qd]:[`Nhận sớm hoặc trả muộn: ${u.G.gs?tien(u.G.gs[0])+'/tiếng khi 2 khách, '+tien(u.G.gs[1])+'/tiếng khi đông hơn':tien(u.G.h[1])+'/tiếng'}, quá ${u.ben.maxgio} tiếng tính thêm 1 ngày`,...u.ben.qd,...(u.qd||[])];
@@ -210,7 +209,7 @@ ${u.tn?`<section class="rq"><h3>Tiện nghi</h3><ul>${u.tn.map(x=>`<li>${esc(x)}
 <div class="cc">${R.ok?'<button type="button" class="cp tin" data-i="ct">Copy tin</button>':''}${(u.im||[]).length?`<button type="button" class="cp anh" data-i="ct">Lưu ảnh (${u.im.length})</button>`:''}<button type="button" class="cp xem lk">Copy link căn</button></div></div>`;
  o.hidden=false;document.body.style.overflow='hidden';o.scrollTop=0;o.querySelector('.dong').focus({preventScroll:true})}
 const nguoi=()=>[S.nl+' người lớn',S.t2?S.t2+' trẻ 6–12 tuổi':'',S.t1?S.t1+' trẻ dưới 6 tuổi':''].filter(Boolean).join(', ');
-function tin(r){return ['🏡 HOMESTAY '+daOf(r.u).toUpperCase(),`🏢 ${r.u.so}${r.u.f?` · Tầng ${r.u.f}${r.u.tw?' '+r.u.tw:''}`:''} – ${r.G.n}${r.u.dt?` · ${r.u.dt} m²`:''}`,r.u.dc?'📍 '+r.u.dc:'',r.u.tn?'✨ '+r.u.tn.join(', '):r.u.dd?'✨ '+r.u.dd[0].toUpperCase()+r.u.dd.slice(1):'',`📅 ${r.mt}`,`👥 ${nguoi()}`,r.u.G.nl?'🛏️ Tiêu chuẩn: '+chuan(r.u):'','━━━━━━━━━━━━━━',...r.ct.map(x=>`• ${x[0]}: ${x[1]}`),`💰 Tổng: ${tien(r.sum)}`,...r.lu.map(x=>'⏰ '+x),r.u.ben.khonglich?'⏰ Phòng trống sẽ được xác nhận lại trước khi đặt':'','━━━━━━━━━━━━━━','📌 Quy định căn này:',...quy(r.u).map(x=>'- '+x),dt?'📲 Liên hệ: '+dt:''].filter(Boolean).join('\n')}
+function tin(r){return ['🏡 HOMESTAY '+daOf(r.u).toUpperCase(),`🏢 ${r.u.so}${r.u.f?` · Tầng ${r.u.f}${r.u.tw?' '+r.u.tw:''}`:''} – ${r.G.n}${r.u.dt?` · ${r.u.dt} m²`:''}`,r.u.dc?'📍 '+r.u.dc:'',r.u.tn?'✨ '+r.u.tn.join(', '):r.u.dd?'✨ '+r.u.dd[0].toUpperCase()+r.u.dd.slice(1):'',`📅 ${r.mt}`,`👥 ${nguoi()}`,r.u.G.nl?'🛏️ Tiêu chuẩn: '+chuan(r.u):'','━━━━━━━━━━━━━━',...r.ct.map(x=>`• ${x[0]}: ${x[1]}`),`💰 Tổng: ${tien(r.sum)}`,...r.lu.map(x=>'⏰ '+x),r.chuale||r.u.ben.khonglich?`⏰ ${[r.chuale?'Giá lễ':'',r.u.ben.khonglich?'phòng trống':''].filter(Boolean).join(' và ').replace(/^p/,'P')} sẽ được xác nhận lại trước khi đặt`:'','━━━━━━━━━━━━━━','📌 Quy định căn này:',...quy(r.u).map(x=>'- '+x),dt?'📲 Liên hệ: '+dt:''].filter(Boolean).join('\n')}
 /* DB.duan: danh sách dự án homestay; dự án chưa có căn hiện mờ "sắp có". Căn có thể ghi duan riêng, không thì lấy của bên cho thuê */
 const daOf=u=>u.duan||u.ben.duan,DA=[...new Set([...(DB.duan||[]),...D.u.map(daOf)])],loc=u=>(!S.da||daOf(u)===S.da)&&(!S.loai||u.G.k===S.loai);
 let kq=[];

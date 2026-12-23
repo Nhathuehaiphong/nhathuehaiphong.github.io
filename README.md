@@ -65,3 +65,4 @@
 - Tên dự án ghi GIỐNG NHAU ở cả hai trang. DOJI luôn hiện là "Diamond Crown". Dự án một tòa thì tiêu đề chỉ ghi "Tầng 18", không lặp tên dự án.
 - Homestay có ô "Sắp xếp": Giá tăng dần (mặc định), Giá giảm dần, tính theo tổng tiền khách chọn.
 - Điện thoại: 1 căn 1 hàng (đã thử 2 căn một hàng ngày 23/12/2026, anh chê nhỏ, không làm lại). Máy tính: 3 căn một hàng, các dòng thẳng nhau bằng CSS subgrid.
+- KHÔNG hiện câu "Chưa có lịch trống theo ngày…" và "Đêm lễ đang tạm tính…" trên thẻ và trang chi tiết (anh bỏ 23/12/2026). Căn chưa có lịch chỉ ghi trạng thái "Hỏi lại lịch"; tin copy có 1 dòng xác nhận lại.
