@@ -106,3 +106,4 @@
 - LG-08 đã có 3 ảnh. LG-09, LG-10 đang có khách thuê tháng, chưa có ảnh.
 - LG-07: 24 ảnh (10 ảnh sau anh gửi 23/12). Ảnh 20 và 22 đã cắt mép phải vì có người trong gương, không thay lại bằng ảnh gốc.
 - LA-14: 15 ảnh (thêm 4 ảnh anh gửi 23/12). Ảnh phối cảnh 3D sofa xanh thảm chấm đen không đưa lên. Ảnh tủ mây góc là của LA-15. LA-12 (tầng 5) không dùng ảnh LA-14.
+- Trước khi đưa căn từ kho lên web phải đọc Ghi chú: dòng có chữ "KHÔNG đưa" hoặc "TRÙNG" thì bỏ qua, dù Tình trạng là Trống. Sentosa "Mã 24" (STT 394) chính là căn 1124 (STT 382), đã gỡ 23/12, không thêm lại.
