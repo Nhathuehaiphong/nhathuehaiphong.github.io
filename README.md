@@ -54,3 +54,8 @@
 - Ảnh homestay Mopius lấy từ 2 nhóm Zalo: "CTV Mopius Apartment - HHCM" và "Nhà Thuê HP - Mopius" (tên căn nằm NGAY DƯỚI bộ ảnh). MP-05, MP-10 lấy 23/12/2026; MP-05 bỏ 2 ảnh có người trong gương. Còn thiếu ảnh: MP-02, 08, 18, 19.
 - Mục số khách (người lớn, trẻ em) đặt ĐẦU TIÊN trong form homestay. Căn chưa có tiêu chuẩn / mức thêm người thì tạm tính phụ thu 0đ; căn nào có `nl` + `them` thì tự cộng (anh chốt 23/12/2026).
 - Căn KHÔNG trống đủ giờ khách chọn (dù chỉ vướng 1 tiếng) thì ẨN HẲN, không hiện "lệch giờ" (anh chốt 23/12/2026).
+
+## Homestay bên LA (thêm 23/12/2026)
+- Mục `la` trong `homestay/data.json`: 17 căn LA-01…LA-17 (Hoàng Huy Grand, DOJI, Sentosa), ảnh `img/hs-la-<số>-<n>.jpg`. Lịch cập nhật bằng `scripts/homestay_la.py` (chỉ đổi giờ kín, giữ nguyên giá và ảnh).
+- `gia.g2`: giá đêm khi tối đa 2 khách, mở 1 phòng ngủ. `gia.hw`: giá giờ thứ 6, thứ 7. `gia.gs`: giờ nhận sớm / trả muộn [2 khách, đông hơn]. `gia.mx`: tổng khách tối đa, quá thì ẩn căn.
+- Không thêm lại ảnh có biển ghi tên bên cho thuê (LA-01).
