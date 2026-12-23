@@ -99,3 +99,8 @@
 - Bên LG: giá Tết giữ đúng bảng của chủ nhà (3 ngủ 2 triệu). Bên LX và LA: giá lễ BẰNG giá cuối tuần (anh chốt, không hỏi lại nữa).
 - Bên LX báo 23/12: 1 ngủ 2 người lớn, 2 ngủ 4 người lớn; studio tính như 1 ngủ (anh chốt 23/12). Bên LX chỉ bán theo đêm, không bán giờ; số trẻ em mỗi căn 1 bé, lấy theo mức chung của các bên khác (anh chốt 23/12). Còn thiếu: tiền thêm người, phí nhận sớm / trả muộn.
 - Bên LG: số trẻ em theo bên LA (studio và 2 ngủ 1 bé, 3 ngủ 2 bé); nhận phòng 14h (anh chốt 23/12). Chủ nhà từng báo 2 ngủ 2 bé, 3 ngủ 3 bé.
+
+## Phụ phí bên LX và LG (chủ nhà báo 23/12/2026)
+- LX: thêm người 100k/người/đêm; nhận sớm / trả muộn studio và 1 ngủ 50k/giờ, 2 ngủ 80k/giờ (`gia.gs`); nhận trước 9h hoặc trả sau 18h tính 1 đêm (`som`: 5, `muon`: 6 giờ).
+- LG: thêm người 100k/người/đêm, trẻ em tính dưới 12 tuổi (`te12`). Trả muộn tính theo giờ, không nhảy thành 1 ngày sau 6 tiếng (chủ nhà từng tính 8 tiếng = 560k). Căn 3 ngủ chưa có phí trả muộn.
+- LG-08 đã có 3 ảnh. LG-09, LG-10 đang có khách thuê tháng, chưa có ảnh.
