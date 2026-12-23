@@ -203,7 +203,7 @@ const ten=u=>u.f?`Tầng ${esc(u.f)}${u.tw?' · '+esc(u.tw):''}`:esc(u.so);const
 let dt='';try{dt=localStorage.getItem('ctvPhone')||''}catch(e){}
 /* Tiêu chuẩn khách và tiền thêm người theo TỪNG CĂN: lấy của căn (gia.nl, gia.te, them), không có thì lấy của chủ nhà */
 const themC=u=>u.them||u.ben.them;
-const chuan=u=>{const G=u.G,t=themC(u);return (G.nl?`${G.nl} người lớn${G.te==null?', số trẻ em hỏi lại':`, ${G.te} trẻ em`}`:'hỏi lại chủ nhà')+(t?`. Thêm người: ${tien(t.nl)}/người lớn, ${tien(t.tre)}/trẻ 6–12 tuổi`:G.mx?`. Tối đa ${G.mx} khách`:G.nl?'. Thêm người: hỏi lại chủ nhà':'')};
+const chuan=u=>{const G=u.G,t=themC(u);return (G.nl?`${G.nl} người lớn${G.te==null?'':`, ${G.te} trẻ em`}`:'hỏi lại chủ nhà')+(t?`. Thêm người: ${tien(t.nl)}/người lớn, ${tien(t.tre)}/trẻ 6–12 tuổi`:G.mx?`. Tối đa ${G.mx} khách`:G.nl?'. Thêm người: hỏi lại chủ nhà':'')};
 const anhH=(u,lazy)=>{const m=u.im||[];return m.length?`<div class="gw"><div class="gal">${m.map((x,k)=>`<img src="/${esc(x)}" alt="Ảnh ${k+1} căn ${esc(u.so)}"${lazy||k>1?' loading="lazy"':''}>`).join('')}</div>${m.length>1?'<button type="button" class="gp" aria-label="Ảnh trước">‹</button><button type="button" class="gn" aria-label="Ảnh sau">›</button>':''}<span>1/${m.length}</span></div>`:''};
 /* Trang chi tiết: mở bằng #ma-can (VD #mp-07) nên nút quay lại của điện thoại đóng được và gửi link từng căn được */
 let ctR=null;const maU=u=>u.so.toLowerCase(),RZ=b=>b.dataset.i==='ct'?ctR:kq[+b.dataset.i];
