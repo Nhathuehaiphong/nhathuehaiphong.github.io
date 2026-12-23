@@ -68,7 +68,7 @@ out.sort(key=lambda x:x['so'])
 d=json.load(open(DST,encoding='utf-8'));b=next(x for x in d['ben'] if x['id']=='mp')
 old={c['so']:c for c in b.get('can',[])}
 for c in out:
-    for k in('im','qd','gia'):  # giữ ảnh, quy định riêng, giá riêng đã có của từng căn
+    for k in('im','qd','gia','them','duan','dd','dc','tn','gan','luu'):  # giữ ảnh, quy định riêng, giá riêng đã có của từng căn
         if k in old.get(c['so'],{}):c[k]=old[c['so']][k]
 b.update(t0=T0.strftime('%Y-%m-%d'),last=last,cap=NOW.strftime('%Y-%m-%dT%H:%M:00+07:00'),le=[v[0] for v in days.values() if v[1]],can=out)
 with open(DST,'w',encoding='utf-8') as fo:json.dump(d,fo,ensure_ascii=False,indent=None,separators=(',',':'))
