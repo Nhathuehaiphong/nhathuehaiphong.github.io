@@ -120,7 +120,8 @@ h1{font-size:clamp(33.6px,5.15vw,65px);line-height:1.05;font-weight:700;letter-s
 .inner{display:grid;gap:12px;padding-top:14px}.ch{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0}
 .pj{font-size:15.7px;font-weight:600;color:#666;line-height:1.25}.st{font-size:14.5px;font-weight:600;white-space:nowrap}
 .ch .st{display:flex;align-items:center;gap:6px;border:0;background:none}.ch .st::before{content:"";width:7px;height:7px;background:var(--gold)}.ch .st.ho::before{background:#999}.ch .st.fu{color:#b3261e}.ch .st.fu::before{background:#b3261e}#list h2.muc{grid-column:1/-1;grid-row:auto;margin:6px 0 16px;font-size:22px;color:var(--ink)}
-.rented{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:50px;background:#b3261e;color:#fff;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.05em;border-radius:2px}
+.rented small{display:block;margin-top:2px;font-size:14px;font-weight:600;text-transform:none;letter-spacing:0;line-height:1.35}
+.rented{grid-column:1/-1;padding:7px 8px;flex-direction:column;text-align:center;display:flex;align-items:center;justify-content:center;min-height:50px;background:#b3261e;color:#fff;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.05em;border-radius:2px}
 #list h2{font-size:29px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
 #list .tot p{margin:0;color:#666;font-size:16.8px}#list .tot b{display:inline;font-size:29px;font-weight:700;color:var(--gold);letter-spacing:-.01em}#list .tot span{font-size:15px}
 .spec{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;border-block:1px solid #d9d9d9;padding:10px 0}.spec dt{font-size:14px;color:#666}.spec dd{margin:0;font-size:16.8px;font-weight:600}.na{color:#9aa0a6}.spec small{font-size:13px;font-weight:500;color:#666}
@@ -170,6 +171,8 @@ const tong=()=>S.nl+S.t2+S.t1,doi=()=>tong()<=2,gsH=G=>G.gs?G.gs[doi()?0:1]:G.h[
 const theoGio=V=>S.b-S.a<=V.maxgio;
 const kind=(u,k)=>u.le.has(iso(k))?[3,'lễ']:wd(k)===5?[1,'thứ 6']:wd(k)===6?[2,'thứ 7']:[0,'ngày thường'];
 const hit=(u,a,b)=>u.b.some(x=>x[0]<b&&x[1]>a);
+/* ngày sớm nhất còn đủ chỗ cho đúng số giờ khách đang chọn; ngoài khoảng lịch của chủ nhà thì không ghi */
+const lai=u=>{if(u.full||u.ben.khonglich)return '';const n=S.b-S.a;let t=S.a,x,i=0;while((x=u.b.find(x=>x[0]<t+n&&x[1]>t))&&i++<500)t=x[1];return t>S.a&&t+n<=(u.last+1)*24+12?`<small>Trống lại từ ${hh(t)} ${fd(t)}</small>`:''},fd=t=>{const s=iso(ng(t));return s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4)};
 const nightFree=(u,k)=>k<=u.last&&!hit(u,k*24+18,k*24+34);
 const dai=V=>{const t=S.b-S.a,n=ng(S.b)-ng(S.a);return theoGio(V)?t+' tiếng':n?n+' đêm':t+' tiếng, tính 1 ngày'};
 function tinh(u){const G=u.G,V=u.ben,r={u,G,ct:[],lu:[]};
@@ -211,7 +214,7 @@ function veCt(){const m=decodeURIComponent(location.hash.slice(1)),u=m&&D.u.find
 ${(u.im||[]).length>1?`<div class="nho">${u.im.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Xem ảnh ${k+1}"><img src="/${esc(x)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
 <div class="cn"><h2>${ten(u)}</h2><p class="s">${esc(daOf(u))} · ${G.n}${u.dt?' · '+u.dt+' m²'+(u.dtg?' '+esc(u.dtg):''):''}</p>${u.dd?`<p class="s">${esc(u.dd[0].toUpperCase()+u.dd.slice(1))}</p>`:''}
 <p class="tc"><b>Tiêu chuẩn căn này:</b> ${chuan(u)}</p>
-<section class="gia">${R.sum!=null?`${R.full?'<span class="rented">Đã cho thuê</span>':R.kh?`<p class="lu">${R.kh}</p>`:''}${[...R.hoi,...R.lu].map(x=>`<p class="lu">${x}</p>`).join('')}<div class="tot"><b>${tien(R.sum)}</b><span>${R.mt}</span></div><ul class="ct">${R.ct.map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('')}<li><span>Số khách</span><span>${nguoi()}</span></li></ul>`:'<p class="lu">Giờ nhận đã qua. Quay lại để chọn giờ khác.</p>'}</section>
+<section class="gia">${R.sum!=null?`${R.full?`<span class="rented">Đã cho thuê${lai(u)}</span>`:R.kh?`<p class="lu">${R.kh}</p>`:''}${[...R.hoi,...R.lu].map(x=>`<p class="lu">${x}</p>`).join('')}<div class="tot"><b>${tien(R.sum)}</b><span>${R.mt}</span></div><ul class="ct">${R.ct.map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('')}<li><span>Số khách</span><span>${nguoi()}</span></li></ul>`:'<p class="lu">Giờ nhận đã qua. Quay lại để chọn giờ khác.</p>'}</section>
 ${bang('Thông tin căn',[['Dự án',esc(daOf(u))],['Địa chỉ',esc(u.dc||'')],['Gần',esc(u.gan||'')],['Tòa',esc(u.tw||'')],['Tầng',esc(u.f||'')],['Loại căn',p[0]],['Số WC',p[1]||''],['Diện tích',u.dt?u.dt+' m²'+(u.dtg?` (${esc(u.dtg)})`:''):''],['Khách tiêu chuẩn',G.nl?`${G.nl} người lớn, ${G.te} trẻ`:'hỏi lại'],['Mã căn',esc(u.so)]])}
 ${bang('Bảng giá',[['Đêm chủ nhật đến thứ 5',tien(G.g[0])],['Đêm thứ 6',tien(G.g[1])],['Đêm thứ 7',tien(G.g[2])],['Đêm lễ',G.g[3]!=null?tien(G.g[3]):'hỏi lại'],['2 khách, đêm thường',G.g2?tien(G.g2[0]):''],['2 khách, đêm thứ 6, thứ 7',G.g2?tien(G.g2[1]):''],['3 giờ đầu',G.h?tien(G.h[0]):''],['3 giờ đầu, thứ 6 và thứ 7',G.hw?tien(G.hw[0]):''],[G.gs?'Mỗi giờ thêm khi thuê giờ':'Mỗi giờ thêm, nhận sớm, trả muộn',G.h?tien(G.h[1])+(G.hw&&G.hw[1]!==G.h[1]?' (cuối tuần '+tien(G.hw[1])+')':''):''],['Nhận sớm, trả muộn mỗi giờ',G.gs?`${tien(G.gs[0])} (2 khách), ${tien(G.gs[1])} (đông hơn)`:''],['Thêm 1 người lớn',themC(u)?tien(themC(u).nl):G.mx?'':'tạm không tính'],['Khách tối đa',G.mx?G.mx+' khách':''],['Thêm 1 trẻ 6–12 tuổi',themC(u)?tien(themC(u).tre):'']].map(x=>x[0]==='3 giờ đầu'&&V.giodau?[V.giodau+' giờ đầu',x[1]]:x))}
 ${u.tn?`<section class="rq"><h3>Tiện nghi</h3><ul>${u.tn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}
@@ -258,7 +261,7 @@ function ve(){
 <dl class="spec">${[['Loại căn',r.G.n.split(' · ')[0]],['Diện tích',r.u.dt?r.u.dt+' m²'+(r.u.dtg?` <small>(${esc(r.u.dtg)})</small>`:''):''],['Phòng tắm',r.G.n.split(' · ')[1]],['Tiêu chuẩn',r.G.nl?`${r.G.nl} lớn, ${r.G.te||0} trẻ`:'']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]||'<span class="na">—</span>'}</dd></div>`).join('')}</dl>
 <ul class="ct">${[...r.ct,...(r.G.mx?[[nguoi(),S.nl<=r.G.nl?'không phụ thu':'tạm tính 0đ']]:!r.G.nl||!themC(r.u)?[[nguoi(),'tạm tính 0đ']]:S.nl<=r.G.nl&&S.t2<=r.G.te?[[nguoi(),'không phụ thu']]:[])].map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul>
 <p class="tc">Tiêu chuẩn căn này: ${chuan(r.u)}</p><div class="gc">${[...r.hoi,...r.lu].map(x=>`<p class="lu">${x}</p>`).join('')}</div>
-<div class="act"><button type="button" class="cp xem" data-i="${i}">Xem chi tiết</button>${r.full?'<span class="rented">Đã cho thuê</span>':`<button type="button" class="cp tin" data-i="${i}">Copy tin</button>${(r.u.im||[]).length?`<button type="button" class="cp anh" data-i="${i}">Lưu ảnh</button>`:''}`}</div></div></article>`).join(''):`<p class="emp">Chưa có căn loại này. Thử đổi dự án hoặc loại căn.</p>`;
+<div class="act"><button type="button" class="cp xem" data-i="${i}">Xem chi tiết</button>${r.full?`<span class="rented">Đã cho thuê${lai(r.u)}</span>`:`<button type="button" class="cp tin" data-i="${i}">Copy tin</button>${(r.u.im||[]).length?`<button type="button" class="cp anh" data-i="${i}">Lưu ảnh</button>`:''}`}</div></div></article>`).join(''):`<p class="emp">Chưa có căn loại này. Thử đổi dự án hoặc loại căn.</p>`;
 }
 $('ng').onclick=e=>{const b=e.target.closest('button');if(b){S[b.dataset.k]+=+b.dataset.d;ve()}};
 $('sx').onchange=e=>{S.sx=+e.target.value;ve()};

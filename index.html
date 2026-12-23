@@ -545,7 +545,8 @@ const FIT={'Studio':'Phù hợp 1–2 người ở, người đi làm, sinh viê
 const hash=t=>[...t].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
 const LINE='━━━━━━━━━━━━━━';
 /* bdn: giá thuê đã bao điện nước */
-const BDN={vi:'Đã bao điện nước',en:'Electricity & water included',ja:'電気・水道代込み',ko:'전기·수도 요금 포함',zh:'含水电费'};const bdnT=()=>BDN[lang]||BDN.vi;const THO={vi:'Căn thô, chưa có nội thất · Chưa bao phí · Thuê từ 6 tháng',en:'Unfurnished · Fees not included · From 6 months',ja:'家具なし・諸費用別・6か月から',ko:'가구 없음 · 관리비 별도 · 6개월부터',zh:'无家具 · 不含杂费 · 6个月起租'};const thoT=()=>THO[lang]||THO.vi;const bdnH=u=>(u.bdn&&u.g!=null?`<span class="bdn">⚡💧 ${esc(bdnT())}</span>`:'')+(u.tho?`<span class="bdn">${esc(thoT())}</span>`:'');
+const BDN={vi:'Đã bao điện nước',en:'Electricity & water included',ja:'電気・水道代込み',ko:'전기·수도 요금 포함',zh:'含水电费'};const bdnT=()=>BDN[lang]||BDN.vi;/* nt ở căn Full: ngày khách trả căn, YYYY-MM-DD hoặc YYYY-MM khi chỉ biết tháng */
+const FNT={vi:'Dự kiến trống',en:'Expected free',ja:'空室予定',ko:'공실 예정',zh:'预计空出'};const fullNt=u=>(FNT[lang]||FNT.vi)+' '+fdate(u.nt);const THO={vi:'Căn thô, chưa có nội thất · Chưa bao phí · Thuê từ 6 tháng',en:'Unfurnished · Fees not included · From 6 months',ja:'家具なし・諸費用別・6か月から',ko:'가구 없음 · 관리비 별도 · 6개월부터',zh:'无家具 · 不含杂费 · 6个月起租'};const thoT=()=>THO[lang]||THO.vi;const bdnH=u=>(u.bdn&&u.g!=null?`<span class="bdn">⚡💧 ${esc(bdnT())}</span>`:'')+(u.tho?`<span class="bdn">${esc(thoT())}</span>`:'');
 const kind=pn=>!pn?'CĂN HỘ':pn==='Studio'?'CĂN HỘ STUDIO':pn==='Dualkey'?'CĂN HỘ DUALKEY':'CĂN HỘ '+pn.toUpperCase().replace('NGỦ','PHÒNG NGỦ');
 function msg(u){
   const t=tower(u.c),k=hash(u.c);
@@ -632,7 +633,7 @@ function render(){
 ${tgH(u)}<p class="price" data-gia="${units.indexOf(u)}">${giaH(u)}</p>
 ${M&&M.r.get(u)?'<p class="why">'+M.r.get(u).w.map(x=>`<span class="${x[0]==='!'?'w':''}">${esc(x.replace(/^!/,''))}</span>`).join('')+'</p>':''}
 <dl class="spec">${spec||'<div><dt>'+_t('kSpec')+'</dt><dd>'+_t('updating')+'</dd></div>'}</dl>
-<div class="act"><button class="more" type="button">${ICO.eye}${esc(dt('more'))}</button>${u.s==='Full'?`<span class="rented">${lang==='vi'?'Đã cho thuê':esc(_t('full'))}</span>`:isCTV?`<button class="btn zalo share" data-mode="tin" data-i="${units.indexOf(u)}">${IC.copy}${bTx('tin')}</button><button class="btn solid share" data-mode="anh" data-i="${units.indexOf(u)}">${IC.img}${bTx('anh')}</button>`:`<button class="btn zalo wide want" data-i="${units.indexOf(u)}">${_t('want')}</button>`}</div></div></article>`}catch(err){console.error(err);return ''}}).join(''):'<div class="empty">'+_t('empty')+'</div>';
+<div class="act"><button class="more" type="button">${ICO.eye}${esc(dt('more'))}</button>${u.s==='Full'?`<span class="rented">${lang==='vi'?'Đã cho thuê':esc(_t('full'))}${u.nt?`<small>${esc(fullNt(u))}</small>`:''}</span>`:isCTV?`<button class="btn zalo share" data-mode="tin" data-i="${units.indexOf(u)}">${IC.copy}${bTx('tin')}</button><button class="btn solid share" data-mode="anh" data-i="${units.indexOf(u)}">${IC.img}${bTx('anh')}</button>`:`<button class="btn zalo wide want" data-i="${units.indexOf(u)}">${_t('want')}</button>`}</div></div></article>`}catch(err){console.error(err);return ''}}).join(''):'<div class="empty">'+_t('empty')+'</div>';
   if(feat){const cnt2=p=>units.filter(u=>u.p===p).length;const ps=[...new Set(units.map(u=>u.p))].sort((a,b)=>cnt2(b)-cnt2(a));
     $('grid').insertAdjacentHTML('beforeend',`<div class="allp"><h3>Xem theo dự án</h3><div>${ps.map(p=>`<button type="button" data-p="${esc(p)}">${esc(pname(p))} <b>${cnt2(p)}</b></button>`).join('')}</div></div>`)}
   wire();
@@ -770,14 +771,14 @@ const dt=k=>(DT[lang]&&DT[lang][k])||DT.vi[k];
 const ICO={eye:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',link:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',chat:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg>',phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17v3a2 2 0 0 1-2 2A19 19 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2l1 3-2 2a16 16 0 0 0 6 6l2-2 3 1a2 2 0 0 1 2 2z"/></svg>'};
 const unitUrl=u=>'https://nhathuehaiphong.github.io/can/'+slug(u).slice(4)+'/';
 const slug=u=>'can-'+slugTxt(u.p)+'-'+fnv(String(u.p)+'|'+String(u.c));window.__slug=slug;
-const fdate=s=>s&&s.length>=10?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
+const fdate=s=>s&&s.length===7?s.slice(5,7)+'/'+s.slice(0,4):s&&s.length>=10?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
 let dcur=-1,dlastHash='';const dGuest=/^#(can-|ss-|du-an-)/.test(location.hash)&&!(()=>{try{return sessionStorage.getItem('ctvTab')}catch(e){}})();if(dGuest)document.body.classList.add('guest');else try{sessionStorage.setItem('ctvTab','1')}catch(e){}
 function gridBtn(i,cls){let b=document.querySelector(`#grid .${cls}[data-i="${i}"]`);if(!b){fNh='';fProj='';fTw='';fPn='';M=null;$('q').value='';render();b=document.querySelector(`#grid .${cls}[data-i="${i}"]`)}return b}
 function openD(i,push=true){const u=units[i];if(!u)return;dcur=i;if(nhOk(u))uMode.set(u,isN(u)?'n':'d');
   const im=u.im||[],tw=towerOf(u);
   const row=(k,v)=>v?`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`:'';const rowA=(k,v)=>`<div><dt>${esc(k)}</dt><dd${v?'':' class="na"'}>${esc(v||dt('na'))}</dd></div>`;
   const area=u.dt?String(u.dt)+' m²':'';
-  const spec=rowA(dt('type'),pnL(u.pn))+rowA(dt('area'),area)+rowA(dt('wc'),u.wc?u.wc+' WC':'')+rowA(dt('dir'),dirL(u.h))+row(dt('proj'),pname(u.p))+row(dt('tw'),tw)+(u.goc?row(dt('pos'),dt('corner')):'')+row(dt('st'),stL(u.s))+(u.s==='Sắp Trống'&&u.nt?row(dt('free'),fdate(u.nt)):'')+row(dt('upd'),fdate(u.t));
+  const spec=rowA(dt('type'),pnL(u.pn))+rowA(dt('area'),area)+rowA(dt('wc'),u.wc?u.wc+' WC':'')+rowA(dt('dir'),dirL(u.h))+row(dt('proj'),pname(u.p))+row(dt('tw'),tw)+(u.goc?row(dt('pos'),dt('corner')):'')+row(dt('st'),stL(u.s))+(u.s!=='Trống'&&u.nt?row(u.s==='Full'?FNT[lang]||FNT.vi:dt('free'),fdate(u.nt)):'')+row(dt('upd'),fdate(u.t));
   const tags=[u.gt?dt('hot'):'',isNew(u)?dt('nw'):'',u.goc?dt('corner'):'',im.length?im.length+' '+dt('photo'):''].filter(Boolean);
   const gal=im.length?`<div class="dgal"><div class="dtr" id="dtr">${im.map((x,k)=>`<img src="${esc(x)}" alt="Ảnh ${k+1} ${esc(disp(u))}" ${k>1?'loading="lazy"':''}>`).join('')}</div>${im.length>1?`<button class="nav p" id="dp" aria-label="${esc(dt('prev'))}">‹</button><button class="nav n" id="dn" aria-label="${esc(dt('next'))}">›</button>`:''}<span class="dcnt" id="dcnt">1/${im.length}</span></div>${im.length>1?`<div class="dth" id="dth">${im.map((x,k)=>`<button data-k="${k}" aria-current="${k===0}" aria-label="Ảnh ${k+1}"><img src="${esc(x)}" alt=""></button>`).join('')}</div>`:''}`:`<div class="dgal"><div class="dnoimg">${esc(dt('noimg'))}</div></div>`;
   const pv=u.g;const sim=units.map((x,k)=>[x,k]).filter(([x,k])=>k!==i&&x.s!=='Full'&&x.p===u.p&&(pv==null||x.g==null||Math.abs(x.g-pv)<=3)).sort((a,b)=>((b[0].im||[]).length?1:0)-((a[0].im||[]).length?1:0)||Math.abs((a[0].g??pv??0)-(pv??0))-Math.abs((b[0].g??pv??0)-(pv??0))).slice(0,8);
@@ -1225,7 +1226,8 @@ body.lay-list #grid .card>.inner .act,body.lay-photo #grid .card>.inner .act,bod
 body.lay-photo #grid .card .code{color:#fff!important}body.lay-photo #grid .act .more{border-color:rgba(255,255,255,.6)!important;color:#fff!important}
 
 /* Căn Full (anh chọn 22/12): khung thẻ y như căn trống; dòng đỏ nằm đúng ô nút Copy tin/Lưu ảnh */
-#grid .card.full .act .rented{grid-column:1/-1;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#b3261e;color:#fff;font-weight:700;font-size:calc(16px*var(--s,1));text-transform:uppercase;letter-spacing:.05em;min-height:49px;border-radius:2px}
+#grid .card.full .act .rented small{display:block;margin-top:2px;font-size:14px;font-weight:600;text-transform:none;letter-spacing:0;line-height:1.35}
+#grid .card.full .act .rented{grid-column:1/-1;width:100%;box-sizing:border-box;padding:7px 8px;flex-direction:column;text-align:center;display:flex;align-items:center;justify-content:center;background:#b3261e;color:#fff;font-weight:700;font-size:calc(16px*var(--s,1));text-transform:uppercase;letter-spacing:.05em;min-height:49px;border-radius:2px}
 .st.full{color:#b3261e!important}.st.full::before{background:#b3261e!important}
 #grid .card.full .cmpk{display:none!important}
 body.lay-list #grid .card.full .act .rented,body.lay-compact #grid .card.full .act .rented{font-size:calc(13px*var(--s,1));min-height:40px}

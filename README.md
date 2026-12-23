@@ -82,3 +82,7 @@
 
 ## Trang tự lấy bản mới (23/12/2026)
 - Đoạn script đầu `<head>` của `index.html` và `homestay/index.html` so ngày trang đang mở với ngày trên máy chủ; trang cũ thì tự mở lại kèm `?v=` rồi xóa `?v=` khỏi địa chỉ. Giữ đoạn này khi sửa trang, vì trình duyệt trong Zalo giữ trang cũ lâu.
+
+## Ngày trống lại của căn Full (anh yêu cầu 23/12/2026)
+- Thuê tháng: `nt` của căn Full hiện trong thanh đỏ và trang chi tiết: "Dự kiến trống 21/01/2027". Lấy từ cột "Ngày trống" trong Airtable. Chỉ biết tháng thì ghi `YYYY-MM` (Airtable để trống cột ngày, tháng nằm ở Ghi chú). Cập nhật kho phải GIỮ `nt`; không biết ngày thì bỏ trống, không đoán.
+- Homestay: "Trống lại từ giờ ngày" tự tính từ lịch chủ nhà theo số giờ khách chọn. Bên chỉ báo còn/hết phòng (LX) thì không có ngày.
