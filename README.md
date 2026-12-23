@@ -72,3 +72,10 @@
 - Căn thiếu diện tích thì TỰ TRA mặt bằng tầng của dự án theo số căn rồi điền (anh yêu cầu), điền cả Airtable. Dùng diện tích thông thủy.
 - Hoàng Huy Commerce (3 tòa): hoanghuy-commerce.vn/san-pham. Hoàng Huy Grand: duandatcang.com (ảnh CHxx). Sentosa: sentosasky.com (mặt bằng 7-24, tầng 5 riêng). Diamond Crown: diamondcrownhaiphong.com/du-an (trang này ghi ngược nhãn thông thủy / tim tường, lấy số nhỏ). Minato: chungcuminatohaiphong.com.
 - Căn dual-key Sentosa (số 21, cả căn 66 m²) theo bản vẽ DK1: phần A 39.3 m² (khách bếp 16.5, ngủ 10, phòng nhỏ 5.5, WC 3.7, lô gia và giặt 3.6), phần B 20 m² (ngủ 16.3, WC 3.7).
+
+## Nguồn thuê tháng bên MP (thêm 23/12/2026)
+- Lấy từ nhóm Zalo "CTV Mopius Apartment - HHCM", bảng hàng thuê tháng mới nhất 21/12/2026. Airtable STT 464 đến 474; chữ cuối mã căn bên đó: A = Lotus, B = Camellia, C = Tulip.
+- Thuê lẻ 1 tháng cộng 1 triệu so với giá dài hạn (nhóm báo 10/12). Căn Full vẫn ghi `nt` là ngày trống lại.
+- Căn chưa có giá tháng (716, 2905 Tulip, 12A05 Lotus) và căn chưa chắc còn nhận thuê tháng (2005 Lotus) chỉ để trong Airtable, chưa lên web thuê tháng.
+- `tho`: true = căn thô, chưa nội thất, chưa bao phí, thuê từ 6 tháng (2408 Lotus). Hiện dưới giá và trong tin copy. Khi cập nhật kho phải giữ trường này.
+- Ảnh các căn Full dùng chung file `img/hs-mp-*` với trang Homestay.
