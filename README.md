@@ -104,3 +104,4 @@
 - LX: thêm người 100k/người/đêm; nhận sớm / trả muộn studio và 1 ngủ 50k/giờ, 2 ngủ 80k/giờ (`gia.gs`); nhận trước 9h hoặc trả sau 18h tính 1 đêm (`som`: 5, `muon`: 6 giờ).
 - LG: thêm người 100k/người/đêm, trẻ em tính dưới 12 tuổi (`te12`). Trả muộn tính theo giờ, không nhảy thành 1 ngày sau 6 tiếng (chủ nhà từng tính 8 tiếng = 560k). Căn 3 ngủ chưa có phí trả muộn.
 - LG-08 đã có 3 ảnh. LG-09, LG-10 đang có khách thuê tháng, chưa có ảnh.
+- LG-07: 24 ảnh (10 ảnh sau anh gửi 23/12). Ảnh 20 và 22 đã cắt mép phải vì có người trong gương, không thay lại bằng ảnh gốc.
