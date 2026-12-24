@@ -107,3 +107,8 @@
 - LG-07: 24 ảnh (10 ảnh sau anh gửi 23/12). Ảnh 20 và 22 đã cắt mép phải vì có người trong gương, không thay lại bằng ảnh gốc.
 - LA-14: 15 ảnh (thêm 4 ảnh anh gửi 23/12). Ảnh phối cảnh 3D sofa xanh thảm chấm đen không đưa lên. Ảnh tủ mây góc là của LA-15. LA-12 (tầng 5) không dùng ảnh LA-14.
 - Trước khi đưa căn từ kho lên web phải đọc Ghi chú: dòng có chữ "KHÔNG đưa" hoặc "TRÙNG" thì bỏ qua, dù Tình trạng là Trống. Sentosa "Mã 24" (STT 394) chính là căn 1124 (STT 382), đã gỡ 23/12, không thêm lại.
+
+## Hướng ban công tra theo mặt bằng (24/12/2026)
+- Trường `h` là HƯỚNG BAN CÔNG (Airtable: cột "Hướng"). Căn thiếu hướng thì TỰ TRA bằng `scripts/huong_ban_cong.py` rồi điền cả web và Airtable (anh yêu cầu). Mã căn không đủ rõ thì để trống, không đoán.
+- Bảng tra có: Hoàng Huy Commerce, Sentosa, Minato, Lakeside, Hoàng Huy Grand, Diamond Crown. Nguồn từng dự án ghi trong script. Riêng Diamond Crown: mặt bằng không có la bàn, hướng suy từ tin bán, nên hỏi lại chủ nhà khi khách kỹ hướng.
+- Vinhomes Marina, Water Front, Văn Cao, Vinhomes Imperia, Làng Việt Kiều là nhà liền kề, mỗi nhà một hướng: không có bảng tra, phải hỏi chủ nhà.
