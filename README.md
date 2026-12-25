@@ -112,3 +112,7 @@
 - Trường `h` là HƯỚNG BAN CÔNG (Airtable: cột "Hướng"). Căn thiếu hướng thì TỰ TRA bằng `scripts/huong_ban_cong.py` rồi điền cả web và Airtable (anh yêu cầu). Mã căn không đủ rõ thì để trống, không đoán.
 - Bảng tra có: Hoàng Huy Commerce, Sentosa, Minato, Lakeside, Hoàng Huy Grand, Diamond Crown. Nguồn từng dự án ghi trong script. Riêng Diamond Crown: mặt bằng không có la bàn, hướng suy từ tin bán, nên hỏi lại chủ nhà khi khách kỹ hướng.
 - Vinhomes Marina, Water Front, Văn Cao, Vinhomes Imperia, Làng Việt Kiều là nhà liền kề, mỗi nhà một hướng: không có bảng tra, phải hỏi chủ nhà.
+
+## Ảnh không đưa lên web, đợt 25/12/2026
+- Có người, trùng ảnh hoặc lộ biển số cửa, không thêm lại (số cuối tên file trong Drive): 3520 Tulip: 01, 04, 05, 07; 509 Lotus: 03; 1204 Tulip: 04; 2212A Tulip: 02; VI-500: 01, 04, 06, 12. Ảnh 3520 Tulip 06 đến 12 đã cắt viền đen của ảnh chụp màn hình.
+- VM-021 cố ý bỏ `nt`: ngày trống chưa chắc, chờ xác nhận.
