@@ -115,4 +115,3 @@
 
 ## Ảnh không đưa lên web, đợt 25/12/2026
 - Có người, trùng ảnh hoặc lộ biển số cửa, không thêm lại (số cuối tên file trong Drive): 3520 Tulip: 01, 04, 05, 07; 509 Lotus: 03; 1204 Tulip: 04; 2212A Tulip: 02; VI-500: 01, 04, 06, 12. Ảnh 3520 Tulip 06 đến 12 đã cắt viền đen của ảnh chụp màn hình.
-- VM-021 cố ý bỏ `nt`: ngày trống chưa chắc, chờ xác nhận.
