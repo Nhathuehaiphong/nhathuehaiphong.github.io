@@ -19,7 +19,7 @@
 
 ## Nhóm căn thêm 22/12/2026 (Sentosa, Minato, Lakeside, 2824 Lotus)
 - Chung một bộ ảnh: Sentosa 2317, 2415, 2416, 2423 dùng `img/sentosa-2317-*`; Minato 22B14 và 1714 CT1 dùng `img/minato-22b14-ct1-*`; Minato 1715 và 1716 CT1 dùng `img/minato-1715-ct1-*`.
-- Ảnh trong Drive cố ý KHÔNG đưa lên web (có người, bóng người, hoặc lộ biển số cửa), không thêm lại (số cuối tên file): 2317/2415/2416/2423: 12, 13; 912B: 19; 2824 Lotus: 05, 08; 22B12A: 12, 13; 1715/1716: 09; Lakeside B1110: 01; Lakeside B1503: `410_LakesideB1503_09 (1).jpg` và `410_LakesideB1503_15.jpg`; các file `_08 (1)`, `_11 (1)`, `_12`, `_13` đã có trên web.
+- Ảnh trong Drive cố ý KHÔNG đưa lên web (có người, bóng người, hoặc lộ biển số cửa), không thêm lại (số cuối tên file): 2317/2415/2416/2423: 12, 13; 912B: 19; 2824 Lotus: 05, 08; 22B12A: 12, 13; 1715/1716: 09; Lakeside A1110 (trước ghi B1110, đổi mã 25/12/2026; file Drive vẫn tên B1110): 01; Lakeside B1503: `410_LakesideB1503_09 (1).jpg` và `410_LakesideB1503_15.jpg`; các file `_08 (1)`, `_11 (1)`, `_12`, `_13` đã có trên web.
 
 ## Căn Full trên web (anh chốt 22/12/2026, thay kiểu làm mờ 21/12)
 - Khung thẻ y hệt căn trống: ảnh rõ nét, không mờ, không gắn chữ hay nhãn lên ảnh; giá giữ nguyên cỡ và màu, không gạch.
