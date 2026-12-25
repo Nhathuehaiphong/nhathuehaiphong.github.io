@@ -78,6 +78,7 @@
 - Thuê lẻ 1 tháng cộng 1 triệu so với giá dài hạn (nhóm báo 10/12). Căn Full vẫn ghi `nt` là ngày trống lại.
 - Căn chưa có giá tháng (716, 2905 Tulip, 12A05 Lotus) và căn chưa chắc còn nhận thuê tháng (2005 Lotus) chỉ để trong Airtable, chưa lên web thuê tháng.
 - `tho`: true = căn thô, chưa nội thất, chưa bao phí, thuê từ 6 tháng (2408 Lotus). Hiện dưới giá và trong tin copy. Khi cập nhật kho phải giữ trường này.
+- `tho`: "bp" = chưa có đồ (có điều hòa, rèm, tủ bếp) nhưng giá ĐÃ bao phí (2212A Tulip, 25/12/2026). Phải giữ trường này.
 - Ảnh các căn Full dùng chung file `img/hs-mp-*` với trang Homestay.
 
 ## Trang tự lấy bản mới (23/12/2026)

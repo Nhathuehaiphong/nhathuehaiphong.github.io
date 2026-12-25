@@ -547,12 +547,12 @@ const hash=t=>[...t].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
 const LINE='━━━━━━━━━━━━━━';
 /* bdn: giá thuê đã bao điện nước */
 const BDN={vi:'Đã bao điện nước',en:'Electricity & water included',ja:'電気・水道代込み',ko:'전기·수도 요금 포함',zh:'含水电费'};const bdnT=()=>BDN[lang]||BDN.vi;/* nt ở căn Full: ngày khách trả căn, YYYY-MM-DD hoặc YYYY-MM khi chỉ biết tháng */
-const FNT={vi:'Trống từ',en:'Free from',ja:'空室予定',ko:'공실 예정',zh:'预计空出'};const fullNt=u=>(FNT[lang]||FNT.vi)+' '+fdate(u.nt);const THO={vi:'Căn thô, chưa có nội thất · Chưa bao phí · Thuê từ 6 tháng',en:'Unfurnished · Fees not included · From 6 months',ja:'家具なし・諸費用別・6か月から',ko:'가구 없음 · 관리비 별도 · 6개월부터',zh:'无家具 · 不含杂费 · 6个月起租'};const thoT=()=>THO[lang]||THO.vi;const bdnH=u=>(u.bdn&&u.g!=null?`<span class="bdn">⚡💧 ${esc(bdnT())}</span>`:'')+(u.tho?`<span class="bdn">${esc(thoT())}</span>`:'');
+const FNT={vi:'Trống từ',en:'Free from',ja:'空室予定',ko:'공실 예정',zh:'预计空出'};const fullNt=u=>(FNT[lang]||FNT.vi)+' '+fdate(u.nt);const THO={vi:'Căn thô, chưa có nội thất · Chưa bao phí · Thuê từ 6 tháng',en:'Unfurnished · Fees not included · From 6 months',ja:'家具なし・諸費用別・6か月から',ko:'가구 없음 · 관리비 별도 · 6개월부터',zh:'无家具 · 不含杂费 · 6个月起租'};const THOBP={vi:'Chưa có đồ, có điều hòa, rèm, tủ bếp · Đã bao phí',en:'Unfurnished, with AC, curtains & kitchen cabinets · Fees included',ja:'家具なし（エアコン・カーテン・キッチン付）・諸費用込み',ko:'가구 없음(에어컨·커튼·주방장 있음) · 관리비 포함',zh:'无家具（有空调、窗帘、橱柜）· 含杂费'};const thoT=u=>{const o=u&&u.tho==='bp'?THOBP:THO;return o[lang]||o.vi};const bdnH=u=>(u.bdn&&u.g!=null?`<span class="bdn">⚡💧 ${esc(bdnT())}</span>`:'')+(u.tho?`<span class="bdn">${esc(thoT(u))}</span>`:'');
 const kind=pn=>!pn?'CĂN HỘ':pn==='Studio'?'CĂN HỘ STUDIO':pn==='Dualkey'?'CĂN HỘ DUALKEY':'CĂN HỘ '+pn.toUpperCase().replace('NGỦ','PHÒNG NGỦ');
 function msg(u){
   const t=tower(u.c),k=hash(u.c);
   const L=[`🇻🇳🇻🇳🇻🇳 ${pname(u.p).toUpperCase()}${t?' – TÒA '+t.toUpperCase():''}`,`🏠 ${kind(u.pn)}`,LINE];
-  L.push(isN(u)?`🏷️ Giá thuê ngắn hạn: ${fmtPrice(u.gn)} triệu/tháng`:u.g!=null?`🏷️ Giá thuê${nhOk(u)?' dài hạn':''}: ${fmtPrice(u.g)} triệu/tháng`:'🏷️ Giá thuê: liên hệ');if(u.bdn&&u.g!=null&&!isN(u))L.push('⚡ '+BDN.vi);if(u.tho)L.push('📌 '+THO.vi);
+  L.push(isN(u)?`🏷️ Giá thuê ngắn hạn: ${fmtPrice(u.gn)} triệu/tháng`:u.g!=null?`🏷️ Giá thuê${nhOk(u)?' dài hạn':''}: ${fmtPrice(u.g)} triệu/tháng`:'🏷️ Giá thuê: liên hệ');if(u.bdn&&u.g!=null&&!isN(u))L.push('⚡ '+BDN.vi);if(u.tho)L.push('📌 '+(u.tho==='bp'?THOBP:THO).vi);
   const sp=[u.dt?`📐 Diện tích: ${String(u.dt)} m²`:'',u.wc?`🚿 ${u.wc} WC`:''].filter(Boolean);
   if(sp.length)L.push(sp.join('  ·  '));
   L.push(LINE);
@@ -590,7 +590,7 @@ function msgL(u){
   const X=T[lang],t=tower(u.c),pn=u.pn||'',m=pn.match(/^(\d)\s*ngủ\s*(\+)?/),n=m?m[1]:'',plus=!!(m&&m[2]);
   const twName=t?(/cml/i.test(t)?'Camellia':t):'';
   const head=lang==='en'?`${pname(u.p).toUpperCase()}${twName?' – '+X.tw+' '+twName.toUpperCase():''}`:`${pname(u.p)}${twName?' – '+twName+' '+X.tw:''}`;
-  const L=[`${X.flag} ${head}`,`🏠 ${X.kind(n,plus,pn)}`,LINE,giaHien(u)!=null?X.price(giaHien(u))+(nhOk(u)?' ('+(isN(u)?nhT().n:nhT().d)+')':''):X.ask];if(u.bdn&&u.g!=null&&!isN(u))L.push('⚡ '+bdnT());if(u.tho)L.push('📌 '+thoT());
+  const L=[`${X.flag} ${head}`,`🏠 ${X.kind(n,plus,pn)}`,LINE,giaHien(u)!=null?X.price(giaHien(u))+(nhOk(u)?' ('+(isN(u)?nhT().n:nhT().d)+')':''):X.ask];if(u.bdn&&u.g!=null&&!isN(u))L.push('⚡ '+bdnT());if(u.tho)L.push('📌 '+thoT(u));
   const sp=[u.dt?X.area(u.dt):'',u.wc?X.wc(u.wc):''].filter(Boolean);if(sp.length)L.push(sp.join('  ·  '));
   L.push(LINE,...(u.tho?X.perks.slice(1):X.perks));const fk=pn==='Studio'||pn==='Dualkey'?pn:n+(plus?'+':'');const f=X.fit[fk]||X.fit[n];if(f)L.push('👨‍👩‍👧 '+f);
   L.push(LINE,u.s==='Trống'?X.now:X.soon);if(myPhone())L.push(X.contact+myPhone());return L.join('\n');
