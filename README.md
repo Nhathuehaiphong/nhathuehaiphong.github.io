@@ -72,6 +72,7 @@
 
 ## Diện tích tra theo mặt bằng (23/12/2026)
 - Căn thiếu diện tích thì TỰ TRA mặt bằng tầng của dự án theo số căn rồi điền (anh yêu cầu), điền cả Airtable. Dùng diện tích thông thủy.
+- Sentosa căn 01 = 102.7 m², 3 ngủ 2 WC; căn 07 = 73.8 m², 2 ngủ 2 WC (tầng 7-24). HHCM Camellia căn 21 = 70.1 m², 2 WC. HH Grand căn 10, 23 = 54.7 m², 2 WC.
 - Hoàng Huy Commerce (3 tòa): hoanghuy-commerce.vn/san-pham. Hoàng Huy Grand: duandatcang.com (ảnh CHxx). Sentosa: sentosasky.com (mặt bằng 7-24, tầng 5 riêng). Diamond Crown: diamondcrownhaiphong.com/du-an (trang này ghi ngược nhãn thông thủy / tim tường, lấy số nhỏ). Minato: chungcuminatohaiphong.com.
 - Căn dual-key Sentosa (số 21, cả căn 66 m²) theo bản vẽ DK1: phần A 39.3 m² (khách bếp 16.5, ngủ 10, phòng nhỏ 5.5, WC 3.7, lô gia và giặt 3.6), phần B 20 m² (ngủ 16.3, WC 3.7).
 
