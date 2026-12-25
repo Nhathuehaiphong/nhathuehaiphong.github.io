@@ -123,6 +123,7 @@
 - Có người, trùng ảnh hoặc lộ biển số cửa, không thêm lại (số cuối tên file trong Drive): 3520 Tulip: 01, 04, 05, 07; 509 Lotus: 03; 1204 Tulip: 04; 2212A Tulip: 02; VI-500: 01, 04, 06, 12; Lakeside A0907: 02, 1703 CML: 06 (bóng người trên kính); Minato 1801 CT1: 04, 07, 09, 16 (bóng người phản chiếu); 3021 CML: 06 (ảnh ghép trùng), 07 (có người). Ảnh 3520 Tulip 06 đến 12 đã cắt viền đen của ảnh chụp màn hình.
 - 2901 Tulip: 02 trên web đã cắt mép trái (có người trong gương), không thay bằng ảnh gốc.
 - VM-038: ảnh 04 trên web đã cắt bên trái (bóng người trên tủ lạnh), không thay bằng ảnh gốc.
+- Lê Hồng Phong Tầng 4 (510): ảnh 01, 02 trên web đã cắt mép (biển số phòng), không thay bằng ảnh gốc.
 - 2618 CML: 02, 03 (bóng người phản chiếu), 05 (gần trùng 06). Các ảnh còn lại có chữ HOME68 Design ở góc, giữ nguyên bản gốc.
 - Sentosa 2007: chọn 12 trong 35 ảnh gốc, bỏ ảnh có người/bóng người và ảnh gần trùng, không cần thêm lại.
 
