@@ -132,6 +132,7 @@
 - WF-511: ảnh trên web đã cắt viền đen, ảnh 03 cắt thêm mép phải.
 - VM-512: ảnh Drive 03, 04, 05 có người, trên web dùng bản đã cắt (ảnh 03 tách thành 2 ảnh); không thay bằng ảnh gốc.
 - VM-481: 09 (người trong gương), 10 (soi ra phòng khác), 11 (gần trùng 06).
+- 3226 CML: anh yêu cầu làm sáng ảnh (lam_sang_anh.py, TARGET 182); ảnh trên web là bản sáng, Drive giữ bản gốc, không thay lại.
 - 2618 CML: 02, 03 (bóng người phản chiếu), 05 (gần trùng 06). Các ảnh còn lại có chữ HOME68 Design ở góc, giữ nguyên bản gốc.
 - Sentosa 2007: chọn 12 trong 35 ảnh gốc, bỏ ảnh có người/bóng người và ảnh gần trùng, không cần thêm lại.
 
