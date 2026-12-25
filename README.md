@@ -115,7 +115,7 @@
 - Vinhomes Marina, Water Front, Văn Cao, Vinhomes Imperia, Làng Việt Kiều là nhà liền kề, mỗi nhà một hướng: không có bảng tra, phải hỏi chủ nhà.
 
 ## Ảnh không đưa lên web, đợt 25/12/2026
-- Có người, trùng ảnh hoặc lộ biển số cửa, không thêm lại (số cuối tên file trong Drive): 3520 Tulip: 01, 04, 05, 07; 509 Lotus: 03; 1204 Tulip: 04; 2212A Tulip: 02; VI-500: 01, 04, 06, 12; Lakeside A0907: 02 (bóng người trên kính). Ảnh 3520 Tulip 06 đến 12 đã cắt viền đen của ảnh chụp màn hình.
+- Có người, trùng ảnh hoặc lộ biển số cửa, không thêm lại (số cuối tên file trong Drive): 3520 Tulip: 01, 04, 05, 07; 509 Lotus: 03; 1204 Tulip: 04; 2212A Tulip: 02; VI-500: 01, 04, 06, 12; Lakeside A0907: 02, 1703 CML: 06 (bóng người trên kính). Ảnh 3520 Tulip 06 đến 12 đã cắt viền đen của ảnh chụp màn hình.
 
 ## Dự án KHÔNG đưa lên web (anh chốt 25/12/2026)
 - 39 LKT (39 Lương Khánh Thiện), 384 LTT (384 Lê Thánh Tông) và mọi căn nhà ở xã hội: không đưa lên web, kể cả khi đang trống. Airtable vẫn lưu như thường. Lịch cập nhật hằng ngày cũng phải bỏ qua các căn này.
