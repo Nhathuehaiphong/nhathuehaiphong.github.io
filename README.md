@@ -20,6 +20,11 @@
 ## Đã bao điện nước (thêm 22/12/2026)
 - `bdn`: true khi giá thuê đã bao điện nước (Ghi chú trong Airtable có "ĐÃ BAO điện nước"). Web hiện dòng này dưới giá và trong tin copy. Khi cập nhật kho phải giữ nguyên trường này; nếu giá đổi sang loại chưa bao thì bỏ đi.
 
+## Tiền điện, nước (thêm 25/12/2026)
+- `dn`: tiền điện, nước, phí dịch vụ CHƯA gồm trong giá thuê. `e` đồng/số điện; `w` tiền nước, `wu`: `p` phòng, `n` người, `t` tháng (`w` = 0 là miễn phí nước); `s` phí dịch vụ, `su` như `wu`. Ví dụ `{"e":4000,"w":200000,"wu":"p"}`.
+- Web hiện ở trang chi tiết, dưới giá, và trong tin copy (đủ 5 ngôn ngữ). Căn chưa rõ thì không có trường này, không đoán. Căn có `bdn` thì không dùng `dn`.
+- Lấy từ Ghi chú trong Airtable; khi cập nhật kho phải giữ nguyên trường này.
+
 ## Nhóm căn thêm 22/12/2026 (Sentosa, Minato, Lakeside, 2824 Lotus)
 - Sentosa 1901 và 12A01 dùng chung `img/sentosa-1901-*`, mỗi căn 12 ảnh, thứ tự khác nhau (anh chốt 25/12/2026).
 - Chung một bộ ảnh: Sentosa 2317, 2415, 2416, 2423 dùng `img/sentosa-2317-*`; Minato 22B14 và 1714 CT1 dùng `img/minato-22b14-ct1-*`; Minato 1715 và 1716 CT1 dùng `img/minato-1715-ct1-*`.

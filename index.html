@@ -357,6 +357,7 @@ body.guest #ctvtools{display:none!important}
 .prow .pr{text-align:right;white-space:nowrap}.prow .pr b{display:block;font-size:calc(16px*var(--s,1))}.prow .pr small{display:block;color:var(--mute,#666);font-size:12px;margin-top:2px}
 .prow .pr .na{color:var(--mute,#666);font-weight:600}
 .prow.best .pr b,.prow .best,.prow .pr small.best{color:var(--acc,#b8860b)}
+.bdn.dn{margin:4px 0 10px}
 .bdn{display:block;margin-top:4px;font-size:13px;line-height:1.4;font-weight:600;color:var(--mute,#666)}
 .ctab button.op.rm{margin-top:6px;border-color:var(--line,#ccc);color:var(--mute,#666)}
 </style>
@@ -556,6 +557,15 @@ const PERKS=[
 const FIT={'Studio':'Phù hợp 1–2 người ở, người đi làm, sinh viên, chuyên gia độc thân','1 ngủ':'Phù hợp 1–2 người ở, cặp đôi trẻ, người đi làm, chuyên gia','1 ngủ +':'Phù hợp 2–3 người ở, vợ chồng trẻ có con nhỏ, chuyên gia','2 ngủ':'Phù hợp 3–4 người ở: gia đình nhỏ, nhóm bạn ở ghép, chuyên gia','2 ngủ +':'Phù hợp 4–5 người ở: gia đình, ở ghép, chuyên gia cần thêm phòng làm việc','3 ngủ':'Phù hợp 5–6 người ở: gia đình đông người, nhóm chuyên gia ở ghép','Dualkey':'Phù hợp gia đình nhiều thế hệ hoặc nhóm ở ghép cần không gian riêng'};
 const hash=t=>[...t].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
 const LINE='━━━━━━━━━━━━━━';
+/* dn: tiền điện, nước, phí dịch vụ chưa gồm trong giá thuê. e = đồng/số điện; w = tiền nước, wu: p phòng, n người, t tháng; w=0 là miễn phí; s = phí dịch vụ, su như wu */
+const DNT={vi:{e:'Điện',w:'nước',s:'phí dịch vụ',k:'/số',p:'/phòng',n:'/người',t:'/tháng',f:'miễn phí nước'},
+en:{e:'Electricity',w:'water',s:'service fee',k:'/kWh',p:'/room',n:'/person',t:'/month',f:'free water'},
+ja:{e:'電気',w:'水道',s:'サービス料',k:'/kWh',p:'/部屋',n:'/人',t:'/月',f:'水道無料'},
+ko:{e:'전기',w:'수도',s:'서비스비',k:'/kWh',p:'/방',n:'/인',t:'/월',f:'수도 무료'},
+zh:{e:'电费',w:'水费',s:'服务费',k:'/度',p:'/间',n:'/人',t:'/月',f:'水费全免'}};
+const dnT=(u,l)=>{const d=u.dn;if(!d||u.bdn)return'';const X=DNT[l||lang]||DNT.vi,vi=X===DNT.vi,f=v=>v.toLocaleString(vi?'de-DE':'en-US')+(vi?'đ':' VND');
+  return [d.e?`${X.e} ${f(d.e)}${X.k}`:'',d.w===0?X.f:d.w?`${X.w} ${f(d.w)}${X[d.wu]}`:'',d.s?`${X.s} ${f(d.s)}${X[d.su]}`:''].filter(Boolean).join(' · ')};
+const dnH=u=>{const t=dnT(u);return t?`<p class="bdn dn">⚡💧 ${esc(t)}</p>`:''};
 /* bdn: giá thuê đã bao điện nước */
 const BDN={vi:'Đã bao điện nước',en:'Electricity & water included',ja:'電気・水道代込み',ko:'전기·수도 요금 포함',zh:'含水电费'};const bdnT=()=>BDN[lang]||BDN.vi;/* nt ở căn Full: ngày khách trả căn, YYYY-MM-DD hoặc YYYY-MM khi chỉ biết tháng */
 const FNT={vi:'Trống từ',en:'Free from',ja:'空室予定',ko:'공실 예정',zh:'预计空出'};const fullNt=u=>(FNT[lang]||FNT.vi)+' '+fdate(u.nt);const THO={vi:'Căn thô, chưa có nội thất · Chưa bao phí · Thuê từ 6 tháng',en:'Unfurnished · Fees not included · From 6 months',ja:'家具なし・諸費用別・6か月から',ko:'가구 없음 · 관리비 별도 · 6개월부터',zh:'无家具 · 不含杂费 · 6个月起租'};const THOBP={vi:'Có sẵn 3 điều hòa, rèm, tủ bếp · Chưa có đồ rời · Đã bao phí',en:'3 air conditioners, curtains & kitchen cabinets included · No loose furniture · Fees included',ja:'エアコン3台・カーテン・キッチン付・家具なし・諸費用込み',ko:'에어컨 3대·커튼·주방장 있음 · 가구 없음 · 관리비 포함',zh:'配3台空调、窗帘、橱柜 · 无家具 · 含杂费'};const thoT=u=>{const o=u&&u.tho==='bp'?THOBP:THO;return o[lang]||o.vi};const bdnH=u=>(u.bdn&&u.g!=null?`<span class="bdn">⚡💧 ${esc(bdnT())}</span>`:'')+(u.tho?`<span class="bdn">${esc(thoT(u))}</span>`:'');
@@ -563,7 +573,7 @@ const kind=pn=>!pn?'CĂN HỘ':pn==='Studio'?'CĂN HỘ STUDIO':pn==='Dualkey'?'
 function msg(u){
   const t=tower(u.c),k=hash(u.c);
   const L=[`🇻🇳🇻🇳🇻🇳 ${pname(u.p).toUpperCase()}${t?' – TÒA '+t.toUpperCase():''}`,`🏠 ${kind(u.pn)}`,LINE];
-  L.push(isN(u)?`🏷️ Giá thuê ngắn hạn: ${fmtPrice(u.gn)} triệu/tháng`:u.g!=null?`🏷️ Giá thuê${nhOk(u)?' dài hạn':''}: ${fmtPrice(u.g)} triệu/tháng`:'🏷️ Giá thuê: liên hệ');if(u.bdn&&u.g!=null&&!isN(u))L.push('⚡ '+BDN.vi);if(u.tho)L.push('📌 '+(u.tho==='bp'?THOBP:THO).vi);
+  L.push(isN(u)?`🏷️ Giá thuê ngắn hạn: ${fmtPrice(u.gn)} triệu/tháng`:u.g!=null?`🏷️ Giá thuê${nhOk(u)?' dài hạn':''}: ${fmtPrice(u.g)} triệu/tháng`:'🏷️ Giá thuê: liên hệ');if(u.bdn&&u.g!=null&&!isN(u))L.push('⚡ '+BDN.vi);if(dnT(u,'vi'))L.push('⚡ '+dnT(u,'vi'));if(u.tho)L.push('📌 '+(u.tho==='bp'?THOBP:THO).vi);
   const sp=[u.dt?`📐 Diện tích: ${String(u.dt)} m²`:'',u.wc?`🚿 ${u.wc} WC`:''].filter(Boolean);
   if(sp.length)L.push(sp.join('  ·  '));
   L.push(LINE);
@@ -601,7 +611,7 @@ function msgL(u){
   const X=T[lang],t=tower(u.c),pn=u.pn||'',m=pn.match(/^(\d)\s*ngủ\s*(\+)?/),n=m?m[1]:'',plus=!!(m&&m[2]);
   const twName=t?(/cml/i.test(t)?'Camellia':t):'';
   const head=lang==='en'?`${pname(u.p).toUpperCase()}${twName?' – '+X.tw+' '+twName.toUpperCase():''}`:`${pname(u.p)}${twName?' – '+twName+' '+X.tw:''}`;
-  const L=[`${X.flag} ${head}`,`🏠 ${X.kind(n,plus,pn)}`,LINE,giaHien(u)!=null?X.price(giaHien(u))+(nhOk(u)?' ('+(isN(u)?nhT().n:nhT().d)+')':''):X.ask];if(u.bdn&&u.g!=null&&!isN(u))L.push('⚡ '+bdnT());if(u.tho)L.push('📌 '+thoT(u));
+  const L=[`${X.flag} ${head}`,`🏠 ${X.kind(n,plus,pn)}`,LINE,giaHien(u)!=null?X.price(giaHien(u))+(nhOk(u)?' ('+(isN(u)?nhT().n:nhT().d)+')':''):X.ask];if(u.bdn&&u.g!=null&&!isN(u))L.push('⚡ '+bdnT());if(dnT(u))L.push('⚡ '+dnT(u));if(u.tho)L.push('📌 '+thoT(u));
   const sp=[u.dt?X.area(u.dt):'',u.wc?X.wc(u.wc):''].filter(Boolean);if(sp.length)L.push(sp.join('  ·  '));
   L.push(LINE,...(u.tho?X.perks.slice(1):X.perks));const fk=pn==='Studio'||pn==='Dualkey'?pn:n+(plus?'+':'');const f=X.fit[fk]||X.fit[n];if(f)L.push('👨‍👩‍👧 '+f);
   L.push(LINE,u.s==='Trống'?X.now:X.soon);if(myPhone())L.push(X.contact+myPhone());return L.join('\n');
@@ -810,7 +820,7 @@ function openD(i,push=true){const u=units[i];if(!u)return;dcur=i;if(nhOk(u))uMod
 <div class="dmain"><div class="dleft">${gal}</div>
 <div class="dbody"><div class="dhd"><span class="pj">${esc(pname(u.p))}</span><span class="stw"><span class="st ${stC(u.s)}">${esc(stL(u.s))}${ntD(u)?' · '+ntD(u):''}</span>${u.s==='Full'&&u.nt?`<small class="tu">${esc(fullNt(u))}</small></span>`:'</span>'}</div>
 <h2 class="dcode">${esc(disp(u))}</h2>
-${tgH(u)}<p class="dprice" data-gia="${i}">${giaH(u)}</p>
+${tgH(u)}<p class="dprice" data-gia="${i}">${giaH(u)}</p>${dnH(u)}
 ${tags.length?`<div class="dtags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
 <dl class="dspec">${spec}</dl>
 <p class="dnote">${esc(dt('note'))}</p>
