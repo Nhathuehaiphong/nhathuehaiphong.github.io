@@ -457,7 +457,8 @@ const pnGroup=pn=>pn.startsWith('1 ngủ')?'1 ngủ':pn.startsWith('2 ngủ')?'2
 const DK=p=>/SENTOSA|NEXT|GOLDEN/i.test(p);
 const TYPES=['Studio','1 ngủ','2 ngủ','3 ngủ','Dualkey','Chưa phân loại'];
 const fmtPrice=g=>g==null?'':String(g);
-let NEW=new Map();const isNew=u=>NEW.has(u);/* 6 căn mới nhất (theo ngày thêm) luôn lên đầu trang */
+let NEW=new Map();const isNew=u=>NEW.has(u);/* Trang chủ: 3 căn Giá tốt (HOT) ở trên, rồi 6 căn mới nhất. Ngày mới = ngày muộn hơn giữa nd (nhận tin) và t (thêm căn); phải có ảnh, không cần xác minh */
+let HOT=[];const dMoi=u=>[u.nd||'',u.t||''].sort()[1];
 const tower=c=>{const m=c.match(/(CML|Lotus|Tulip|CT\d+)/i);return m?m[1]:''};
 
 /* ===== Ghép căn theo nhu cầu khách ===== */
@@ -618,8 +619,7 @@ function render(){
   list=[...list.filter(u=>u.s!=='Full'),...list.filter(u=>u.s==='Full')];
   if(M){list=list.filter(u=>M.r.has(u));list.sort((a,b)=>M.r.get(b).s-M.r.get(a).s||pv(a)-pv(b))}
   const feat=!fNh&&!fProj&&!fTw&&!fPn&&!q&&!M&&!(window.__qfOn&&window.__qfOn());let allN=list.length;
-  if(feat){const ok=u=>!u.xm;const hot=units.filter(u=>u.gt&&ok(u)).sort((a,b)=>((b.im||[]).length>0)-((a.im||[]).length>0)||pv(a)-pv(b)).slice(0,3);
-    const nw=units.filter(u=>isNew(u)&&!hot.includes(u)).sort((a,b)=>NEW.get(a)-NEW.get(b)).slice(0,6-hot.length);list=[...hot,...nw]}
+  if(feat)list=[...HOT,...units.filter(u=>isNew(u)&&!HOT.includes(u)).sort((a,b)=>NEW.get(a)-NEW.get(b))];
   drawBanner(list);
   $('count').innerHTML=feat?`<b>${list.length}</b> căn nổi bật · ${allN} căn trong kho, chọn dự án để xem hết`:`${_t('count',list.length)}${fProj?_t('at')+esc(pname(fProj)):''}${fTw?' · '+esc(fTw):''}${fPn?' · '+esc(typeL(fPn)):''}`;
   $('grid').innerHTML=list.length?list.map((u,i)=>{try{
@@ -950,7 +950,9 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   const plus1m=x=>{const d0=new Date(x);d0.setMonth(d0.getMonth()+1);return d0};
   units.forEach(u=>{const base=u.nt||u.nd||u.t;if(u.s==='Full'){u.xm='';u.gt=false;return}u.xm=(u.s!=='Trống'&&!u.nt)?'nodate':(base&&T0>plus1m(base))?'old':''});
   window.__units=units;
-  NEW=new Map(units.map((u,i)=>[u,i]).filter(([u])=>u.t&&u.s!=='Full').sort((x,y)=>y[0].t.localeCompare(x[0].t)||y[1]-x[1]).slice(0,6).map(([u],k)=>[u,k]));
+  HOT=units.filter(u=>u.gt&&!u.xm&&u.s!=='Full').sort((a,b)=>((b.im||[]).length>0)-((a.im||[]).length>0)||(a.g??99)-(b.g??99)).slice(0,3);
+  {const moi=units.map((u,i)=>[u,i]).filter(([u])=>dMoi(u)&&u.s!=='Full'&&!u.xm&&(u.im||[]).length).sort((x,y)=>dMoi(y[0]).localeCompare(dMoi(x[0]))||y[1]-x[1]).map(([u])=>u);
+  let n=0;NEW=new Map();for(const u of moi){if(n>=6)break;NEW.set(u,NEW.size);if(!HOT.includes(u))n++}}
   units.filter(u=>u.gt).sort((a,b)=>(a.g??99)-(b.g??99)).forEach((u,i)=>{if(i>=6)u.gt=false});
   const t=new Date(d.updated);
   const fmt=`${t.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}, ${t.toLocaleDateString('vi-VN')}`;

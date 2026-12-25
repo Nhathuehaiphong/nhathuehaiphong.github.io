@@ -3,7 +3,7 @@
 - `nd`: ngày nhận tin của căn (cột ngày trong Airtable). Khi cập nhật kho từ Airtable phải ghi trường này; nếu thiếu, web dùng `t` (ngày thêm căn).
 - Nhãn đỏ "Cần xác minh" (chỉ CTV thấy): mốc 1 tháng tính từ NGÀY CĂN TRỐNG, không phải ngày đăng tin. Ngày trống = `nt` (căn sắp trống) hoặc `nd` (ngày báo đang trống), thiếu thì `t`. Ví dụ trống 01/01/2027 thì đến hết 01/02/2027 vẫn bình thường, sau đó mới Cần xác minh.
 - Căn Sắp trống: chỉ hiện khi ngày trống `nt` trong vòng 15 ngày tới; chưa có `nt` thì gắn "Cần xác minh ngày trống".
-- Trang chủ chỉ hiện 6 căn: tối đa 3 căn Giá tốt (`gt`) + căn Mới về; muốn xem hết thì chọn dự án hoặc bộ lọc.
+- Trang chủ (anh chốt 25/12/2026): 3 căn Giá tốt (`gt`) ở TRÊN, rồi 6 căn Mới về (không tính trùng căn Giá tốt); muốn xem hết thì chọn dự án hoặc bộ lọc. Mới về xếp theo ngày muộn hơn giữa `nd` và `t`, chỉ lấy căn có ảnh, không Full, không Cần xác minh. Căn mới hoặc có tin mới PHẢI ghi `nd` = ngày nhận tin.
 
 ## Ảnh căn trên web (quy tắc từ 20/12/2026, thay quy tắc 17/12)
 - Ảnh để NGUYÊN như anh gửi: không làm sáng, không chỉnh màu. GitHub không còn tự làm sáng ảnh (scripts/lam_sang_anh.py chỉ dùng khi anh yêu cầu).
