@@ -948,7 +948,7 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   /* 21/12 anh: hiện hết kho, kèm nhãn Trống / Sắp trống / Full (Full mờ, xếp cuối); bỏ quy tắc 15 ngày */
   /* Mốc 1 tháng tính từ NGÀY CĂN TRỐNG (nt; căn đang trống thì ngày báo trống nd, thiếu thì t): quá 1 tháng mà chưa cho thuê thì Cần xác minh */
   const plus1m=x=>{const d0=new Date(x);d0.setMonth(d0.getMonth()+1);return d0};
-  units.forEach(u=>{const base=u.nt||u.nd||u.t;if(u.s==='Full'){u.xm='';u.gt=false;return}u.xm=(u.s!=='Trống'&&!u.nt)?'nodate':(base&&T0>plus1m(base))?'old':''});
+  units.forEach(u=>{const base=u.nt||u.nd||u.t;if(u.s==='Full'){u.xm='';u.gt=false;return}u.xm=u.cxm?'old':(u.s!=='Trống'&&!u.nt)?'nodate':(base&&T0>plus1m(base))?'old':''});
   window.__units=units;
   HOT=units.filter(u=>u.gt&&!u.xm&&u.s!=='Full').sort((a,b)=>((b.im||[]).length>0)-((a.im||[]).length>0)||(a.g??99)-(b.g??99)).slice(0,3);
   {const moi=units.map((u,i)=>[u,i]).filter(([u])=>dMoi(u)&&u.s!=='Full'&&!u.xm&&(u.im||[]).length).sort((x,y)=>dMoi(y[0]).localeCompare(dMoi(x[0]))||y[1]-x[1]).map(([u])=>u);
