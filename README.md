@@ -130,6 +130,7 @@
 - VM-038: ảnh 04 trên web đã cắt bên trái (bóng người trên tủ lạnh), không thay bằng ảnh gốc.
 - Lê Hồng Phong Tầng 4 (510): ảnh 01, 02 trên web đã cắt mép (biển số phòng), không thay bằng ảnh gốc.
 - WF-511: ảnh trên web đã cắt viền đen, ảnh 03 cắt thêm mép phải.
+- VM-512: ảnh Drive 03, 04, 05 có người, trên web dùng bản đã cắt (ảnh 03 tách thành 2 ảnh); không thay bằng ảnh gốc.
 - 2618 CML: 02, 03 (bóng người phản chiếu), 05 (gần trùng 06). Các ảnh còn lại có chữ HOME68 Design ở góc, giữ nguyên bản gốc.
 - Sentosa 2007: chọn 12 trong 35 ảnh gốc, bỏ ảnh có người/bóng người và ảnh gần trùng, không cần thêm lại.
 
