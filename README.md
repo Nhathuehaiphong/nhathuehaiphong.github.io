@@ -142,3 +142,4 @@
 ## Chưa gồm phí quản lý, internet (thêm 27/12/2026)
 - `cbp`: true khi giá thuê CHƯA gồm phí quản lý và internet. Web hiện dòng này dưới giá và trong tin copy (đủ 5 ngôn ngữ). Khi cập nhật kho phải giữ nguyên trường này; chủ báo giá đã bao phí thì bỏ.
 - 2108 Lotus: chủ chưa báo ngày trống nên gắn `cxm`, chưa có ảnh. Có ngày trống thì bỏ `cxm`.
+- Sentosa 1508: ảnh Drive 04 có người trong gương, không đưa lên web; ảnh 03 trên web đã cắt mép trái (bóng người trong gương), không thay bằng ảnh gốc.
