@@ -138,3 +138,7 @@
 
 ## Dự án KHÔNG đưa lên web (anh chốt 25/12/2026)
 - 39 LKT (39 Lương Khánh Thiện), 384 LTT (384 Lê Thánh Tông) và mọi căn nhà ở xã hội: không đưa lên web, kể cả khi đang trống. Airtable vẫn lưu như thường. Lịch cập nhật hằng ngày cũng phải bỏ qua các căn này.
+
+## Chưa gồm phí quản lý, internet (thêm 27/12/2026)
+- `cbp`: true khi giá thuê CHƯA gồm phí quản lý và internet. Web hiện dòng này dưới giá và trong tin copy (đủ 5 ngôn ngữ). Khi cập nhật kho phải giữ nguyên trường này; chủ báo giá đã bao phí thì bỏ.
+- 2108 Lotus: chủ chưa báo ngày trống nên gắn `cxm`, chưa có ảnh. Có ngày trống thì bỏ `cxm`.
