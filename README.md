@@ -5,7 +5,7 @@
 - `cxm`: true = anh yêu cầu gắn nhãn "Cần xác minh" ngay, không chờ đủ 1 tháng (thêm 25/12/2026). Căn có `cxm` vẫn giữ trên web dù Airtable ghi "Chưa xác nhận"; chỉ bỏ `cxm` khi chủ xác nhận còn trống.
 - Căn Sắp trống: chỉ hiện khi ngày trống `nt` trong vòng 15 ngày tới; chưa có `nt` thì gắn "Cần xác minh ngày trống".
 - Chia trang (anh yêu cầu tối 25/12/2026): danh sách hiện HẾT mọi căn, 24 căn một trang (`MOI_TRANG`), nút trang 1, 2, 3… ở cuối. Đổi lọc hoặc sắp xếp thì về trang 1. Kiểu xem Theo dự án (lay-group) không chia trang.
-- Ô Sắp xếp: 3 căn Giá tốt luôn giữ ở đầu trang 1, mọi căn còn lại xếp đúng theo giá tăng/giảm; căn chưa có giá xuống sau, căn Full xếp cuối.
+- Ô Sắp xếp: chỉ kiểu Nổi bật giữ 3 căn Giá tốt ở đầu trang 1. Hàng mới về (ngày `nd`/`t` mới nhất trước), Giá tăng, Giá giảm, Theo dự án xếp đúng thứ tự đã chọn, không ghim căn Giá tốt. Căn chưa có giá xuống sau khi xếp theo giá, căn Full luôn xếp cuối.
 - Trang chủ khi để Nổi bật: 3 căn Giá tốt (`gt`) ở TRÊN, rồi 6 căn Mới về (không tính trùng căn Giá tốt), rồi tới các căn còn lại. Mới về xếp theo ngày muộn hơn giữa `nd` và `t`, chỉ lấy căn có ảnh, không Full, không Cần xác minh. Căn mới hoặc có tin mới PHẢI ghi `nd` = ngày nhận tin.
 
 ## Ảnh căn trên web (quy tắc từ 20/12/2026, thay quy tắc 17/12)
