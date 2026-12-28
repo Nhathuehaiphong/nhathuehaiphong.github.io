@@ -162,6 +162,7 @@ main{padding-block:18px 40px}
 </style>
 <main class="wrap">
 <div id="mban"></div>
+<section id="duan" class="da" hidden></section>
 <p class="count" id="count">Đang tải kho…</p>
 <div class="grid" id="grid"></div>
 <nav id="pager" aria-label="Trang" hidden></nav>
@@ -661,7 +662,7 @@ ${tgH(u)}<p class="price" data-gia="${units.indexOf(u)}">${giaH(u)}</p>
 ${M&&M.r.get(u)?'<p class="why">'+M.r.get(u).w.map(x=>`<span class="${x[0]==='!'?'w':''}">${esc(x.replace(/^!/,''))}</span>`).join('')+'</p>':''}
 <dl class="spec">${spec||'<div><dt>'+_t('kSpec')+'</dt><dd>'+_t('updating')+'</dd></div>'}</dl>
 <div class="act"><button class="more" type="button">${ICO.eye}${esc(dt('more'))}</button>${u.s==='Full'?`<span class="rented">${lang==='vi'?'Đã cho thuê':esc(_t('full'))}</span>`:isCTV?`<button class="btn zalo share" data-mode="tin" data-i="${units.indexOf(u)}">${IC.copy}${bTx('tin')}</button><button class="btn solid share" data-mode="anh" data-i="${units.indexOf(u)}">${IC.img}${bTx('anh')}</button>`:`<button class="btn zalo wide want" data-i="${units.indexOf(u)}">${_t('want')}</button>`}</div></div></article>`}catch(err){console.error(err);return ''}}).join(''):'<div class="empty">'+_t('empty')+'</div>';
-  drawPager(soTr);$('allpx').innerHTML='';
+  drawPager(soTr);drawDa();$('allpx').innerHTML='';
   if(feat){const cnt2=p=>units.filter(u=>u.p===p).length;const ps=[...new Set(units.map(u=>u.p))].sort((a,b)=>cnt2(b)-cnt2(a));
     $('allpx').insertAdjacentHTML('beforeend',`<div class="allp"><h3>Xem theo dự án</h3><div>${ps.map(p=>`<button type="button" data-p="${esc(p)}">${esc(pname(p))} <b>${cnt2(p)}</b></button>`).join('')}</div></div>`)}
   wire();
@@ -672,7 +673,7 @@ function drawPager(n){const el=$('pager');el.hidden=n<2;if(n<2){el.innerHTML='';
   el.innerHTML=`<div class="so">${h}</div><div class="tl"><button type="button" data-pg="${pg-1}"${pg<2?' disabled':''}>‹ ${t[1]}</button><button type="button" data-pg="${pg+1}"${pg>=n?' disabled':''}>${t[2]} ›</button></div>`}
 $('pager').addEventListener('click',e=>{const b=e.target.closest('button[data-pg]');if(!b||b.disabled)return;pg=+b.dataset.pg;render();window.gcEv&&gcEv('trang/'+pg,'Xem trang '+pg);const y=$('count').getBoundingClientRect().top+scrollY,nav=document.querySelector('nav.bar'),st=nav&&getComputedStyle(nav).position==='sticky'?nav.offsetHeight:0;scrollTo({top:Math.max(0,y-st-12)})});
 window.__render=()=>render();
-document.addEventListener('click',e=>{const b=e.target.closest('.allp button[data-p]');if(!b)return;fProj=b.dataset.p;fPn='';fTw='';render();setTimeout(()=>{try{$('count').scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}},50)});
+document.addEventListener('click',e=>{const b=e.target.closest('.allp button[data-p]');if(!b)return;fProj=b.dataset.p;fPn='';fTw='';render();setTimeout(()=>{try{daTop().scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}},50)});
 
 function showMsg(text,ok){$('mtext').value=text;$('mstat').textContent=ok?'Đã copy – mở Zalo và dán để gửi khách.':'Máy chưa cho copy tự động. Bấm vào ô, chọn tất cả rồi copy.';$('mbox').hidden=false}
 let tt;
@@ -824,9 +825,10 @@ ${tgH(u)}<p class="dprice" data-gia="${i}">${giaH(u)}</p>${dnH(u)}
 ${tags.length?`<div class="dtags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
 <dl class="dspec">${spec}</dl>
 <p class="dnote">${esc(dt('note'))}</p>
+<section id="dda" class="da" hidden></section>
 ${simH}<button type="button" id="dhome" class="dhome">← ${esc(dt('homeAll'))}</button></div></div>
 <div class="dact">${(isCTV&&!dGuest)?`<button class="btn zalo" id="dtin">${IC.copy}${bTx('tin')}</button><button class="btn solid" id="danh">${IC.img}${bTx('anh')}</button><button class="btn ghost" id="dcopy">${ICO.link}${esc(dt('link'))}</button>`:`<button class="btn zalo wide" id="dcopy">${ICO.link}${esc(dt('link'))}</button>`}</div>`;
-  $('dsh').classList.toggle('isfull',u.s==='Full');$('dbox').hidden=false;document.body.style.overflow='hidden';$('dsh').scrollTop=0;
+  fillDa($('dda'),u.p);$('dsh').classList.toggle('isfull',u.s==='Full');$('dbox').hidden=false;document.body.style.overflow='hidden';$('dsh').scrollTop=0;
   window.gcEv&&gcEv((dGuest?'khach-xem/':'ctv-xem/')+slug(u),(dGuest?'Khách xem: ':'CTV xem: ')+pname(u.p)+' · '+u.c);
   const h='#'+slug(u);if(push&&location.hash!==h){dlastHash=h;try{history.pushState({d:i},'',h)}catch(e){location.hash=h}}
   wireD(im.length);setTimeout(()=>{try{$('dx').focus({preventScroll:true})}catch(e){}},30);
@@ -851,6 +853,29 @@ $('grid').addEventListener('click',e=>{if(e.target.closest('.nav,.btn,.dots'))re
 const fromHash=()=>{const h=location.hash.slice(1);if(!h.startsWith('can-')){closeD(false);return}const i=units.findIndex(u=>slug(u)===h);if(i>=0)openD(i,false)};
 window.addEventListener('popstate',fromHash);
 document.addEventListener('click',e=>{const b=e.target.closest('#grid .share,#grid .lead-b');if(!b)return;const u=units[+b.dataset.i];if(!u)return;const sh=b.classList.contains('share');window.gcEv&&gcEv((sh?(b.dataset.mode==='anh'?'luu-anh/':'copy-tin/'):'bao-khach/')+slug(u),(sh?(b.dataset.mode==='anh'?'Lưu ảnh: ':'Copy tin: '):'Báo có khách: ')+pname(u.p)+' · '+u.c)},true);window.addEventListener('hashchange',fromHash);
+
+/* ===== Tiện ích sống · Vị trí kết nối của từng dự án (28/12/2026). Nội dung sửa ở duan.json, xem README ===== */
+let DA={};
+const DAT={vi:['Tiện ích sống','Vị trí kết nối','Xem bản đồ','Gần','Khoảng cách và thời gian là ước tính.'],en:['Amenities','Location','Open map','Nearby','Distances and times are approximate.'],ja:['共用施設','周辺・アクセス','地図を見る','近く','距離と時間は目安です。'],ko:['편의시설','위치·교통','지도 보기','근처','거리와 시간은 대략적인 값입니다.'],zh:['配套设施','位置交通','查看地图','附近','距离和时间为大致估算。']};
+const DAK=['vi','en','ja','ko','zh'];
+const DATN={be:['Hồ bơi','Swimming pool','プール','수영장','游泳池'],gym:['Phòng gym','Gym','ジム','헬스장','健身房'],sanh:['Sảnh đón','Lobby','ロビー','로비','大堂'],xe:['Bãi đỗ xe','Parking','駐車場','주차장','停车场'],vuon:['Sân vườn','Garden','庭園','정원','花园'],tttm:['Trung tâm thương mại','Shopping centre','ショッピングセンター','쇼핑센터','购物中心'],tre:['Khu vui chơi trẻ em','Kids’ play area','キッズスペース','어린이 놀이터','儿童游乐区'],spa:['Spa','Spa','スパ','스파','水疗'],anninh:['An ninh 24/7','24/7 security','24時間警備','24시간 보안','24小时安保'],bbq:['Khu nướng BBQ','BBQ area','BBQエリア','바비큐장','烧烤区'],dao:['Đường dạo bộ','Walking paths','遊歩道','산책로','步行道'],tiec:['Phòng tiệc cư dân','Party room','パーティールーム','파티룸','宴会厅'],thethao:['Khu thể thao','Sports area','スポーツエリア','스포츠 시설','运动区'],xong:['Phòng xông hơi','Sauna','サウナ','사우나','桑拿房'],ho:['Hồ điều hòa','Lake','湖','호수','湖景'],truong:['Trường học','School','学校','학교','学校']};
+const DAP={'AEON Mall Hải Phòng':'AEON Mall Hai Phong','Chợ dân sinh':'Local market','Bến xe Vĩnh Niệm':'Vinh Niem bus station','Trung tâm thành phố':'City centre','Cao tốc Hà Nội – Hải Phòng':'Hanoi – Hai Phong Expressway','Bệnh viện Vinmec':'Vinmec Hospital','Trường quốc tế Gateway':'Gateway International School','Sân bay Cát Bi':'Cat Bi Airport','Nhà hát lớn thành phố':'Hai Phong Opera House','Đại học Hàng hải':'Vietnam Maritime University','Hồ Phương Lưu':'Phuong Luu Lake','Siêu thị GO! Hải Phòng':'GO! supermarket','Trường THPT chuyên Trần Phú':'Tran Phu High School','Bệnh viện Ngô Quyền':'Ngo Quyen Hospital','Khách sạn Vinpearl Imperia':'Vinpearl Hotel Imperia','Trường THPT Hồng Bàng':'Hong Bang High School','Trường Vinschool':'Vinschool','Biển Đồ Sơn':'Do Son beach'};
+const DAI={be:'M2 17c2 0 2-1.5 5-1.5S10 17 12 17s2-1.5 5-1.5 3 1.5 5 1.5M2 21c2 0 2-1.5 5-1.5S10 21 12 21s2-1.5 5-1.5 3 1.5 5 1.5M8 13V5a2 2 0 0 1 4 0M16 13V5a2 2 0 0 1 4 0M8 9h8',gym:'M6 6v12M3 9v6M18 6v12M21 9v6M6 12h12',sanh:'M4 21V4h16v17M2 21h20M9 21v-9h6v9M12 12v9',xe:'M5 4h14v16H5zM10 16V8h3a2.5 2.5 0 0 1 0 5h-3',vuon:'M12 21v-9M12 12a5 5 0 1 0-4-8 4.5 4.5 0 0 0 0 8zM12 15l4-3M6 21h12',tttm:'M5 8h14l1 13H4zM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8',tre:'M4 21L14 5M14 5h4v16M14 5v5M7 16h11M10 11h8',spa:'M12 20c-5 0-9-3-9-8 4 0 7 2 9 5 2-3 5-5 9-5 0 5-4 8-9 8zM12 17c-3-4-3-9 0-13 3 4 3 9 0 13',anninh:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5',bbq:'M4 10h16a8 6 0 0 1-16 0zM8.5 15.5L6 21M15.5 15.5L18 21M9 7c0-2 1.5-2 1.5-4M14 7c0-2 1.5-2 1.5-4',dao:'M8 21L11 3M16 21L13 3M12 7v2M12 12v2M12 17v2M3 21h18',tiec:'M6 3h12l-6 9zM12 12v8M8 21h8',thethao:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c4 5 4 13 0 18M12 3c-4 5-4 13 0 18',xong:'M4 20h16M7 16c-2-3 2-5 0-9M12 16c-2-3 2-5 0-9M17 16c-2-3 2-5 0-9',ho:'M2 13c2 0 2-1.5 5-1.5S10 13 12 13s2-1.5 5-1.5 3 1.5 5 1.5M2 18c2 0 2-1.5 5-1.5S10 18 12 18s2-1.5 5-1.5 3 1.5 5 1.5M8 7a4 4 0 0 1 8 0',truong:'M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5M22 9v6'};
+function daH(p,o1,o2){const d=DA[p];if(!d)return '';const L=Math.max(0,DAK.indexOf(lang)),t=DAT[lang]||DAT.vi,A=d.anh||{},tn=k=>(DATN[k]||[k])[L]||k;
+  const co=d.tn.filter(k=>A[k]),ko=d.tn.filter(k=>!A[k]);
+  const cach=x=>!x?t[3]:lang==='vi'?x:x.replace('phút','min');
+  return `<details${o1?' open':''}><summary class="dah"><p>${esc(pname(p))}</p><h3>${t[0]}</h3></summary>
+${co.length?`<div class="daa">${co.map(k=>`<figure><img src="${esc(A[k])}" alt="${esc(tn(k)+' '+pname(p))}" loading="lazy"><figcaption>${esc(tn(k))}</figcaption></figure>`).join('')}</div>`:''}
+<ul class="dat">${ko.map(k=>`<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${DAI[k]||''}"/></svg>${esc(tn(k))}</li>`).join('')}</ul></details>
+<details${o2?' open':''}><summary class="dah"><p>${esc(pname(p))}</p><h3>${t[1]}</h3></summary>
+${d.vt?`<div class="daa"><figure><img src="${esc(d.vt)}" alt="${esc(t[1]+' '+pname(p))}" loading="lazy"></figure></div>`:''}
+<p class="dad">${esc(d.dc)}</p>
+<ul class="dak">${d.gan.map(([a,b])=>`<li><span>${esc(lang==='vi'?a:DAP[a]||a)}</span><b>${esc(cach(b))}</b></li>`).join('')}</ul>
+<a class="dam" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pname(p)+' Hải Phòng')}">${t[2]}</a><small>${t[4]}</small></details>`}
+function fillDa(el,p){if(!el)return;const ct=el.id==='dda',h=p?daH(p,ct||dGuest,ct):'';el.hidden=!h;const k=p+'|'+lang+'|'+(h?1:0);if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=h}
+function drawDa(){fillDa($('duan'),fProj)}
+const daTop=()=>$('duan').hidden?$('count'):$('duan');
+const daTai=fetch('duan.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{DA=d;drawDa();if(dcur>=0&&units[dcur])fillDa($('dda'),units[dcur].p)}).catch(()=>{});
 
 /* ===== Tạo bài đăng · So sánh căn · Bản tin căn mới · Link dự án ===== */
 const SURL='https://nhathuehaiphong.github.io';
@@ -967,7 +992,7 @@ new MutationObserver(()=>{if($('dbox').hidden||$('dcmp'))return;const a=document
 /* mở theo link: #ss-... (so sánh) và #du-an-... (dự án) */
 function fromHash2(){const h=location.hash.slice(1);
   if(h.startsWith('ss-')){const ks=h.slice(3).split('~');cmp=ks.map(k=>units.findIndex(u=>slug(u).slice(4)===k)).filter(i=>i>=0).slice(0,3);cmpSync();if(cmp.length>=2)openCmp();else if(cmp.length===1)openD(cmp[0],false)}
-  else if(h.startsWith('du-an-')){const k=h.slice(6);const p=[...new Set(units.map(u=>u.p))].find(p=>slugTxt(p)===k);if(p){fProj=p;fPn='';fTw='';render();setTimeout(()=>{try{$('count').scrollIntoView({behavior:'smooth'})}catch(_){}},300)}}}
+  else if(h.startsWith('du-an-')){const k=h.slice(6);const p=[...new Set(units.map(u=>u.p))].find(p=>slugTxt(p)===k);if(p){fProj=p;fPn='';fTw='';render();setTimeout(()=>{try{daTop().scrollIntoView({behavior:'smooth'})}catch(_){}},300)}}}
 window.addEventListener('hashchange',fromHash2);
 
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
@@ -1352,6 +1377,31 @@ body:not(.lay-list):not(.lay-photo):not(.lay-group):not(.lay-compact) #grid .car
 body:not(.lay-list):not(.lay-photo):not(.lay-group):not(.lay-compact) #grid .card>.car{grid-row:1}body:not(.lay-list):not(.lay-photo):not(.lay-group):not(.lay-compact) #grid .inner>.ch{grid-row:2;margin:12px 0 0;align-self:start}body:not(.lay-list):not(.lay-photo):not(.lay-group):not(.lay-compact) #grid .inner>.code{grid-row:3;margin:8px 0 0}body:not(.lay-list):not(.lay-photo):not(.lay-group):not(.lay-compact) #grid .inner>.tg{grid-row:4;margin:10px 0 0}body:not(.lay-list):not(.lay-photo):not(.lay-group):not(.lay-compact) #grid .inner>.price{grid-row:5;margin:8px 0 0;align-self:end}body:not(.lay-list):not(.lay-photo):not(.lay-group):not(.lay-compact) #grid .inner>.why{grid-row:6;margin:10px 0 0}body:not(.lay-list):not(.lay-photo):not(.lay-group):not(.lay-compact) #grid .inner>.spec{grid-row:7;margin:12px 0 0!important}body:not(.lay-list):not(.lay-photo):not(.lay-group):not(.lay-compact) #grid .inner>.gcstat{grid-row:8}body:not(.lay-list):not(.lay-photo):not(.lay-group):not(.lay-compact) #grid .inner>.act{grid-row:9;margin:12px 0 34px!important;align-self:start}}
 }
 @media(min-width:1000px){#grid{--cot:3}}
+</style>
+<style id="duan-css">
+/* Tiện ích sống · Vị trí kết nối (28/12/2026): đầu mục xanh đậm chữ vàng, ảnh có thanh tên, theo mẫu anh gửi */
+.da{margin:0 0 28px;color:#111}
+.dah{background:#0b2a4f;color:#fff;padding:16px 16px 18px}
+.da details+details{margin-top:12px}
+summary.dah{list-style:none;cursor:pointer;position:relative;padding-right:56px}summary.dah::-webkit-details-marker{display:none}
+summary.dah::after{content:"";position:absolute;right:22px;top:50%;width:11px;height:11px;border:solid #d6a462;border-width:0 2.5px 2.5px 0;transform:translateY(-70%) rotate(45deg)}details[open]>summary.dah::after{transform:translateY(-30%) rotate(225deg)}
+.dah p{margin:0 0 4px;font-size:calc(13px*var(--s,1));font-weight:600;color:#d6a462}
+.dah h3{margin:0;font-size:calc(24px*var(--s,1));line-height:1.2;font-weight:700;color:#fff}
+.da ul{list-style:none;margin:0;padding:0}
+.daa{display:grid;gap:12px;margin-top:12px}
+.daa figure{margin:0;position:relative}
+.daa img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#eee}
+.daa figcaption{position:absolute;left:10px;right:10px;bottom:10px;background:#0b2a4f;color:#fff;font-weight:700;font-size:calc(15px*var(--s,1));padding:8px 12px}
+.da .dat{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin:8px 0 24px}
+.dat li{display:flex;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid #d9d9d9;font-weight:600;font-size:calc(14px*var(--s,1));line-height:1.3}
+.dat svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--acc,#b8860b);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dad{margin:14px 0 4px;font-weight:700;font-size:calc(16px*var(--s,1));line-height:1.4}
+.dak li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid #d9d9d9;font-size:calc(15px*var(--s,1))}
+.dak b{flex:none;color:#0b2a4f;font-variant-numeric:tabular-nums}
+.dam{display:flex;align-items:center;justify-content:center;min-height:48px;margin:14px 0 8px;border:1px solid #0b2a4f;border-radius:2px;color:#0b2a4f;font-weight:700;font-size:calc(15px*var(--s,1));text-decoration:none}
+.da small{display:block;color:#666;font-size:calc(12.5px*var(--s,1))}
+#dda{margin:24px 0}
+@media(min-width:900px){#duan .daa{max-width:760px}#duan .dat{grid-template-columns:repeat(4,1fr)}#duan .dak{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}#duan .dam{max-width:320px}}
 </style>
 </body>
 </html>

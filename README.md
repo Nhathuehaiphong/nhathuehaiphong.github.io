@@ -144,3 +144,9 @@
 - 2108 Lotus: chủ chưa báo ngày trống nên gắn `cxm`, chưa có ảnh. Có ngày trống thì bỏ `cxm`.
 - Sentosa 1508: ảnh Drive 04 có người trong gương, không đưa lên web; ảnh 03 trên web đã cắt mép trái (bóng người trong gương), không thay bằng ảnh gốc.
 - 3021 CML: anh gửi 8 ảnh mới 28/12/2026, làm sáng 10% (bản 20% anh chê sáng quá). Web dùng c1 đến c8 (bản sáng) và ảnh cũ 2; ảnh cũ 1, 3, 4, 5 trùng góc nên không dùng nữa. Ảnh c7 đã cắt bên trái (bóng người trên kính cửa sổ), không thay bằng ảnh gốc (Drive `496_3021CML_moi_02`).
+
+## Tiện ích sống · Vị trí kết nối của dự án (thêm 28/12/2026)
+- Nội dung ở `duan.json`, khóa là mã dự án giống `p` trong data.json. `dc` địa chỉ; `tn` danh sách tiện ích (mã trong `DATN` của index.html); `anh` ảnh theo mã tiện ích; `vt` ảnh vị trí; `gan` các nơi gần đó và khoảng cách (để trống thì hiện "Gần").
+- Có ảnh mới của tiện ích thì thêm vào `anh`, ví dụ `"gym":"img/duan-hhcm-gym.jpg"`; tiện ích có ảnh hiện thành ảnh lớn, chưa có thì hiện biểu tượng. Chỉ dùng ảnh anh gửi hoặc ảnh đã có trong kho, không lấy ảnh của bên khác trên mạng.
+- Hiện ở trang dự án (bấm để mở; khách mở link dự án thì mục Tiện ích mở sẵn) và ở trang chi tiết căn (mở sẵn cả hai). Dự án chưa có trong `duan.json` thì không hiện. Không ghi SĐT ở mục này.
+- Khoảng cách lấy từ các trang giới thiệu dự án ngày 28/12/2026, là số ước tính.
