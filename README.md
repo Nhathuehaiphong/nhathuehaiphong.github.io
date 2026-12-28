@@ -152,3 +152,6 @@
 - Anh muốn NHIỀU ẢNH và thông tin kỹ, không sơ sài (28/12/2026). Có ảnh mới thì thêm vào `ha`. Ảnh trên mạng: anh muốn lấy thêm cho sinh động, nhưng chỉ dùng ảnh có giấy phép cho dùng lại (Wikimedia Commons, CC BY, CC BY-SA, public domain) và phải ghi tác giả, giấy phép trong `DAV` của index.html; file là `img/dd-*.jpg` (đã cắt khung). Không lấy ảnh của chủ đầu tư hoặc môi giới khác. Nơi nào trong `gan` có tên trong `DAV` thì ảnh tự hiện ở mục Vị trí.
 - Hiện ở trang dự án (bấm để mở; khách mở link dự án thì mục Tiện ích mở sẵn) và ở trang chi tiết căn (mở sẵn cả hai). Dự án chưa có trong `duan.json` thì không hiện. Không ghi SĐT ở mục này.
 - Khoảng cách lấy từ các trang giới thiệu dự án ngày 28/12/2026, là số ước tính.
+- 28/12/2026 (đợt 2): anh yêu cầu điền ĐỦ tiện ích và vị trí từng dự án; ảnh căn hộ anh tự thêm sau, không tự lấy ảnh căn từ Drive lên web.
+- Khoảng cách trong `duan.json`: số có nguồn thì giữ; chỗ thiếu tính theo đường ô tô (tọa độ Google Maps, tuyến đường OSRM/OpenStreetMap), làm tròn, là số ước tính. Riêng 203 Lạch Tray: tọa độ ước theo số nhà, sai số khoảng 0.5 km.
+- Nhóm `kcn` = khu công nghiệp, cảng. Bản đồ Google nhúng trong mục Vị trí kết nối, từ khóa bản đồ từng dự án ở `DAB` trong index.html.
