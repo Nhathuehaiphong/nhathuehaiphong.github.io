@@ -824,11 +824,12 @@ function openD(i,push=true){const u=units[i];if(!u)return;dcur=i;if(nhOk(u))uMod
 ${tgH(u)}<p class="dprice" data-gia="${i}">${giaH(u)}</p>${dnH(u)}
 ${tags.length?`<div class="dtags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
 <dl class="dspec">${spec}</dl>
+<section id="dmb" class="dmb" hidden></section>
 <p class="dnote">${esc(dt('note'))}</p>
 <section id="dda" class="da" hidden></section>
 ${simH}<button type="button" id="dhome" class="dhome">← ${esc(dt('homeAll'))}</button></div></div>
 <div class="dact">${(isCTV&&!dGuest)?`<button class="btn zalo" id="dtin">${IC.copy}${bTx('tin')}</button><button class="btn solid" id="danh">${IC.img}${bTx('anh')}</button><button class="btn ghost" id="dcopy">${ICO.link}${esc(dt('link'))}</button>`:`<button class="btn zalo wide" id="dcopy">${ICO.link}${esc(dt('link'))}</button>`}</div>`;
-  fillDa($('dda'),u.p);$('dsh').classList.toggle('isfull',u.s==='Full');$('dbox').hidden=false;document.body.style.overflow='hidden';$('dsh').scrollTop=0;
+  fillMb(u);fillDa($('dda'),u.p);$('dsh').classList.toggle('isfull',u.s==='Full');$('dbox').hidden=false;document.body.style.overflow='hidden';$('dsh').scrollTop=0;
   window.gcEv&&gcEv((dGuest?'khach-xem/':'ctv-xem/')+slug(u),(dGuest?'Khách xem: ':'CTV xem: ')+pname(u.p)+' · '+u.c);
   const h='#'+slug(u);if(push&&location.hash!==h){dlastHash=h;try{history.pushState({d:i},'',h)}catch(e){location.hash=h}}
   wireD(im.length);setTimeout(()=>{try{$('dx').focus({preventScroll:true})}catch(e){}},30);
@@ -904,6 +905,29 @@ function fillDa(el,p){if(!el)return;const ct=el.id==='dda',h=p?daH(p,ct||dGuest,
 function drawDa(){fillDa($('duan'),fProj)}
 const daTop=()=>$('duan').hidden?$('count'):$('duan');
 const daTai=fetch('duan.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{DA=d;drawDa();if(dcur>=0&&units[dcur])fillDa($('dda'),units[dcur].p)}).catch(()=>{});
+
+/* ===== Mặt bằng căn hộ ở trang chi tiết (28/12/2026). Hình và bảng tra tạo bằng scripts/mat_bang.py, xem README ===== */
+let MB=null;const mbTai=fetch('matbang.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{MB=d;if(dcur>=0&&units[dcur])fillMb(units[dcur])}).catch(()=>{});
+const MBT={vi:['Mặt bằng căn hộ','Bấm để phóng to','Vẽ lại theo bản vẽ công bố của dự án. Nội thất, vị trí cửa thực tế có thể khác.','Cửa chính','Đóng'],en:['Floor plan','Tap to enlarge','Redrawn from the published project drawings. Furniture and doors may differ.','Main door','Close'],ja:['間取り図','タップで拡大','公開図面をもとに作成。家具やドアの位置は異なる場合があります。','玄関','閉じる'],ko:['평면도','눌러서 확대','공개 도면을 바탕으로 다시 그림. 가구와 문 위치는 다를 수 있습니다.','현관','닫기'],zh:['户型图','点击放大','根据项目公开图纸重绘，家具与门的位置可能不同。','入户门','关闭']};
+const MBR={N1:['Ngủ 1','Bed 1','寝室1','침실1','卧室1'],N2:['Ngủ 2','Bed 2','寝室2','침실2','卧室2'],N3:['Ngủ 3','Bed 3','寝室3','침실3','卧室3'],NP:['Ngủ nhỏ','Small bed','小部屋','작은방','小房间'],W1:['WC','WC','WC','WC','WC'],W2:['WC','WC','WC','WC','WC'],W3:['WC','WC','WC','WC','WC'],G1:['Lô gia','Loggia','ロッジア','로지아','阳台'],G2:['Lô gia','Loggia','ロッジア','로지아','阳台'],G3:['Lô gia','Loggia','ロッジア','로지아','阳台'],L:['Khách · Ăn','Living · Dining','LD','거실·식당','客餐厅'],B:['Bếp','Kitchen','キッチン','주방','厨房'],O:['Khách · Bếp','Living · Kitchen','LDK','거실·주방','客厅·厨房'],P:['Phòng ở','Studio room','居室','원룸','居室'],S:['Sảnh','Foyer','玄関','현관','玄关'],H:['Hành lang','Hallway','廊下','복도','走廊']};
+/* Số căn trong mã căn -> mã hình mặt bằng. Mã không đủ rõ thì trả về '' (không đoán, không hiện) */
+function mbOf(u){if(!MB)return'';const P=String(u.p||'').toUpperCase(),C=String(u.c||'').toUpperCase().trim();let k=P,f,n,m;
+  if(P==='LAKESIDE'){m=C.match(/^([AB])(\d{1,2})[.]?(\d{2})$/);if(m){k+='|'+m[1];f=m[2];n=m[3]}else{m=C.match(/^(\d{1,2})[.]?(\d{2})\s*([AB])$/);if(!m)return'';k+='|'+m[3];f=m[1];n=m[2]}}
+  else{m=C.match(/^(12A|12B|15A|22A|22B|08A|\d{1,2})(12A|12B|18A|\d{2})(?![\dA-Z])/);if(!m||C.includes(' - '))return'';f=m[1];n=m[2]}
+  const t=parseInt(f,10);
+  if(P==='HHCM'){const w=/LOTUS/.test(C)?'LOTUS':/TULIP/.test(C)?'TULIP':/CML|CAMELLIA/.test(C)?'CML':'';if(!w)return'';k+='|'+w}
+  if(P==='MINATO'){const w=C.match(/CT\s?([12])/);if(!w)return'';k+='|CT'+w[1]}
+  if(P==='SENTOSA'&&(t<7||(t>24&&['01','02','05','06','12A','12B','15','16'].includes(n))))return'';
+  if(P==='LAKESIDE'&&!((t>=4&&t<=18)||(t>=22&&t<=24)||(k==='LAKESIDE|A'&&t===20&&n==='05')))return'';
+  if(P==='HHGR'&&(n==='16'||n==='17')&&t<18)return'';
+  const x=(MB.b[k]||{})[n];if(!x)return'';const d=MB.t[x.replace('!','')].dt;if(d&&u.dt&&Math.abs(d-u.dt)>3)return'';return x}
+const mbKho={};
+async function fillMb(u){const el=$('dmb'),x=el&&mbOf(u);if(!x)return;const id=x.replace('!',''),f=id+(x.endsWith('!')?'-g':''),o=MB.t[id],t=MBT[lang]||MBT.vi,L=Math.max(0,['vi','en','ja','ko','zh'].indexOf(lang));
+  try{if(!mbKho[f]){const r=await fetch('matbang/'+f+'.svg',{cache:'no-cache'});if(!r.ok)return;mbKho[f]=await r.text()}}catch(e){return}
+  if($('dmb')!==el)return;
+  const svg=mbKho[f].replace(/(data-k="(\w+)"[^>]*>)[^<]*/g,(a,h,k)=>h+MBR[k][L]);
+  const so=o.r;el.innerHTML=`<h3>${t[0]}${o.dt?` <small>${esc(String(u.dt||o.dt))} m²</small>`:''}</h3><button type="button" class="mbz" aria-label="${esc(t[0]+'. '+t[1])}">${svg}<span>${t[1]}</span></button>${so.length?`<ul>${so.map(([k,v])=>`<li><span>${esc(MBR[k][L])}</span><b>${v} m²</b></li>`).join('')}</ul>`:''}<p>${svg.includes('#c2410c')?`<i></i>${t[3]}. `:''}${t[2]}</p>`;el.hidden=false}
+document.addEventListener('click',e=>{const z=e.target.closest('.mbz');if(!z)return;const o=document.createElement('div');o.className='mbx';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.innerHTML=`<button type="button">${(MBT[lang]||MBT.vi)[4]}</button><div>${z.querySelector('svg').outerHTML}</div>`;const g=()=>{o.remove();document.removeEventListener('keydown',k,true);z.focus({preventScroll:true})},k=v=>{if(v.key==='Escape'){v.stopImmediatePropagation();g()}};o.onclick=v=>{if(v.target===o||v.target.closest('button'))g()};document.addEventListener('keydown',k,true);document.body.appendChild(o);o.querySelector('button').focus();window.gcEv&&dcur>=0&&gcEv('mat-bang/'+slug(units[dcur]),'Phóng to mặt bằng: '+pname(units[dcur].p)+' · '+units[dcur].c)});
 
 /* ===== Tạo bài đăng · So sánh căn · Bản tin căn mới · Link dự án ===== */
 const SURL='https://nhathuehaiphong.github.io';
@@ -1549,6 +1573,15 @@ html body .da .dav.vuot{padding-bottom:8px}
 html body #dbox .dtop .dback{background:var(--ink)!important;color:#fff!important}html body .dgal .nav{border-radius:50%!important;color:var(--ink)!important}
 @media(min-width:900px){html body .stats{grid-column:7/13!important}}
 @media(min-width:900px){html body .intro .wrap>div:first-child{grid-column:1/7!important}html body #grid#grid .inner>.price{align-self:start!important}}
+/* Mặt bằng căn hộ */
+.dmb[hidden]{display:none}.dmb h3{margin:0 0 8px;font-size:18px;color:#0b2a4f}.dmb h3 small{font-size:15px;font-weight:600;color:#4a5a70}
+.mbz{display:block;width:100%;padding:8px;border:1px solid var(--line,#ddd);border-radius:8px;background:#fff;cursor:zoom-in;font:inherit;color:#0b2a4f}
+.mbz svg{display:block;width:100%;height:auto;max-height:70vh}.mbz>span{display:block;padding:6px 0 2px;font-size:14px;font-weight:600;text-align:center}
+.dmb ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.dmb li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line,#ddd);font-size:15px}.dmb li b{white-space:nowrap}
+.dmb p{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--mute,#666)}.dmb p i{display:inline-block;border:6px solid transparent;border-left:9px solid #c2410c;margin-right:-1px;vertical-align:-1px}
+.mbx{position:fixed;inset:0;z-index:40;background:#fff;display:flex;flex-direction:column}.mbx>button{align-self:flex-end;margin:10px 12px;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:#0b2a4f;color:#fff;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.mbx>div{flex:1;min-height:0;overflow:auto;padding:0 10px 16px;touch-action:pan-x pan-y pinch-zoom}.mbx svg{display:block;width:100%;height:100%;margin:auto}
+@media(max-width:759px) and (orientation:portrait){.mbx svg{width:auto;height:min(100%,150vw);max-width:none}}
 </style>
 </body>
 </html>

@@ -165,3 +165,11 @@
 - Toàn bộ kiểu dáng mới nằm ở khối `<style id="moi">` cuối index.html: nền trắng, xanh đậm #0b2a4f, vàng #a87708, bo góc 8px. Sửa màu, cỡ chữ thì sửa ở đây.
 - Tiện ích lớn và ảnh địa danh là thẻ vuốt ngang (`.vuot`). Khoảng cách hiện 1 nơi gần nhất mỗi nhóm, nút `.dax` mở hết.
 - Trang khách vẫn KHÔNG có số điện thoại hay Zalo, chưa thêm nút liên hệ khi anh chưa chốt.
+
+## Mặt bằng căn hộ ở trang chi tiết (thêm 28/12/2026, anh yêu cầu)
+- Mở chi tiết căn là hiện luôn mặt bằng, bấm để phóng to. Căn chưa có bản vẽ rõ thì mục này tự ẩn, không đoán.
+- Hình ở `matbang/<loại>.svg` (đuôi `-g` là bản đối xứng), bảng tra số căn ở `matbang.json`. Cả hai do `python3 scripts/mat_bang.py` tạo ra: sửa trong script rồi chạy lại, không sửa tay. Căn mới về tự có mặt bằng theo mã căn.
+- Hình TỰ VẼ LẠI theo bản vẽ công bố của dự án (nguồn từng dự án ghi trong script), không đăng ảnh gốc của chủ đầu tư. Hình KHÔNG ghi số căn hay vị trí trên tầng.
+- Hoàng Huy Commerce: tòa Camellia và Tulip đối xứng với Lotus. Phiếu căn 19 của Lotus, Camellia và căn 01 Tulip vẽ ngược so với mặt bằng tầng, đã theo mặt bằng tầng.
+- Chưa có: Vinhomes Marina, Water Front, Văn Cao, Vinhomes Imperia, Làng Việt Kiều, Lê Hồng Phong, Lạch Tray (nhà riêng, phải xin chủ nhà); Minato căn 05, 12B, 18 đến 21; Lakeside các số ngoài bảng; Sentosa căn 04, 05 và tầng 5, 6.
+- Minato, Lakeside, Diamond Crown và một số loại Sentosa: bản vẽ không ghi (hoặc ghi lệch tổng) m² từng phòng nên không hiện m² từng phòng.
