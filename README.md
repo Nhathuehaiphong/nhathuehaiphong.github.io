@@ -147,6 +147,8 @@
 
 ## Tiện ích sống · Vị trí kết nối của dự án (thêm 28/12/2026)
 - Nội dung ở `duan.json`, khóa là mã dự án giống `p` trong data.json. `dc` địa chỉ; `mo` đoạn giới thiệu; `tt` thông tin chung (mã trong `DAQ` của index.html); `ct` tiện ích [mã trong `DATN`, mô tả]; `ha` ảnh [đường dẫn, mã chú thích trong `DAC`]; `gan` nơi gần đó [nhóm: ms/yt/hoc/vc/dc, tên, khoảng cách] (để trống khoảng cách thì hiện "Gần"). Tên nơi mới thì thêm tên tiếng Anh vào `DAP`.
+- `ha` CHỈ để ảnh tiện ích thật của khu: hồ bơi, sảnh, khuôn viên, sân vườn, gym. KHÔNG đưa ban công, sân thượng, phòng trong căn (anh chê không phù hợp 28/12/2026). Ảnh view, đường phố để ở `hv` (hiện ở mục Vị trí).
+- `lon`: tiện ích lớn xung quanh [mã trong `DAL`, khoảng cách]: AEON, GO! (BigC), khách sạn, Vinmec, Vincom. Anh yêu cầu phải thấy rõ các nơi này. Chưa có số chắc chắn thì để khoảng cách trống. Ảnh thật xem qua link Google Maps.
 - Anh muốn NHIỀU ẢNH và thông tin kỹ, không sơ sài (28/12/2026). Có ảnh mới thì thêm vào `ha`. Ảnh trên mạng: anh muốn lấy thêm cho sinh động, nhưng chỉ dùng ảnh có giấy phép cho dùng lại (Wikimedia Commons, CC BY, CC BY-SA, public domain) và phải ghi tác giả, giấy phép trong `DAV` của index.html; file là `img/dd-*.jpg` (đã cắt khung). Không lấy ảnh của chủ đầu tư hoặc môi giới khác. Nơi nào trong `gan` có tên trong `DAV` thì ảnh tự hiện ở mục Vị trí.
 - Hiện ở trang dự án (bấm để mở; khách mở link dự án thì mục Tiện ích mở sẵn) và ở trang chi tiết căn (mở sẵn cả hai). Dự án chưa có trong `duan.json` thì không hiện. Không ghi SĐT ở mục này.
 - Khoảng cách lấy từ các trang giới thiệu dự án ngày 28/12/2026, là số ước tính.
