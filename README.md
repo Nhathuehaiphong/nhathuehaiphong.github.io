@@ -143,4 +143,4 @@
 - `cbp`: true khi giá thuê CHƯA gồm phí quản lý và internet. Web hiện dòng này dưới giá và trong tin copy (đủ 5 ngôn ngữ). Khi cập nhật kho phải giữ nguyên trường này; chủ báo giá đã bao phí thì bỏ.
 - 2108 Lotus: chủ chưa báo ngày trống nên gắn `cxm`, chưa có ảnh. Có ngày trống thì bỏ `cxm`.
 - Sentosa 1508: ảnh Drive 04 có người trong gương, không đưa lên web; ảnh 03 trên web đã cắt mép trái (bóng người trong gương), không thay bằng ảnh gốc.
-- 3021 CML: anh gửi 8 ảnh mới 28/12/2026, yêu cầu làm sáng 20%. Web dùng b1 đến b8 (bản sáng) và ảnh cũ 2; ảnh cũ 1, 3, 4, 5 trùng góc nên không dùng nữa. Ảnh b7 đã cắt bên trái (bóng người trên kính cửa sổ), không thay bằng ảnh gốc (Drive `496_3021CML_moi_02`).
+- 3021 CML: anh gửi 8 ảnh mới 28/12/2026, làm sáng 10% (bản 20% anh chê sáng quá). Web dùng c1 đến c8 (bản sáng) và ảnh cũ 2; ảnh cũ 1, 3, 4, 5 trùng góc nên không dùng nữa. Ảnh c7 đã cắt bên trái (bóng người trên kính cửa sổ), không thay bằng ảnh gốc (Drive `496_3021CML_moi_02`).
