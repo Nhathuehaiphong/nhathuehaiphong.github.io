@@ -4,7 +4,7 @@ Cần: pip install bpy shapely pillow numpy (Python 3.13).  Dùng: python3 scrip
 import bpy, sys, math, random, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mat_bang as M
-from shapely.geometry import box, Polygon, Point
+from shapely.geometry import box, Polygon, Point, LineString
 from shapely.ops import unary_union
 ID=sys.argv[1]; KS=float(sys.argv[2]) if len(sys.argv)>2 else 1.6; SP=int(sys.argv[3]) if len(sys.argv)>3 else 96
 OUT=sys.argv[4] if len(sys.argv)>4 else os.path.join(M.ROOT,'matbang','anh')
@@ -15,7 +15,7 @@ for k,v in o['r'].items():
     if k in polys: xs=[p[0] for p in v[1:]]; ys=[p[1] for p in v[1:]]; allr.append((min(xs),min(ys),max(xs),max(ys)))
     else: allr+=v
 X0=min(r[0] for r in allr);X1=max(r[2] for r in allr);Y0=min(r[1] for r in allr);Y1=max(r[3] for r in allr)
-ar=sum((r[2]-r[0])*(r[3]-r[1]) for r in allr); s=760/ar**.5; m=(o['dt']/ar)**.5*1.0   # m: mét trên một đơn vị bản vẽ
+ar=sum((r[2]-r[0])*(r[3]-r[1]) for r in allr); s=760/ar**.5; m=((o['dt'] or M.do_dac.TL[ID])/ar)**.5*1.0   # m: mét trên một đơn vị bản vẽ
 cx,cy=(X0+X1)/2,(Y0+Y1)/2
 px=lambda x:(x-cx)*m
 py=lambda y:-(y-cy)*m
@@ -158,7 +158,8 @@ phong={k:(pg(polys[k]) if k in polys else unary_union([bx(r).buffer(.002,join_st
 mo=unary_union([bx(r).buffer(.002,join_style=2) for r in o['mo']]).buffer(.02,join_style=2).buffer(-.02,join_style=2)
 san=unary_union([mo]+list(phong.values()))
 khoi=unary_union([g.buffer(W,join_style=2) for g in [mo]+list(phong.values())]).buffer(.03,join_style=2).buffer(-.03,join_style=2)
-lo=[bx(a) for k,a,d in items if k in('do','wi','gl')]
+cheo=[LineString([(px(a[0]),py(a[1])),(px(a[2]),py(a[3]))]).buffer(W*2.6,cap_style=2) for k,a,d in items if k=='wx']   # cửa sổ trên tường chéo
+lo=[bx(a) for k,a,d in items if k in('do','wi','gl')]+cheo
 if o['cua']:
     x,y,h=o['cua']; L=33/s*m; q=[r for r in o['mo'] if (r[1]-1<=y<=r[3]+1 if h in'lr' else r[0]-1<=x<=r[2]+1)]
     if h=='r': b0=px(min(r[0] for r in q)); cb=box(b0-W*1.3,py(y)-L,b0+.02,py(y)+L)
@@ -208,6 +209,13 @@ def vach(a,kieu):
                 me=bpy.data.meshes.new('r'); me.from_pydata(vs,[],fs); me.update(); ob=obj(me,'r','rem',True); q=ob.modifiers.new('s','SOLIDIFY'); q.thickness=.012
 for k,a,d in items:
     if k in('do','wi','gl'): vach(a,k)
+for g in cheo:
+    g=g.intersection(tuong); dun(g,0,.85,'tuong'); q=max([g] if g.geom_type=='Polygon' else g.geoms,key=lambda v:v.area).minimum_rotated_rectangle; c=list(q.exterior.coords)[:4]
+    if math.dist(c[0],c[1])<math.dist(c[1],c[2]): c=c[1:]+c[:1]
+    p0=((c[0][0]+c[3][0])/2,(c[0][1]+c[3][1])/2); p1=((c[1][0]+c[2][0])/2,(c[1][1]+c[2][1])/2); tr=LineString([p0,p1])
+    for z0,z1 in ((.85,.9),(CAO-.06,CAO)): dun(tr.buffer(.028,cap_style=2),z0,z1,'khung')
+    for i in range(4): dun(tr.interpolate(i/3,True).buffer(.028),.85,CAO,'khung')
+    dun(tr.buffer(.004,cap_style=2),.85,CAO-.05,'kinh')
 if cb:
     a0,b0_,a1,b1=cb.bounds
     if a1-a0>b1-b0_: ym=(b0_+b1)/2; hop(a0,ym-.03,a1,ym+.03,0,2.1,'cuac',.005)
@@ -237,7 +245,7 @@ def den(x,y,z): tru(x,y,z,z+.03,.05,'kim'); tru(x,y,z+.03,z+.2,.008,'kim',seg=12
 for a in gh:
     x0,x1=px(a[0]),px(a[2]); y0,y1=py(a[3]),py(a[1]); hop(x0,y0,x1,y1,.04,.46,'sang',.01); den((x0+x1)/2,(y0+y1)/2,.46)
 for k,a,d in items:
-    if k in('do','wi','gl','wl'): continue
+    if k in('do','wi','gl','wl','wx'): continue
     if k=='pl':
         g=ten(px(a[0]),py(a[1])); cay(px(a[0]),py(a[1]),.27,0,True,.32 if g and g[0]=='G' else .45); continue
     if k=='ct':
@@ -293,9 +301,9 @@ for k,a,d in items:
         else:
             hop(x0,y0,x1,y1,.03,.76,'sang',.01); e=(x0+.14,(y0+y1)/2) if ng else ((x0+x1)/2,y1-.14); tru(e[0],e[1],.76,.87,.04,'chau',.05); cay(e[0],e[1],.13,.85,False)
             if max(w,h)>.7: q=(x1-.42,(y0+y1)/2-.09,x1-.16,(y0+y1)/2+.09) if ng else ((x0+x1)/2-.09,y0+.16,(x0+x1)/2+.09,y0+.42); hop(*q,.76,.8,'goi2',.003); hop(q[0]+.01,q[1]+.02,q[2]-.03,q[3]-.01,.8,.825,'goi3',.003)
-    elif k=='kit':
+    elif k in('kit','ke'):
         dd={'u':'d','d':'u','l':'r','r':'l'}[d]; f,D,R=khung(a,dd); vm='tu' if ng else 'tun'  # u=0: phía lưng bếp sát tường
-        nong=D<.45 or R<.85
+        nong=D<.45 or R<.85 or k=='ke'
         hop(*f(0,D-.03,0,R),.0,.82,vm,.004); hop(*f(0,D,-.005,R+.005),.82,.86,'da',.006)
         if not nong:
             hop(*f(0,.34,0,R),1.5,2.25,vm,.004)
