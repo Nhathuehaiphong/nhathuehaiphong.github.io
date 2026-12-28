@@ -901,7 +901,7 @@ function daH(p,o1,o2){const d=DA[p];if(!d)return '';const L=Math.max(0,DAK.index
 <div class="dak">${nh.map(c=>`<section><h4>${esc(n(DAG,c))}</h4><ul>${d.gan.filter(g=>g[0]===c).map(([,x,y],i)=>`<li${i?' data-an':''}><span>${esc(vi?x:DAP[x]||x)}</span><b>${esc(cach(y))}</b></li>`).join('')}</ul></section>`).join('')}</div>${d.gan.length>nh.length?`<button type="button" class="dax" data-c="${DAX[L][1]}">${DAX[L][0](d.gan.length)}</button>`:''}
 <iframe class="dabd" loading="lazy" title="${esc(t[2]+' '+pname(p))}" src="https://www.google.com/maps?q=${encodeURIComponent(DAB[p]||pname(p)+' Hải Phòng')}&z=15&hl=${lang==='zh'?'zh-CN':lang}&output=embed"></iframe>
 <a class="dam" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DAB[p]||pname(p)+' Hải Phòng')}">${t[2]}</a><small>${t[4]}</small>${vpC}</details>`}
-function fillDa(el,p){if(!el)return;const ct=el.id==='dda',h=p?daH(p,ct||dGuest,ct):'';el.hidden=!h;const k=p+'|'+lang+'|'+(h?1:0);if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=h}
+function fillDa(el,p){if(!el)return;const h=p?daH(p,false,false):'';el.hidden=!h;const k=p+'|'+lang+'|'+(h?1:0);if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=h}
 function drawDa(){fillDa($('duan'),fProj)}
 const daTop=()=>$('duan').hidden?$('count'):$('duan');
 const daTai=fetch('duan.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{DA=d;drawDa();if(dcur>=0&&units[dcur])fillDa($('dda'),units[dcur].p)}).catch(()=>{});
