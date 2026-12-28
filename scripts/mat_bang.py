@@ -262,6 +262,132 @@ def ve(kind, a, d, fx, fy, s, mir):
 ROOMC = dict(N='#efe6d8', W='#e3edf0', G='#e6efdf', O='#f8f1e3', S='#f8f1e3')
 NAME = {'N1':'Ngủ 1','N2':'Ngủ 2','N3':'Ngủ 3','NP':'Ngủ nhỏ','W1':'WC','W2':'WC','W3':'WC','G1':'Lô gia','G2':'Lô gia','G3':'Lô gia','L':'Khách · Ăn','B':'Bếp','O':'Khách · Bếp','P':'Phòng ở','S':'Sảnh','H':'Hành lang'}
 WALL = '#0b2a4f'
+# ---- Kiểu đẹp (28/12/2026): sàn gỗ, gạch, bóng đổ. Dùng cho các loại có đồ đạc trong FU ----
+import random
+def dinh_nghia():
+    rd=random.Random(7); W,H=300,176; ton=['#c39a6c','#bb9163','#caa275','#b58a5c','#c0966a','#cda87c']
+    g='<rect width="%d" height="%d" fill="#8f6b45"/>'%(W,H)
+    for i in range(8):
+        y=i*22; x=-rd.randint(20,140)
+        while x<W:
+            l=rd.choice([110,140,170]); c=rd.choice(ton)
+            if x<0 or x+l>W: c=ton[i%6]   # mép trái phải khớp nhau
+            g+='<rect x="%d" y="%.1f" width="%d" height="21" fill="%s"/>'%(x+1,y+.5,l-1.2,c)
+            for _ in range(2):
+                a=x+rd.randint(8,40); b=min(a+rd.randint(30,70),x+l-6); yy=y+rd.randint(5,17); g+='<path d="M%d %dH%d" stroke="#9c754c" stroke-opacity=".35"/>'%(a,yy,b)
+            x+=l
+    def lg(i,a,b,x2=0,y2=1): return '<linearGradient id="%s" x1="0" y1="0" x2="%s" y2="%s"><stop stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient>'%(i,x2,y2,a,b)
+    return '<defs><pattern id="mbgo" width="300" height="176" patternUnits="userSpaceOnUse">%s</pattern>'%g+\
+     '<pattern id="mbgach" width="52" height="52" patternUnits="userSpaceOnUse"><rect width="52" height="52" fill="#c3cfcf"/><rect x="1" y="1" width="50" height="50" fill="#e4eaea"/><path d="M6 44L22 20L34 26L48 6" fill="none" stroke="#cbd6d6" stroke-width="1.6"/></pattern>'\
+     '<pattern id="mbsan" width="40" height="18" patternUnits="userSpaceOnUse"><rect width="40" height="18" fill="#a9aca6"/><rect width="40" height="16" fill="#c9ccc5"/></pattern>'\
+     '<pattern id="mbvan" width="22" height="60" patternUnits="userSpaceOnUse"><rect width="22" height="60" fill="#94694a"/><path d="M5 0V60M12 0V60M18 0V60" stroke="#815a3e" stroke-width="1.4"/></pattern>'\
+     '<pattern id="mbtham" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#d9dbdc"/><path d="M0 5H10M5 0V10" stroke="#cdd0d2" stroke-width="1.6"/></pattern>'\
+     +lg('mbchan','#7f97b2','#a9bdd1')+lg('mbtrang','#ffffff','#e6e9ec')+lg('mbsofa','#c4875a','#b1734a')+lg('mbnem','#dba47a','#cb8e63')+lg('mbkinh','#cfe6f2','#8fbfd8',1,1)+\
+     '<filter id="mbb" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#2a1c10" flood-opacity=".5"/></filter>'\
+     '<filter id="mbt" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="5" dy="8" stdDeviation="6" flood-color="#1c130b" flood-opacity=".6"/></filter></defs>'
+DEFS=dinh_nghia()
+f1=lambda v:('%.1f'%v).rstrip('0').rstrip('.')
+def B1(x,y,w,h,c,st='',rx=0,sw=1.5,ex=''): return '<rect x="%s" y="%s" width="%s" height="%s" fill="%s"%s%s%s/>'%(f1(x),f1(y),f1(w),f1(h),c,' rx="%s"'%f1(rx) if rx else '',' stroke="%s" stroke-width="%s"'%(st,f1(sw)) if st else '',ex)
+def C1(x,y,rr,c,st='',sw=1.5): return '<circle cx="%s" cy="%s" r="%s" fill="%s"%s/>'%(f1(x),f1(y),f1(rr),c,' stroke="%s" stroke-width="%s"'%(st,f1(sw)) if st else '')
+def cay(X,Y,q,chau=True):
+    import math
+    o=C1(X,Y,q*.55,'#efe9df','#b9ad9b') if chau else ''
+    for vong,mau,n in ((1,'#4f8a3f',9),(.72,'#6aa752',7),(.42,'#8fc56f',5)):
+        for i in range(n):
+            g=360/n*i+vong*40; a=math.radians(g); l=q*vong
+            o+='<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="%s" transform="rotate(%s %s %s)"/>'%(f1(X+math.cos(a)*l*.55),f1(Y+math.sin(a)*l*.55),f1(l*.5),f1(l*.2),mau,f1(g),f1(X+math.cos(a)*l*.55),f1(Y+math.sin(a)*l*.55))
+    return o
+def dep(kind,a,d,fx,fy,s,mir):
+    import re as _re
+    if mir and kind!='tb': d=''.join({'l':'r','r':'l'}.get(c,c) for c in d)
+    if kind=='ct': X,Y=fx(a[0]),fy(a[1]); q=a[2]*s; return C1(X,Y,q,'#4c555c','#39424a',2)+C1(X,Y,q*.86,'#6a747c')+cay(X,Y,q*.45,False)
+    if kind=='pl': return cay(fx(a[0]),fy(a[1]),7.5*s)
+    x0,x1=sorted((fx(a[0]),fx(a[2]))); y0,y1=fy(a[1]),fy(a[3]); w,h=x1-x0,y1-y0; hz=w>h
+    def sd(u0,u1,v0,v1):
+        if d=='u': return x0+v0*w,y0+u0*h,(v1-v0)*w,(u1-u0)*h
+        if d=='d': return x0+v0*w,y1-u1*h,(v1-v0)*w,(u1-u0)*h
+        if d=='l': return x0+u0*w,y0+v0*h,(u1-u0)*w,(v1-v0)*h
+        return x1-u1*w,y0+v0*h,(u1-u0)*w,(v1-v0)*h
+    if kind=='rug': return B1(x0,y0,w,h,'url(#mbtham)','#bfc3c6',3,2)+B1(x0+7,y0+7,w-14,h-14,'none','#c3c7ca',0,2)
+    if kind=='bed':
+        don=min(w,h)/max(w,h)<.72 and min(w,h)<34.2*s
+        o=B1(*sd(0,.06,-.03,1.03),'#5d4330',rx=3)+B1(*sd(.03,1,0,1),'url(#mbtrang)','#b9c0c6',9)
+        for q in ([(.16,.84)] if don else [(.06,.48),(.52,.94)]):
+            o+=B1(*sd(.09,.29,*q),'#f7f8f9','#b9c0c6',9)
+        for q in ([(.32,.68)] if don else [(.3,.7)]): o+=B1(*sd(.21,.33,*q),'#6f8aa6','#5b7590',6)
+        o+=B1(*sd(.38,1,-.015,1.015),'url(#mbchan)','#6f8aa6',9)+B1(*sd(.38,.48,-.015,1.015),'#eef2f5','#b9c0c6',5)
+        for v in (.24,.5,.76):
+            q=sd(.52,.97,v,v); o+='<path d="M%s %sL%s %s" stroke="#6f8aa6" stroke-opacity=".45" stroke-width="2"/>'%(f1(q[0]),f1(q[1]),f1(q[0]+q[2]),f1(q[1]+q[3]))
+        return o
+    if kind=='sofa':
+        o=B1(x0,y0,w,h,'url(#mbsofa)','#8f5a38',10)
+        for q in ((.09,.5),(.5,.91)): o+=B1(*sd(.34,.97,*q),'url(#mbnem)','#a4683f',7)
+        for q,m in (((.1,.27),'#5f6b75'),((.2,.36),'#a9b2b9'),((.74,.9),'#5f6b75')): o+=B1(*sd(.2,.6,*q),m,'#4b565f',6,1)
+        return o
+    if kind=='tb':
+        o='';cw,cd=10*s,9*s
+        def ghe(X,Y,ww,hh,ph):
+            t={'l':(0,0,.28,1),'r':(.72,0,.28,1),'u':(0,0,1,.28),'d':(0,.72,1,.28)}[ph]
+            return B1(X,Y,ww,hh,'#d7a77c','#94643f',7)+B1(X+t[0]*ww,Y+t[1]*hh,ww*t[2],hh*t[3],'#a8764b','#94643f',4)
+        for c2,n in _re.findall(r'([a-z]+)(\d)',d):
+            n=int(n)
+            for c in c2:
+                for i in range(n):
+                    if c in 'lr': cy=y0+h*(i+.5)/n; o+=ghe(x0-cd*.8 if c=='l' else x1-cd*.2,cy-cw/2,cd,cw,c)
+                    else: cx=x0+w*(i+.5)/n; o+=ghe(cx-cw/2,y0-cd*.8 if c=='u' else y1-cd*.2,cw,cd,c)
+        o+='<g filter="url(#mbb)">'+B1(x0,y0,w,h,'#f6f5f2','#b3aea6',5,2)+'</g>'
+        o+='<path d="M%s %sl%s %sl%s %s" fill="none" stroke="#dcd8d0" stroke-width="2.5"/>'%(f1(x0+w*.15),f1(y0+h*.8),f1(w*.3),f1(-h*.3),f1(w*.4),f1(-h*.32))
+        for i in range(2):
+            X,Y=(x0+w*(.27+.46*i),y0+h/2) if hz else (x0+w/2,y0+h*(.27+.46*i)); o+=C1(X,Y,3.6*s,'#fff','#c5c0b7')+C1(X,Y,2.1*s,'#f1efeb','#ddd8d0')
+        return o
+    if kind=='tv':
+        o=B1(x0,y0,w,h,'url(#mbvan)','#5d4330',2); t=min(w,h)*.3
+        return o+(B1(x0+w*.22,y0+h/2-t/2,w*.56,t,'#23282d',rx=2) if hz else B1(x0+w/2-t/2,y0+h*.22,t,h*.56,'#23282d',rx=2))
+    if kind=='cab': return B1(x0,y0,w,h,'#c7a27a','#8a6442',2)+cay(x0+w*(.18 if hz else .5),y0+h*(.5 if hz else .15),min(w,h)*.42,False)
+    if kind=='wd':
+        o=B1(x0,y0,w,h,'url(#mbvan)','#4c3625',2,2); n=max(2,round(max(w,h)/62))
+        for i in range(1,n): o+=('<path d="M%s %sV%s"'%(f1(x0+w*i/n),f1(y0),f1(y1)) if hz else '<path d="M%s %sH%s"'%(f1(x0),f1(y0+h*i/n),f1(x1)))+' stroke="#4c3625" stroke-width="2.5"/>'
+        return o
+    if kind=='kit':
+        o=B1(x0,y0,w,h,'url(#mbvan)','#4c3625',2,2); q=sd(0,.64,0,1); hh2=d in 'ud'; X,Y,ww,hh=q
+        o+=B1(X,Y,ww,hh,'#f4f3f0','#b3aea6',0,2); L=ww if hh2 else hh; T=hh if hh2 else ww
+        if L>45*s:
+            sx,sy,sw,sh=(X+ww*.18,Y+hh*.17,ww*.24,hh*.66) if hh2 else (X+ww*.17,Y+hh*.18,ww*.66,hh*.24)
+            o+=B1(sx,sy,sw,sh,'#aab4bb','#7d8890',5,2)+B1(sx+4,sy+4,(sw if not hh2 else sw/2)-6,(sh if hh2 else sh/2)-6,'#c9d1d6','#8d98a0',4)+C1(sx+sw*.5,sy+sh*.5,T*.09,'#59646c')
+            bx,by,bw,bh=(X+ww*.64,Y+hh*.12,ww*.2,hh*.76) if hh2 else (X+ww*.12,Y+hh*.64,ww*.76,hh*.2)
+            o+=B1(bx,by,bw,bh,'#20262b',rx=4)
+            for i in (0,1):
+                cx,cy=(bx+bw*(.27+.46*i),by+bh/2) if hh2 else (bx+bw/2,by+bh*(.27+.46*i)); o+=C1(cx,cy,min(bw,bh)*.3 if min(bw,bh)*.3<max(bw,bh)*.2 else max(bw,bh)*.2,'none','#aab4bb',2.2)
+        return o
+    if kind=='wc':
+        e=sd(.3,1,.08,.92); g=sd(.4,.93,.22,.78); q=lambda t:(f1(t[0]+t[2]/2),f1(t[1]+t[3]/2),f1(t[2]/2),f1(t[3]/2))
+        return B1(*sd(0,.32,0,1),'url(#mbtrang)','#9aa5ad',4)+'<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="#fff" stroke="#9aa5ad" stroke-width="2"/>'%q(e)+'<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="#d3e4ec" stroke="#b9c4cb" stroke-width="1.5"/>'%q(g)
+    if kind=='bs':
+        m=min(w,h); return B1(x0,y0,w,h,'#b98f66','#7d5a3b',3,2)+B1(x0+4,y0+4,w-8,h-8,'#f7f7f5','#c9c4bb',3)+C1((x0+x1)/2,(y0+y1)/2,m*.33,'#fff','#9aa5ad',2)+C1((x0+x1)/2,(y0+y1)/2,m*.23,'#cfe2ec')+C1((x0+x1)/2,(y0+y1)/2,m*.05,'#6d7880')
+    if kind=='sh':
+        X,Y=(x0+x1)/2,(y0+y1)/2; return B1(x0,y0,w,h,'#a9c7d2','#7fa6b5',0,2,' fill-opacity=".45"')+C1(X,Y,5*s,'#eef2f4','#8a969d',2)+C1(X,Y,3*s,'none','#a9b4ba',1.5)+C1(X,Y,1.2*s,'#8a969d')
+    if kind=='ws': m=min(w,h); return B1(x0,y0,w,h,'url(#mbtrang)','#9aa5ad',5,2)+C1((x0+x1)/2,(y0+y1)/2,m*.34,'#8d98a0','#6d7880',2)+C1((x0+x1)/2,(y0+y1)/2,m*.24,'url(#mbkinh)')
+    if kind=='wl': return ''
+    if kind=='do':  # cánh cửa trượt/mở trên nền ngưỡng cửa
+        return B1(x0,y0,w,h,'#c9a478')+(B1(x0,(y0+y1)/2-4,w,8,'#fbf8f2','#9c8468',2) if hz else B1((x0+x1)/2-4,y0,8,h,'#fbf8f2','#9c8468',2))
+    if kind in('wi','gl'):
+        o=B1(x0,y0,w,h,'#eef1f3'); t=6
+        return o+(B1(x0,(y0+y1)/2-t,w,2*t,'url(#mbkinh)','#5f7380',0,2)+B1((x0+x1)/2-2,(y0+y1)/2-t,4,2*t,'#5f7380') if hz else B1((x0+x1)/2-t,y0,2*t,h,'url(#mbkinh)','#5f7380',0,2)+B1((x0+x1)/2-t,(y0+y1)/2-2,2*t,4,'#5f7380'))
+    raise ValueError(kind)
+def tab_dau_giuong(o,items):
+    """Thêm tủ đầu giường ở chỗ còn trống cạnh đầu giường."""
+    R=[r for v in o['r'].values() if v[0]!='P' for r in v]; dc=[a for k,a,d in items if len(a)==4 and k not in('rug','do','wi','gl','wl')]; them=[]
+    for k,a,d in items:
+        if k!='bed' or min(a[2]-a[0],a[3]-a[1])<34.2: continue
+        x0,y0,x1,y1=a; z=11
+        if d in 'ud': yy=(y0,y0+z) if d=='u' else (y1-z,y1); uv=[(x0-z-1.5,yy[0],x0-1.5,yy[1]),(x1+1.5,yy[0],x1+z+1.5,yy[1])]
+        else: xx=(x0,x0+z) if d=='l' else (x1-z,x1); uv=[(xx[0],y0-z-1.5,xx[1],y0-1.5),(xx[0],y1+1.5,xx[1],y1+z+1.5)]
+        for q in uv:
+            trong=any(r[0]-.5<=q[0] and r[1]-.5<=q[1] and q[2]<=r[2]+.5 and q[3]<=r[3]+.5 for r in R)
+            va=any(q[0]<b[2] and b[0]<q[2] and q[1]<b[3] and b[1]<q[3] for b in dc)
+            if trong and not va: them.append(q)
+    return them
+
 def draw(id, o, mir):
     allr = list(o['mo']); polys = {}
     for k, v in o['r'].items():
@@ -282,6 +408,7 @@ def draw(id, o, mir):
     for r in allr[:len(o['mo'])]+[q for k,v in o['r'].items() if k not in polys for q in v]: out.append(rect(grow(R(r),w),WALL))
     for k,pts in polys.items(): out.append('<polygon points="%s" fill="%s" stroke="%s" stroke-width="%d" stroke-linejoin="miter"/>'%(pp(pts),WALL,WALL,2*w))
     for r in o['mo']: out.append(rect(grow(R(r),1.5),ROOMC['O']))
+    fur=FU.get(id)
     lab=[]
     for k,v in o['r'].items():
         if k in polys:
@@ -292,15 +419,30 @@ def draw(id, o, mir):
         else:
             for r in v: out.append(rect(grow(R(r),1.5),ROOMC[k[0]]))
             lab.append((k,R(max(v,key=lambda r:(r[2]-r[0])*(r[3]-r[1])))))
-    fur=FU.get(id)
     if fur:
-        for kd,a,d in fur[0]: out.append(ve(kd,a,d,fx,fy,s,mir))
+        SAN={'N':'url(#mbgo)','W':'url(#mbgach)','G':'url(#mbsan)'}; san=[];lo=[]
+        for q in o['mo']: g=grow(R(q),1.5); san.append(rect(g,'url(#mbgo)')); lo.append(rect(g,'#000'))
+        for k,v in o['r'].items():
+            if k in polys: san.append('<polygon points="%s" fill="%s"/>'%(pp(polys[k]),SAN[k[0]])); lo.append('<polygon points="%s" fill="#000"/>'%pp(polys[k]))
+            else:
+                for q in v: g=grow(R(q),1.5); san.append(rect(g,SAN[k[0]])); lo.append(rect(g,'#000'))
+        day=[]
+        for k,v in o['r'].items():
+            if k in polys: day.append('<polygon points="%s" fill="#fff" stroke="#fff" stroke-width="%d"/>'%(pp(polys[k]),2*w))
+            else: day+=[rect(grow(R(q),w),'#fff') for q in v]
+        day+=[rect(grow(R(q),w),'#fff') for q in o['mo']]
+        vach=[rect(R(a),'#fff') for k,a,d in fur[0] if k=='wl']
+        cua=[z for z in fur[0] if z[0] in('do','wi','gl')]; tham=[z for z in fur[0] if z[0]=='rug']; do_=[z for z in fur[0] if z not in cua and z not in tham]
+        ve2=lambda L:''.join(dep(k,a,d,fx,fy,s,mir) for k,a,d in L)
+        tdg=''.join(B1(q[0],q[1],q[2]-q[0],q[3]-q[1],'#b98f66','#7d5a3b',3)+C1((q[0]+q[2])/2,(q[1]+q[3])/2,(q[2]-q[0])*.3,'#fff3cf','#d9b96a') for q in map(R,tab_dau_giuong(o,fur[0])))
+        out=[DEFS]+san+[ve2(tham),'<g filter="url(#mbb)">',tdg,ve2(do_),'</g>',
+          '<mask id="mbm%s%d" maskUnits="userSpaceOnUse" x="0" y="0" width="%s" height="%s">'%(id,mir,f(W),f(H))]+day+lo+vach+['</mask><g filter="url(#mbt)"><rect width="%s" height="%s" fill="#2b3036" mask="url(#mbm%s%d)"/></g>'%(f(W),f(H),id,mir),ve2(cua)]
     for k,(a,b,c,d) in ([] if fur else lab):   # giường: nét mảnh cho dễ hình dung
         if k[0]=='N' and min(c-a,d-b)>120:
             bw,bh=96,84; cx=(a+c)/2; top=b+14
             if d-b>bh+100: out.append('<g fill="#fff" stroke="#9fb0c8" stroke-width="2.5"><rect x="%s" y="%s" width="%d" height="%d" rx="7"/><rect x="%s" y="%s" width="36" height="20" rx="5"/><rect x="%s" y="%s" width="36" height="20" rx="5"/></g>'%(f(cx-bw/2),f(top),bw,bh,f(cx-41),f(top+6),f(cx+5),f(top+6)))
     def text(k,cx,cy,ww,hh,nw=1000):
-        n=NAME[k]; a=o['a'].get(k); fs=30 if k[0] not in 'WG' else 25
+        n=ten(k,o); a=None; fs=30 if k[0] not in 'WG' else 25
         need=len(n)*fs*.56
         rot=ww<need and hh>ww
         if rot: ww,hh=hh,ww
@@ -311,11 +453,11 @@ def draw(id, o, mir):
         z='<text class="mbt" data-k="%s" x="%s" y="%s" font-size="%s"%s>%s</text>'%(k,f(cx),f(y),f(fs),tr,n)
         if two: z+='<text class="mbs" x="%s" y="%s" font-size="%s"%s>%g m²</text>'%(f(cx),f(y+fs*1.05),f(fs*.86),tr,a)
         return z
-    def pill(k,cx,cy):  # tên + m² trên nền trắng mờ, đọc rõ khi nằm trên đồ đạc
-        a=o['a'].get(k); fs={'W':21,'G':21,'S':21,'H':17}.get(k[0],27); n=NAME[k]; t='%g m²'%a
-        ww=max(len(n)*fs*.6,len(t)*fs*.52)+14; hh=fs*2.25
+    def pill(k,cx,cy):  # chỉ tên phòng (m² để ở bảng dưới hình, anh yêu cầu 28/12/2026)
+        fs={'W':20,'G':20,'S':20,'H':17}.get(k[0],26); n=ten(k,o)
+        ww=len(n)*fs*.6+16; hh=fs*1.55
         cx=min(max(cx,ww/2+4),W-ww/2-4)
-        return '<rect x="%s" y="%s" width="%s" height="%s" rx="8" fill="#fff" fill-opacity=".88"/><text class="mbt" data-k="%s" x="%s" y="%s" font-size="%s">%s</text><text class="mbs" x="%s" y="%s" font-size="%s">%s</text>'%(f(cx-ww/2),f(cy-hh/2),f(ww),f(hh),k,f(cx),f(cy-fs*.1),f(fs),n,f(cx),f(cy+fs*.85),f(fs*.86),t)
+        return '<rect x="%s" y="%s" width="%s" height="%s" rx="7" fill="#fff" fill-opacity=".9"/><text class="mbt" data-k="%s" x="%s" y="%s" font-size="%s">%s</text>'%(f(cx-ww/2),f(cy-hh/2),f(ww),f(hh),k,f(cx),f(cy+fs*.36),f(fs),n)
     if fur:
         for k,(a,b,c,d) in lab: out.append(pill(k,(a+c)/2,(b+d)/2))
         for k,x,y in fur[1]: out.append(pill(k,fx(x),fy(y)))
@@ -351,6 +493,8 @@ BANG = {
  'DOJI': M('24=dj-24 28=dj-28'),
  'MINATO|CT1': CT1, 'MINATO|CT2': doi(CT1),
 }
+def ten(k,o):  # WC, lô gia có từ 2 cái trở lên thì đánh số cho khớp bảng m²
+    return NAME[k]+(' '+k[1] if k[0] in 'WG' and sum(q[0]==k[0] for q in o['r'])>1 else '')
 def main():
     d = os.path.join(ROOT, 'matbang'); os.makedirs(d, exist_ok=True)
     for f in os.listdir(d): os.remove(os.path.join(d, f))

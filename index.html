@@ -925,8 +925,9 @@ const mbKho={};
 async function fillMb(u){const el=$('dmb'),x=el&&mbOf(u);if(!x)return;const id=x.replace('!',''),f=id+(x.endsWith('!')?'-g':''),o=MB.t[id],t=MBT[lang]||MBT.vi,L=Math.max(0,['vi','en','ja','ko','zh'].indexOf(lang));
   try{if(!mbKho[f]){const r=await fetch('matbang/'+f+'.svg',{cache:'no-cache'});if(!r.ok)return;mbKho[f]=await r.text()}}catch(e){return}
   if($('dmb')!==el)return;
-  const svg=mbKho[f].replace(/(data-k="(\w+)"[^>]*>)[^<]*/g,(a,h,k)=>h+MBR[k][L]);
-  const so=o.r;el.innerHTML=`<h3>${t[0]}${o.dt?` <small>${esc(String(u.dt||o.dt))} m²</small>`:''}</h3><button type="button" class="mbz" aria-label="${esc(t[0]+'. '+t[1])}">${svg}<span>${t[1]}</span></button>${so.length?`<ul>${so.map(([k,v])=>`<li><span>${esc(MBR[k][L])}</span><b>${v} m²</b></li>`).join('')}</ul>`:''}<p>${svg.includes('#c2410c')?`<i></i>${t[3]}. `:''}${t[2]}</p>`;el.hidden=false}
+  const ten=k=>MBR[k][L]+(/^[WG]/.test(k)&&o.p.filter(q=>q[0]===k[0]).length>1?' '+k[1]:'');
+  const svg=mbKho[f].replace(/(data-k="(\w+)"[^>]*>)[^<]*/g,(a,h,k)=>h+ten(k));
+  const so=o.r;el.innerHTML=`<h3>${t[0]}${o.dt?` <small>${esc(String(u.dt||o.dt))} m²</small>`:''}</h3><button type="button" class="mbz" aria-label="${esc(t[0]+'. '+t[1])}">${svg}<span>${t[1]}</span></button>${so.length?`<ul>${so.map(([k,v])=>`<li><span>${esc(ten(k))}</span><b>${v} m²</b></li>`).join('')}</ul>`:''}<p>${svg.includes('#c2410c')?`<i></i>${t[3]}. `:''}${t[2]}</p>`;el.hidden=false}
 document.addEventListener('click',e=>{const z=e.target.closest('.mbz');if(!z)return;const o=document.createElement('div');o.className='mbx';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.innerHTML=`<button type="button">${(MBT[lang]||MBT.vi)[4]}</button><div>${z.querySelector('svg').outerHTML}</div>`;const g=()=>{o.remove();document.removeEventListener('keydown',k,true);z.focus({preventScroll:true})},k=v=>{if(v.key==='Escape'){v.stopImmediatePropagation();g()}};o.onclick=v=>{if(v.target===o||v.target.closest('button'))g()};document.addEventListener('keydown',k,true);document.body.appendChild(o);o.querySelector('button').focus();window.gcEv&&dcur>=0&&gcEv('mat-bang/'+slug(units[dcur]),'Phóng to mặt bằng: '+pname(units[dcur].p)+' · '+units[dcur].c)});
 
 /* ===== Tạo bài đăng · So sánh căn · Bản tin căn mới · Link dự án ===== */
