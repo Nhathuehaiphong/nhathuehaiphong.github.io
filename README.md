@@ -173,3 +173,4 @@
 - Hoàng Huy Commerce: tòa Camellia và Tulip đối xứng với Lotus. Phiếu căn 19 của Lotus, Camellia và căn 01 Tulip vẽ ngược so với mặt bằng tầng, đã theo mặt bằng tầng.
 - Chưa có: Vinhomes Marina, Water Front, Văn Cao, Vinhomes Imperia, Làng Việt Kiều, Lê Hồng Phong, Lạch Tray (nhà riêng, phải xin chủ nhà); Minato căn 05, 12B, 18 đến 21; Lakeside các số ngoài bảng; Sentosa căn 04, 05 và tầng 5, 6.
 - Minato, Lakeside, Diamond Crown và một số loại Sentosa: bản vẽ không ghi (hoặc ghi lệch tổng) m² từng phòng nên không hiện m² từng phòng.
+- Hoàng Huy Commerce (28/12/2026, đợt 2): vẽ đủ cửa từng phòng, cửa sổ, bếp, sofa, bàn ăn, giường, tủ, thiết bị vệ sinh đúng vị trí trên bản vẽ từng căn (`FU` trong script), m² ghi thẳng vào từng khu vực. Các dự án khác vẫn là sơ đồ phòng, làm tương tự khi anh duyệt. Anh muốn dùng ảnh gốc của chủ đầu tư: chỉ thay khi anh gửi file và chủ đầu tư cho dùng.
