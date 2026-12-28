@@ -884,18 +884,20 @@ const DALT={vi:['Tiện ích lớn xung quanh','Tiện ích trong khu','Xem ản
 const DAVL={'CC BY-SA 2.0':'by-sa/2.0','CC BY-SA 3.0':'by-sa/3.0','CC BY-SA 4.0':'by-sa/4.0','CC BY 4.0':'by/4.0'};
 /* Từ khóa bản đồ của từng dự án */
 const DAB={HHCM:'Chung cư Hoàng Huy Võ Nguyên Giáp Hải Phòng',SENTOSA:'Chung cư Sentosa Sky Park Hải Phòng',LAKESIDE:'TD Lakeside Hải Phòng',HHGR:'Hoàng Huy Grand Tower Sở Dầu Hải Phòng',DOJI:'Diamond Crown Hải Phòng',WF:'Khách sạn Nikko Hải Phòng',LVK:'Làng Việt Kiều quốc tế Hải Phòng','VIN IMPERIA':'Vincom Plaza Imperia Hải Phòng',VC:'Đường Văn Cao Hải Phòng','LÔ 22 LHP':'Lô 22 Lê Hồng Phong Hải Phòng','LẠCH TRAY':'Đường Lạch Tray Hải Phòng'};
+const DAX=[[n=>`Xem tất cả ${n} địa điểm`,'Thu gọn'],[n=>`Show all ${n} places`,'Show less'],[n=>`全${n}か所を見る`,'閉じる'],[n=>`${n}곳 모두 보기`,'접기'],[n=>`查看全部${n}个地点`,'收起']];
+document.addEventListener('click',e=>{const b=e.target.closest('.dax');if(!b)return;const k=b.closest('details'),t=b.textContent;k.classList.toggle('gon');b.textContent=b.dataset.c;b.dataset.c=t;if(k.classList.contains('gon'))k.querySelector('.dak').scrollIntoView({block:'center'})});
 function daH(p,o1,o2){const d=DA[p];if(!d)return '';const L=Math.max(0,DAK.indexOf(lang)),vi=lang==='vi',t=DAT[lang]||DAT.vi,n=(T,k)=>(T[k]||[k])[L]||k,sum=x=>`<summary class="dah"><p>${esc(pname(p))}</p><h3>${x}</h3></summary>`;
   const cach=x=>!x?t[3]:vi?x:x.replace('phút','min'),LT=DALT[lang]||DALT.vi,co=d.ct.length+d.lon.length>0;
   const tt=Object.entries(d.tt||{}).filter(([k,v])=>vi||/^[\d.\u2013 \-ham²]+$/.test(v)||v==='Savills');
   const an=(h)=>h.length?`<div class="daa">${h.map(([f,k])=>`<figure><img src="${esc(f)}" alt="${esc(n(DAC,k)+' '+pname(p))}" loading="lazy"><figcaption>${esc(n(DAC,k))}</figcaption></figure>`).join('')}</div>`:'',anh=an(d.ha);
-  const lon=d.lon.length?`<h4 class="dalh">${LT[0]}</h4><div class="dal">${d.lon.map(([k,y])=>{const o=DAL[k],v=DAV[o[5]];return `<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o[4])}">${v?`<img src="img/dd-${v[0]}.jpg" alt="${esc(o[1])}" loading="lazy">`:`<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${DAI[o[0]]}"/></svg></i>`}<span class="dalt"><b>${esc(vi?o[1]:o[1].replace('Khách sạn Nikko','Hotel Nikko').replace('Khách sạn Sheraton','Sheraton Hotel').replace('Khách sạn Mercure','Mercure Hotel').replace('Khách sạn Pullman','Pullman Hotel').replace('Bệnh viện Vinmec','Vinmec Hospital').replace('Siêu thị GO!','GO!'))}</b><small>${esc(o[vi?2:3])}</small><span class="dalb">${y?`<strong>${esc(y==='Trong khu'?LT[3]:cach(y))}</strong>`:''}<em>${LT[2]}</em></span></span></a>`}).join('')}</div>`:'';
+  const lon=d.lon.length?`<h4 class="dalh">${LT[0]}</h4><div class="dal vuot">${d.lon.map(([k,y])=>{const o=DAL[k],v=DAV[o[5]];return `<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o[4])}">${v?`<img src="img/dd-${v[0]}.jpg" alt="${esc(o[1])}" loading="lazy">`:`<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${DAI[o[0]]}"/></svg></i>`}<span class="dalt"><b>${esc(vi?o[1]:o[1].replace('Khách sạn Nikko','Hotel Nikko').replace('Khách sạn Sheraton','Sheraton Hotel').replace('Khách sạn Mercure','Mercure Hotel').replace('Khách sạn Pullman','Pullman Hotel').replace('Bệnh viện Vinmec','Vinmec Hospital').replace('Siêu thị GO!','GO!'))}</b><small>${esc(o[vi?2:3])}</small><span class="dalb">${y?`<strong>${esc(y==='Trong khu'?LT[3]:cach(y))}</strong>`:''}<em>${LT[2]}</em></span></span></a>`}).join('')}</div>`:'';
   const gt=(vi&&d.mo?`<p class="dam0">${esc(d.mo)}</p>`:'')+(tt.length?`<dl class="daq">${tt.map(([k,v])=>`<div><dt>${esc(n(DAQ,k))}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:'');
   const vp=[...(d.vp||[]).map(x=>['',x,null]),...d.gan].filter(g=>DAV[g[1]]).filter((g,i,L)=>L.findIndex(q=>DAV[q[1]][0]===DAV[g[1]][0])===i).slice(0,5),A=(u,x)=>`<a href="${u}" target="_blank" rel="noopener">${esc(x)}</a>`;
-  const vpH=vp.length?`<div class="daa dav">${vp.map(([,x,y])=>`<figure><img src="img/dd-${DAV[x][0]}.jpg" alt="${esc(vi?x:DAP[x]||x)}" loading="lazy"><figcaption>${esc(vi?x:DAP[x]||x)}${y?` <b>${esc(cach(y))}</b>`:''}</figcaption></figure>`).join('')}</div>`:'',cr=[...new Set([...vp.map(g=>g[1]),...d.lon.map(x=>DAL[x[0]][5]).filter(Boolean)])],vpC=cr.length?`<small class="dac">${vi?'Ảnh địa danh':'Landmark photos'}: ${cr.map(x=>{const v=DAV[x];return A('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(v[3]),v[1])+' ('+(DAVL[v[2]]?A('https://creativecommons.org/licenses/'+DAVL[v[2]]+'/',v[2]):v[2])+')'}).join(', ')}, Wikimedia Commons.</small>`:'';
+  const vpH=vp.length?`<div class="daa dav vuot">${vp.map(([,x,y])=>`<figure><img src="img/dd-${DAV[x][0]}.jpg" alt="${esc(vi?x:DAP[x]||x)}" loading="lazy"><figcaption>${esc(vi?x:DAP[x]||x)}${y?` <b>${esc(cach(y))}</b>`:''}</figcaption></figure>`).join('')}</div>`:'',cr=[...new Set([...vp.map(g=>g[1]),...d.lon.map(x=>DAL[x[0]][5]).filter(Boolean)])],vpC=cr.length?`<small class="dac">${vi?'Ảnh địa danh':'Landmark photos'}: ${cr.map(x=>{const v=DAV[x];return A('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(v[3]),v[1])+' ('+(DAVL[v[2]]?A('https://creativecommons.org/licenses/'+DAVL[v[2]]+'/',v[2]):v[2])+')'}).join(', ')}, Wikimedia Commons.</small>`:'';
   const nh=[...new Set(d.gan.map(g=>g[0]))].sort((a,b)=>'ms yt hoc vc dc kcn'.split(' ').indexOf(a)-'ms yt hoc vc dc kcn'.split(' ').indexOf(b));
   return (co?`<details${o1?' open':''}>${sum(t[0])}${anh}${lon}${d.ct.length?`<h4 class="dalh">${LT[1]}</h4>`:''}${gt}<ul class="dat">${d.ct.map(([k,m])=>`<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${DAI[k]||''}"/></svg><span>${esc(n(DATN,k))}${vi&&m?`<small>${esc(m)}</small>`:''}</span></li>`).join('')}</ul></details>`:'')
-+`<details${o2||(o1&&!co)?' open':''}>${sum(t[1])}${co?'':anh+gt}<p class="dad">${esc(d.dc)}</p>${an(d.hv||[])}${vpH}
-<div class="dak">${nh.map(c=>`<section><h4>${esc(n(DAG,c))}</h4><ul>${d.gan.filter(g=>g[0]===c).map(([,x,y])=>`<li><span>${esc(vi?x:DAP[x]||x)}</span><b>${esc(cach(y))}</b></li>`).join('')}</ul></section>`).join('')}</div>
++`<details class="gon"${o2||(o1&&!co)?' open':''}>${sum(t[1])}${co?'':anh+gt}<p class="dad">${esc(d.dc)}</p>${an(d.hv||[])}${vpH}
+<div class="dak">${nh.map(c=>`<section><h4>${esc(n(DAG,c))}</h4><ul>${d.gan.filter(g=>g[0]===c).map(([,x,y],i)=>`<li${i?' data-an':''}><span>${esc(vi?x:DAP[x]||x)}</span><b>${esc(cach(y))}</b></li>`).join('')}</ul></section>`).join('')}</div>${d.gan.length>nh.length?`<button type="button" class="dax" data-c="${DAX[L][1]}">${DAX[L][0](d.gan.length)}</button>`:''}
 <iframe class="dabd" loading="lazy" title="${esc(t[2]+' '+pname(p))}" src="https://www.google.com/maps?q=${encodeURIComponent(DAB[p]||pname(p)+' Hải Phòng')}&z=15&hl=${lang==='zh'?'zh-CN':lang}&output=embed"></iframe>
 <a class="dam" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DAB[p]||pname(p)+' Hải Phòng')}">${t[2]}</a><small>${t[4]}</small>${vpC}</details>`}
 function fillDa(el,p){if(!el)return;const ct=el.id==='dda',h=p?daH(p,ct||dGuest,ct):'';el.hidden=!h;const k=p+'|'+lang+'|'+(h?1:0);if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=h}
@@ -1447,6 +1449,106 @@ summary.dah::after{content:"";position:absolute;right:22px;top:50%;width:11px;he
 .da small{display:block;color:#666;font-size:calc(12.5px*var(--s,1))}
 #dda{margin:24px 0}
 @media(min-width:900px){#duan .daa{grid-template-columns:repeat(4,1fr)}#duan .daa figure:first-child:nth-last-child(5){grid-column:span 2;grid-row:span 2}#duan .daa figure:first-child:nth-last-child(5) img{height:100%;aspect-ratio:auto}#duan .daa figure:first-child:nth-last-child(3){grid-column:span 2}#duan .daa figure:first-child:nth-last-child(1){grid-column:span 2}#duan .dam0{max-width:760px}#duan .daq{max-width:760px}#duan .dat{grid-template-columns:repeat(3,1fr)}#duan .dak{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}#duan .dam{max-width:320px}}
+</style>
+<style id="moi">
+/* ===== GIAO DIỆN MỚI (28/12/2026): một hệ màu, cỡ chữ, khoảng cách cho cả trang =====
+   Màu: xanh đậm #0b2a4f (chữ, viền, nút chính), vàng #a87708 (giá, điểm nhấn). Bo góc 8px. Khoảng cách theo bậc 4: 8 12 16 24 32 */
+:root:root{--pg:#fff;--ink:#0b2a4f;--mute:#56657a;--line:#dfe4ec;--acc:#a87708;--navy:#0b2a4f;--black:#0b2a4f;--soft:#f4f6f9;--r:8px;--s:1.06}
+html body{color:var(--ink)}
+/* Đầu trang */
+html body .mast{border-bottom:1px solid var(--line)!important}
+html body .kn{border-bottom:1px solid var(--line);background:#fff}html body .kn a{color:var(--ink);min-height:48px}html body .kn a[aria-current]{background:#fff;color:var(--ink);box-shadow:inset 0 -3px var(--acc)}
+html body .langs .chip{border:1px solid transparent!important;background:none!important;border-radius:var(--r)!important;opacity:.6}html body .langs .chip[aria-pressed=true]{border-color:var(--ink)!important;opacity:1}
+html body .intro{border-bottom:0!important}html body .intro .wrap{padding-top:24px!important;padding-bottom:16px!important;row-gap:16px!important}
+html body h1{color:var(--ink)!important;text-wrap:balance}
+html body .intro p{color:var(--mute);margin:8px 0}
+html body .stats{border:0!important;background:var(--soft)!important;border-radius:var(--r)!important;grid-template-columns:repeat(5,1fr)!important;padding:12px 4px!important}
+html body .stats div{grid-column:auto!important;border:0!important;padding:0 4px!important;text-align:center}
+html body .stats b{font-size:24px!important;color:var(--ink)!important;letter-spacing:-.01em}html body .stats div:nth-child(2) b{color:var(--acc)!important}html body .stats span{font-size:12px!important;line-height:1.3;color:var(--mute)!important}
+/* Bộ lọc */
+html body .bar{border:0!important;border-bottom:1px solid var(--line)!important}
+html body .f select,html body .f input{border:1px solid #c3ccd8!important;border-radius:var(--r)!important;color:var(--ink)!important}
+html body #nhseg{border:0!important;background:var(--soft)!important;border-radius:var(--r)!important;padding:4px;overflow:hidden}
+html body #nhseg button{border:0!important;border-radius:6px!important;background:none!important;color:var(--mute)!important}html body #nhseg button[aria-pressed=true]{background:#fff!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(11,42,79,.18)}
+html body #qf button,html body .bar .chip{border:1px solid #c3ccd8!important;border-radius:999px!important;color:var(--ink)!important;background:#fff!important}
+html body #qf button[aria-pressed=true],html body .bar .chip[aria-pressed=true]{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
+html body .row#tw .chip::before{content:none!important}
+html body .mbtn{border-radius:var(--r)!important;background:#fff!important;border:1px solid var(--ink)!important;color:var(--ink)!important}
+html body .count{border:0;color:var(--mute)}
+/* Thẻ căn hộ */
+html body #grid .card.card{border:0!important;border-radius:0!important;overflow:visible;margin-bottom:0}
+html body #grid .car{border-radius:var(--r)!important}
+html body #grid .car .nav{border-radius:50%!important;width:36px;height:36px;background:rgba(255,255,255,.92)!important;color:var(--ink)!important}
+html body #grid .car .cnt{border-radius:999px;background:rgba(11,42,79,.78)!important;font-variant-numeric:tabular-nums}
+html body #grid .car .dots{display:none!important}
+html body #grid .bdg span{border-radius:999px!important}html body #grid .bdg .nw{background:var(--ink)!important}
+html body #grid .cmpk{border:0;border-radius:999px;color:var(--ink);font-size:13px!important;padding:0 12px}html body #grid .cmpk[aria-pressed=true]{background:var(--acc);color:#fff}
+html body #grid .noimg{color:var(--mute)}
+html body #grid .card .pj{color:var(--mute)!important;font-weight:600}
+html body .st{padding:4px 10px;border-radius:999px;font-weight:700!important;line-height:1.3;background:#f1f3f6}html body .st::before{display:none!important}
+html body .st.ok.ok{background:#e4f3ea;color:#17663a!important}html body .st.soon.soon{background:#fdf0d5;color:#7a5200!important}html body .st.full.full{background:#fbe6e4;color:#a01f18!important}
+html body #grid .card .price{color:var(--mute);line-height:1.2}html body #grid .card .price b{font-size:32px!important;letter-spacing:-.02em;color:var(--acc)!important}html body #grid .card .price .na{font-size:20px;font-weight:700;color:var(--ink)}
+html body #grid .card .code{font-size:19px!important;font-weight:700;line-height:1.3;letter-spacing:0}
+html body #grid#grid .card .spec{display:flex!important;flex-wrap:wrap;gap:0;margin:0;border:0!important;padding:0!important;align-content:flex-start}
+html body #grid .card .spec div{display:flex;gap:5px;align-items:baseline;border:0!important;padding:0!important;font-size:15px}
+html body #grid .card .spec div:has(.na){display:none}
+html body #grid .card .spec dt{display:none}html body #grid .card .spec div:last-child dt{display:inline;font-size:15px!important;color:var(--mute)}
+html body #grid .card .spec dd{font-size:15px!important;font-weight:600;color:var(--ink);margin:0}
+html body #grid .tg{border-radius:var(--r)!important;overflow:hidden}
+html body .btn,html body .more,html body #grid .act .rented{border-radius:var(--r)!important}
+html body #grid#grid .act .want{order:-1;background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important;font-size:17px!important;min-height:52px!important}
+html body #grid#grid .act .more{border-color:#c3ccd8!important;color:var(--ink)!important}
+html body #grid#grid .act .btn.solid.share{background:#fff!important;color:var(--ink)!important;border:1px solid var(--ink)!important}
+html body:not(.guest) #grid#grid .act .more{order:3;border-color:transparent!important;text-decoration:underline;text-underline-offset:4px;min-height:40px!important}
+html body #grid .gcstat span{background:var(--soft);border:0;border-radius:var(--r);color:var(--mute)}
+@media(max-width:699px){html body #grid{gap:40px!important}html body #grid .card>.inner{padding:14px 0 0!important;gap:0!important}
+html body #grid .inner>*{margin:0}html body #grid .inner>.price{order:1;margin-top:10px}html body #grid .inner>.code{order:2;margin-top:6px}html body #grid .inner>.why{order:2;margin-top:8px}html body #grid#grid .inner>.spec{order:3;margin-top:8px}html body #grid .inner>.tg{order:0;margin-top:10px}html body #grid .inner>.gcstat{order:4;margin-top:14px}html body #grid#grid .inner>.act{order:5;margin-top:16px}}
+@media(min-width:700px){html body:not(.lay-list):not(.lay-photo):not(.lay-group):not(.lay-compact) #grid .inner>.tg{grid-row:3!important}html body:not(.lay-list):not(.lay-photo):not(.lay-group):not(.lay-compact) #grid .inner>.price{grid-row:4!important}html body:not(.lay-list):not(.lay-photo):not(.lay-group):not(.lay-compact) #grid .inner>.code{grid-row:5!important}
+html body:not(.lay-list):not(.lay-photo):not(.lay-group):not(.lay-compact) #grid#grid .inner>.spec{margin:8px 0 0!important;align-self:start}}
+/* Tiện ích sống · Vị trí kết nối */
+html body .dah{background:var(--navy);border-radius:var(--r);padding:14px 16px}html body .dah p{color:#e9bd7c}html body .dah h3{font-size:22px}
+html body .da details+details{margin-top:16px}
+html body .daa figure{border-radius:var(--r)}html body .daa figcaption{font-size:14px}
+html body .daa:not(.dav) figcaption{left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(11,42,79,.85))}
+html body .dalh{font-size:18px;margin:24px 0 12px}
+.vuot{display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-16px;padding-right:16px}.vuot::-webkit-scrollbar{display:none}
+.vuot>*{flex:none!important;scroll-snap-align:start}
+html body .da .dal.vuot a{width:min(66vw,250px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r)}
+html body .da .dal.vuot i,html body .da .dal.vuot img{width:100%;height:104px;flex:none}html body .da .dal.vuot i{background:var(--soft)}html body .da .dal.vuot i svg{width:40px;height:40px;stroke:var(--acc)}
+html body .da .dalt{flex:1;padding:12px 14px 14px;gap:4px}html body .da .dalt b{font-size:16px;order:1}html body .da .dalt small{font-size:14px;order:2;color:var(--mute)}
+html body .da .dalb{order:3;padding-top:10px;justify-content:space-between;width:100%}html body .da .dalb strong{font-size:20px;color:var(--acc);letter-spacing:-.01em}html body .da .dalb em{font-size:14px;color:var(--ink)}
+html body .da .dav.vuot{margin-top:12px}html body .da .dav.vuot figure{width:min(48vw,190px);background:none}html body .da .dav.vuot figure img{aspect-ratio:4/3!important;height:auto!important;border-radius:var(--r)}
+html body .da .dav.vuot figcaption{background:none;color:var(--ink);padding:8px 0 0;line-height:1.35}html body .da .dav.vuot figcaption b{display:block;color:var(--acc)}
+html body .dam0{font-size:16px;line-height:1.6}html body .daq{border-top:1px solid var(--line)}html body .daq div,html body .dat li,html body .dak li{border-color:var(--line)}html body .daq dt,html body .dat li small{color:var(--mute)}
+html body .dat svg{stroke:var(--acc)}
+html body .dak h4{color:var(--mute);font-size:14px;margin-top:20px}
+html body .da .gon .dak li[data-an]{display:none}
+html body .da .gon .dak h4{margin:0;padding:0}html body .da .gon .dak{display:grid;grid-template-columns:1fr;gap:0}html body .da .gon .dak section{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:baseline;border-bottom:1px solid var(--line)}
+html body .da .gon .dak h4{font-weight:500;line-height:1.3}html body .da .gon .dak li{border:0;padding:12px 0}
+.dax{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:14px 0 0;border:1px solid var(--ink);border-radius:var(--r);background:#fff;color:var(--ink);font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+html body .dabd,html body .dam{border-color:var(--line);border-radius:var(--r)}html body .dam{color:var(--ink);background:var(--soft);border:0}
+@media(min-width:900px){html body #duan .dal.vuot{display:flex!important}html body #duan .dal.vuot a{width:270px}html body #duan .dal.vuot i,html body #duan .dal.vuot img{height:130px}html body #duan .dav.vuot figure{width:230px}html body #duan .gon .dak{grid-template-columns:1fr 1fr;gap:0 32px}html body #duan .dax{max-width:320px}
+html body .stats b{font-size:28px!important}html body .stats span{font-size:13px!important}}
+/* Trang chi tiết căn */
+html body #dbox .dtop button{border:0!important;border-radius:var(--r)!important}html body .dcode{color:var(--ink)!important;font-size:26px!important}html body .dprice b{font-size:34px!important;color:var(--acc)!important;letter-spacing:-.02em}
+html body .dspec{border-radius:var(--r)!important;border-color:var(--line)!important}html body .dtags span{border-radius:999px!important;background:var(--soft)!important;color:var(--ink)}
+html body .foot{border-top:1px solid var(--line)!important}
+html body #ui-lang#ui-lang .chip[aria-pressed=true]{background:#fff!important;border-color:var(--ink)!important}
+html body #grid#grid .car .cnt{border-radius:999px!important;padding:5px 11px}
+html body .intro .stats div:first-child b.stats,html body .intro .stats div:first-child b{color:var(--ink)!important}
+html body .brand,html body .f label,html body .da,html body .dspec dd{color:var(--ink)!important}
+html body #grid#grid .card .spec{overflow:hidden;row-gap:2px}
+html body #grid#grid .card .spec div{margin-left:-17px;margin-right:16px;padding-left:17px!important;position:relative}
+html body #grid#grid .card .spec div::before{content:"";position:absolute;left:8px;top:5px;width:1px;height:13px;background:#c3ccd8}
+html body.guest #grid#grid .act .more,html body #grid#grid .card.full .act .more{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important;min-height:50px!important;text-decoration:none}
+html body #grid#grid .card.full .act .more{background:#fff!important;border-color:#c3ccd8!important;color:var(--ink)!important}
+html body #grid .tg,html body .tg{border-color:#c3ccd8!important}html body .tg button[aria-pressed=true]{background:var(--ink)!important;color:#fff!important}
+html body .dax{font-weight:700;font-size:15px}
+html body .da .gon .dak section{column-gap:12px;grid-template-columns:96px minmax(0,1fr)}html body .da .gon .dak li{line-height:1.35}
+html body .da .dav.vuot{padding-bottom:8px}
+html body #dbox .dtop .dback{background:var(--ink)!important;color:#fff!important}html body .dgal .nav{border-radius:50%!important;color:var(--ink)!important}
+@media(min-width:900px){html body .stats{grid-column:7/13!important}}
+@media(min-width:900px){html body .intro .wrap>div:first-child{grid-column:1/7!important}html body #grid#grid .inner>.price{align-self:start!important}}
 </style>
 </body>
 </html>

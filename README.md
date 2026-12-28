@@ -156,6 +156,7 @@
 - Khoảng cách trong `duan.json`: số có nguồn thì giữ; chỗ thiếu tính theo đường ô tô (tọa độ Google Maps, tuyến đường OSRM/OpenStreetMap), làm tròn, là số ước tính. Riêng 203 Lạch Tray: tọa độ ước theo số nhà, sai số khoảng 0.5 km.
 - Nhóm `kcn` = khu công nghiệp, cảng. Bản đồ Google nhúng trong mục Vị trí kết nối, từ khóa bản đồ từng dự án ở `DAB` trong index.html.
 
-## Bản xem thử giao diện mới (28/12/2026)
-- `xem-thu.html` = `index.html` + `scripts/giao-dien-moi/` (moi.css, tao.py). Dùng chung dữ liệu thật, có noindex, KHÔNG gắn link từ trang chính. Tạo lại: `python3 scripts/giao-dien-moi/tao.py`.
-- CHƯA áp dụng cho trang chính, chờ anh duyệt. Duyệt xong thì đưa các thay đổi vào index.html rồi xóa xem-thu.html.
+## Giao diện mới (anh duyệt 28/12/2026)
+- Toàn bộ kiểu dáng mới nằm ở khối `<style id="moi">` cuối index.html: nền trắng, xanh đậm #0b2a4f, vàng #a87708, bo góc 8px. Sửa màu, cỡ chữ thì sửa ở đây.
+- Tiện ích lớn và ảnh địa danh là thẻ vuốt ngang (`.vuot`). Khoảng cách hiện 1 nơi gần nhất mỗi nhóm, nút `.dax` mở hết.
+- Trang khách vẫn KHÔNG có số điện thoại hay Zalo, chưa thêm nút liên hệ khi anh chưa chốt.
