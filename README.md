@@ -53,6 +53,11 @@
 - Trên thẻ căn KHÔNG hiện lịch 14 đêm, ngày kín hay danh sách căn kín (anh bỏ 22/12/2026): chỉ hiện căn hợp với giờ khách chọn.
 - Lịch chọn ngày và ô dự án KHÔNG ghi số căn (anh bỏ 22/12/2026). Bố cục: trên là "Chọn theo nhu cầu", dưới là "Các lựa chọn phù hợp".
 
+## Homestay gọn lại (28/12/2026, khách báo khó dùng, khó kiểm tra)
+- Lịch ĐÓNG sẵn, bấm Check-in / Check-out mới mở; có nút Tối nay, Ngày mai, Thứ 7. Có hàng lọc Tất cả / Còn trống / Hỏi lại lịch / Đã cho thuê kèm số căn; căn chắc chắn trống lên trước căn "Hỏi lại lịch".
+- Hiện 12 căn một lần, nút "Xem thêm". Vẫn đủ hết các căn. Kéo xuống có thanh nhỏ ghi ngày giờ và nút Đổi ngày.
+- Thẻ chỉ để giá, loại căn, diện tích, lưu ý; phần tính tiền từng dòng và tiêu chuẩn khách xem ở trang chi tiết. Tiền thêm người thì vẫn ghi trên thẻ. CSS mới nằm ở khối `<style id="moi">` trong `homestay/index.html`.
+
 ## Homestay bên LX (thêm 23/12/2026)
 - Mục `lx` trong `homestay/data.json`: 32 căn mã VM-/VC-/VI- (412–443), cũng cho thuê tháng ở trang chủ, dùng chung ảnh với trang chủ. Dự án của từng căn ghi ở `duan` của căn.
 - `gia.g` = [ngày thường, thứ 6, thứ 7, lễ], nghìn đồng; `null` = bên cho thuê chưa báo giá lễ, trang tạm tính giá cuối tuần và ghi cần xác nhận. `khonggio`: không có giá theo giờ, nên khách chọn tới 6 tiếng thì không hiện. `khonglich`: bên này chỉ báo còn/hết phòng, không có lịch theo ngày.
