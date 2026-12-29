@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mat_bang as M
 from shapely.geometry import box, Polygon, Point, LineString
 from shapely.ops import unary_union
+WEB=bool(os.environ.get('WEB'))   # WEB=1: xuất mô hình đi vào xem được (scripts/xuat_web.py) thay vì chụp ảnh
 ID=sys.argv[1]; KS=float(sys.argv[2]) if len(sys.argv)>2 else 1.6; SP=int(sys.argv[3]) if len(sys.argv)>3 else 96
 OUT=sys.argv[4] if len(sys.argv)>4 else os.path.join(M.ROOT,'matbang','anh')
 o=M.T[ID]; items=M.FU[ID][0]; rd=random.Random(5)
@@ -87,12 +88,12 @@ def hop(x0,y0,x1,y1,z0,z1,mt,bo=.008,seg=2,mem=False):
     dx,dy,dz=(x1-x0)/2,(y1-y0)/2,(z1-z0)/2; vs=[(a*dx,b*dy,c*dz) for a in(-1,1) for b in(-1,1) for c in(-1,1)]
     fs=[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]
     me=bpy.data.meshes.new('h'); me.from_pydata(vs,[],fs); me.update(); ob=obj(me,'h',mt,True); ob.location=((x0+x1)/2,(y0+y1)/2,(z0+z1)/2)
-    b=ob.modifiers.new('b','BEVEL'); b.width=min(bo,dx*.95,dy*.95,dz*.95); b.segments=seg; b.limit_method='NONE'
+    b=ob.modifiers.new('b','BEVEL'); b.width=min(bo,dx*.95,dy*.95,dz*.95); b.segments=min(seg,2 if mem or bo>=.03 else 1) if WEB else seg; b.limit_method='NONE'
     if not mem: ob.modifiers.new('w','WEIGHTED_NORMAL')
     return ob
 def goi(x0,y0,x1,y1,z,mt,xoay=0,day=.15):
     """Gối phồng giữa, mỏng ở mép."""
-    w,h=(x1-x0)/2,(y1-y0)/2; n=16; vs=[];fs=[]
+    w,h=(x1-x0)/2,(y1-y0)/2; n=8 if WEB else 16; vs=[];fs=[]
     for sg in (1,-1):
         for i in range(n+1):
             for j in range(n+1):
@@ -107,11 +108,12 @@ def goi(x0,y0,x1,y1,z,mt,xoay=0,day=.15):
 def chan(x0,y0,x1,y1,z,mt,seed=0,phong=.05):
     """Chăn có nếp nhăn, rủ xuống hai bên."""
     from mathutils import noise,Vector
-    w,h=x1-x0,y1-y0; n=70; vs=[];fs=[]
+    w,h=x1-x0,y1-y0; n=22 if WEB else 70; vs=[];fs=[]
     for i in range(n+1):
         for j in range(n+1):
             u,v=i/n,j/n; X=x0+u*w; Y=y0+v*h; e=min(u*w,(1-u)*w,v*h,(1-v)*h)
             z_=z+phong+.034*noise.noise(Vector((X*2.6+seed,Y*3.4,seed)))+.016*noise.noise(Vector((X*8+seed,Y*5,seed*2)))+.006*noise.noise(Vector((X*19+seed,Y*13,seed*3)))
+            if WEB: z_=max(z_,z+.032)
             if e<.07: z_-=.22*(1-e/.07)**2
             vs.append((X,Y,z_))
     for i in range(n):
@@ -119,6 +121,7 @@ def chan(x0,y0,x1,y1,z,mt,seed=0,phong=.05):
     me=bpy.data.meshes.new('c'); me.from_pydata(vs,[],fs); me.update(); return obj(me,'c',mt,True)
 def tru(x,y,z0,z1,r,mt,r2=None,rx=None,ry=None,seg=48,bo=.006):
     r2=r if r2 is None else r2; vs=[];fs=[]
+    if WEB: seg=min(seg,28 if r*(rx or 1)>.08 else 14); bo=0 if r*(rx or 1)<.06 else bo
     for z,rr in ((z0,r),(z1,r2)):
         for i in range(seg): a=2*math.pi*i/seg; vs.append((rr*math.cos(a)*(rx or 1),rr*math.sin(a)*(ry or 1),z))
     fs=[tuple(range(seg))[::-1],tuple(range(seg,2*seg))]+[(i,(i+1)%seg,seg+(i+1)%seg,seg+i) for i in range(seg)]
@@ -129,10 +132,10 @@ def tru(x,y,z0,z1,r,mt,r2=None,rx=None,ry=None,seg=48,bo=.006):
 def cay(x,y,R,z=0,pot=True,cao=.35):
     if pot: tru(x,y,z,z+cao*.75,R*.36,'chau',R*.45); tru(x,y,z+cao*.7,z+cao*.76,R*.4,'dat')
     zz=z+(cao*.75 if pot else 0)
-    for mt,n in (('la',22),('la2',14)):
+    for mt,n in ((('la',12),('la2',8)) if WEB else (('la',22),('la2',14))):
         vs=[];fs=[]
         for i in range(n):
-            a=rd.uniform(0,6.28); l=R*rd.uniform(.65,1.1); el=rd.uniform(.25,1.2); wd=l*rd.uniform(.15,.22); b=len(vs); K=6
+            a=rd.uniform(0,6.28); l=R*rd.uniform(.65,1.1); el=rd.uniform(.25,1.2); wd=l*rd.uniform(.15,.22); b=len(vs); K=4 if WEB else 6
             for q in range(K+1):
                 t=q/K; rr=l*t*math.cos(el*(1-t*.6)); h=l*1.05*(math.sin(el)*t-.55*t*t*(1.2-el*.6)); wq=wd*math.sin(math.pi*min(1,t*.93+.05))**.8
                 for sg in (-1,0,1): vs.append((x+rr*math.cos(a)-sg*wq*math.sin(a),y+rr*math.sin(a)+sg*wq*math.cos(a),zz+max(h,-.02)+(.0 if sg else -.012)))
@@ -172,7 +175,12 @@ for k,a,d in items:
     if k=='wl': tuong=tuong.union(bx(a))
 cat=unary_union([g.buffer(.004,join_style=2) for g in lo+([cb] if cb else [])]) if lo else Polygon()
 tuongc=tuong.difference(cat)
-dun(tuongc,0,CAO,'tuong'); dun(tuongc,CAO,CAO+.02,'nap')
+HT=2.6 if WEB else CAO
+dun(tuongc,0,HT,'tuong')
+if WEB:
+    lt=lambda gs,z: dun(unary_union([tuong.intersection(q.buffer(.004,join_style=2)) for q in gs]) if gs else Polygon(),z,HT,'tuong')
+    lt([bx(a) for k,a,d in items if k in('wi','gl')]+cheo,CAO); lt([bx(a) for k,a,d in items if k=='do'],2.05); lt([cb] if cb else [],2.1)
+else: dun(tuongc,CAO,CAO+.02,'nap')
 dun(khoi,-.12,-.012,'nap')
 dun(mo.union(tuong.intersection(cat)).buffer(.001),-.01,0,'san')
 for k,g in phong.items(): dun(g,-.01,.001,{'N':'san','W':'gach','G':'ban','S':'san'}[k[0]])
@@ -182,19 +190,44 @@ def ten(x,y):
         if g.contains(Point(x,y)): return k
     return 'O' if mo.contains(Point(x,y)) else None
 # ---------- cửa, cửa sổ, rèm ----------
+CANH=[]; MOLUA=[]   # cánh cửa mở, khoảng đi qua cửa lùa (chỉ dùng cho web)
 def vach(a,kieu):
     x0,x1=px(a[0]),px(a[2]); y0,y1=py(a[3]),py(a[1]); ngang=(x1-x0)>(y1-y0); cxm,cym=(x0+x1)/2,(y0+y1)/2
-    if kieu=='do':
+    if kieu=='do' and WEB:   # khuôn cửa và cánh mở sẵn, né đồ đạc
+        t=W+.012; k_=.035; L=(x1-x0) if ngang else (y1-y0)
+        for q in ((0,k_,0,2.05),(L-k_,L,0,2.05),(0,L,2.01,2.05)): hop(*((x0+q[0],cym-t,x0+q[1],cym+t) if ngang else (cxm-t,y0+q[0],cxm+t,y0+q[1])),q[2],q[3],'cua',.004)
+        vat=unary_union([bx(b) for j,b,_ in items if j not in('do','wi','gl','wl','wx','pl','ct','rug')]); tot=None
+        for sg in (1,-1):
+            for dau in (0,1):
+                u=(k_+.02) if dau==0 else L-k_-.02; e=W+.02
+                q=(x0+u-.02,cym+sg*e,x0+u+.02,cym+sg*(e+L-2*k_)) if ngang else (cxm+sg*e,y0+u-.02,cxm+sg*(e+L-2*k_),y0+u+.02)
+                g=box(min(q[0],q[2]),min(q[1],q[3]),max(q[0],q[2]),max(q[1],q[3])); nm=ten(g.centroid.x,g.centroid.y)
+                if nm is None or not san.buffer(.03).contains(g): continue
+                diem=g.intersection(vat).area*100+(0 if nm!='O' and nm[0]!='S' else 1)
+                if tot is None or diem<tot[0]: tot=(diem,g.bounds)
+        if tot and tot[0]<1.05: hop(*tot[1],.01,2.0,'cua',.004); CANH.append(box(*tot[1]))
+        return
+    if kieu=='gl' and WEB:   # cửa kính lùa: mở một nửa
+        L=(x1-x0) if ngang else (y1-y0); R=lambda u0,u1,lech,z0,z1,vm,bo: hop(*((x0+u0,cym+lech-.02,x0+u1,cym+lech+.02) if ngang else (cxm+lech-.02,y0+u0,cxm+lech+.02,y0+u1)),z0,z1,vm,bo)
+        for q in ((0,.04,0,CAO),(L-.04,L,0,CAO),(0,L,CAO-.05,CAO),(0,L,0,.015)): 
+            for l_ in(-.022,.022): R(*q[:2],l_,q[2],q[3],'khung',.003)
+        for l_ in (-.022,.022):
+            a0,a1=.04,L/2+.03
+            for q in ((a0,a0+.045,.02,CAO-.05),(a1-.045,a1,.02,CAO-.05),(a0,a1,.02,.08),(a0,a1,CAO-.11,CAO-.05)): R(*q[:2],l_,q[2],q[3],'khung',.003)
+        hop(*((x0+.08,cym-.004,x0+L/2,cym+.004) if ngang else (cxm-.004,y0+.08,cxm+.004,y0+L/2)),.08,CAO-.1,'kinh',.001)
+        MOLUA.append(box(x0+L/2+.03,cym-W-.1,x1-.04,cym+W+.1) if ngang else box(cxm-W-.1,y0+L/2+.03,cxm+W+.1,y1-.04))
+    elif kieu=='do':
         t=.022
         hop(*((x0,cym-t,x1,cym+t) if ngang else (cxm-t,y0,cxm+t,y1)),.005,2.05,'cua',.004); return
     duoi=.85 if kieu=='wi' else .03
     if kieu=='wi': dun(box(x0,y0,x1,y1).intersection(tuong.buffer(.01)),0,duoi,'tuong')
     e=.028
-    for z0,z1 in ((duoi,duoi+.05),(CAO-.06,CAO)): hop(*((x0,cym-e,x1,cym+e) if ngang else (cxm-e,y0,cxm+e,y1)),z0,z1,'khung',.003)
-    n=3 if (x1-x0 if ngang else y1-y0)>1.6 else 2
-    for i in range(n+1):
-        t=i/n; hop(*((x0+(x1-x0)*t-.018,cym-e,x0+(x1-x0)*t+.018,cym+e) if ngang else (cxm-e,y0+(y1-y0)*t-.018,cxm+e,y0+(y1-y0)*t+.018)),duoi,CAO,'khung',.003)
-    hop(*((x0,cym-.004,x1,cym+.004) if ngang else (cxm-.004,y0,cxm+.004,y1)),duoi,CAO-.05,'kinh',.001)
+    if not(WEB and kieu=='gl'):
+      for z0,z1 in ((duoi,duoi+.05),(CAO-.06,CAO)): hop(*((x0,cym-e,x1,cym+e) if ngang else (cxm-e,y0,cxm+e,y1)),z0,z1,'khung',.003)
+      n=3 if (x1-x0 if ngang else y1-y0)>1.6 else 2
+      for i in range(n+1):
+          t=i/n; hop(*((x0+(x1-x0)*t-.018,cym-e,x0+(x1-x0)*t+.018,cym+e) if ngang else (cxm-e,y0+(y1-y0)*t-.018,cxm+e,y0+(y1-y0)*t+.018)),duoi,CAO,'khung',.003)
+      hop(*((x0,cym-.004,x1,cym+.004) if ngang else (cxm-.004,y0,cxm+.004,y1)),duoi,CAO-.05,'kinh',.001)
     # rèm ở phía trong phòng, vén hai bên
     for sg in (1,-1):
         d=W+.1; k=ten(cxm,cym+sg*d) if ngang else ten(cxm+sg*d,cym)
@@ -340,6 +373,8 @@ for k,a,d in items:
                 nx={'u':(x0,q[1],x1,q[1]+e),'d':(x0,q[3]-e,x1,q[3]),'r':(q[0],y0,q[0]+e,y1),'l':(q[2]-e,y0,q[2],y1)}[d[0]]; hop(*nx,t,t+.008,'tu',.001)
     elif k=='ws':
         hop(x0,y0,x1,y1,.02,.85,'trang',.02,4); hop(x0+.02,y0+.02,x1-.02,y1-.02,.85,.862,'su',.01); xx,yy=(x0+x1)/2,(y0+y1)/2; tru(xx,yy,.862,.87,min(w,h)*.33,'khung'); tru(xx,yy,.87,.874,min(w,h)*.28,'kinh',bo=0)
+if WEB:
+    import xuat_web; xuat_web.xuat(globals()); sys.exit()
 # ---------- ánh sáng, máy ảnh ----------
 wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; wd.node_tree.nodes['Background'].inputs[0].default_value=(.86,.92,1,1); wd.node_tree.nodes['Background'].inputs[1].default_value=.85
 su=bpy.data.lights.new('s','SUN'); su.energy=3.6; su.angle=math.radians(9); su.color=(1,.94,.85); so=bpy.data.objects.new('s',su); so.rotation_euler=(math.radians(17),math.radians(-19),0); CO.objects.link(so)

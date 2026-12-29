@@ -363,5 +363,6 @@ def main():
             bad=[(k,o['a'][k],round(ar(v)/q,1)) for k,v in rr.items() if abs(ar(v)/q/o['a'][k]-1)>.3]
             if bad: print('  tỉ lệ', id, bad)
     j = {'t': {k: {'r': [[a, b] for a, b in o['a'].items()], 'dt': o['dt'],'p':sorted(set(o['r'])|{n[0] for n in o['nhan']})} for k, o in T.items()}, 'b': BANG}
+    D3=os.path.join(ROOT,'matbang','3d'); j['k3']=sorted(f[:-4] for f in (os.listdir(D3) if os.path.isdir(D3) else []) if f.endswith('.bin'))   # loại đã có mô hình đi vào xem
     json.dump(j, open(os.path.join(ROOT, 'matbang.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 if __name__ == '__main__': main()
