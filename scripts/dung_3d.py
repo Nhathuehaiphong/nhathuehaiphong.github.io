@@ -328,6 +328,16 @@ for k,a,d in items:
         for q in ((x0-.004,y0,x0+.004,y1),(x1-.004,y0,x1+.004,y1),(x0,y0-.004,x1,y0+.004),(x0,y1-.004,x1,y1+.004)):
             c_=Point((q[0]+q[2])/2,(q[1]+q[3])/2)
             if not tuong.buffer(.1).contains(c_): hop(*q,.01,1.95,'kinh',.001); hop(q[0]-.006,q[1]-.006,q[2]+.006,q[3]+.006,1.94,1.96,'kim',.002)
+    elif k=='st':   # cầu thang: bậc gỗ sáng, nẹp tối
+        z=int(d[1:] or 0)*.25+.05
+        if d[0]=='x': hop(x0,y0,x1,y1,0,z,'sang',.006)
+        else:
+            n=max(4,round((w if d[0] in 'lr' else h)/.27)); zz=.75/n
+            for i in range(n):
+                j=i if d[0] in 'ur' else n-1-i; t=z+(i+1)*zz
+                q=(x0,y0+h*j/n,x1,y0+h*(j+1)/n) if d[0] in 'ud' else (x0+w*j/n,y0,x0+w*(j+1)/n,y1)
+                hop(*q,0,t,'sang',.004); e=.03
+                nx={'u':(x0,q[1],x1,q[1]+e),'d':(x0,q[3]-e,x1,q[3]),'r':(q[0],y0,q[0]+e,y1),'l':(q[2]-e,y0,q[2],y1)}[d[0]]; hop(*nx,t,t+.008,'tu',.001)
     elif k=='ws':
         hop(x0,y0,x1,y1,.02,.85,'trang',.02,4); hop(x0+.02,y0+.02,x1-.02,y1-.02,.85,.862,'su',.01); xx,yy=(x0+x1)/2,(y0+y1)/2; tru(xx,yy,.862,.87,min(w,h)*.33,'khung'); tru(xx,yy,.87,.874,min(w,h)*.28,'kinh',bo=0)
 # ---------- ánh sáng, máy ảnh ----------

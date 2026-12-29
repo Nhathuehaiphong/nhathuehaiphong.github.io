@@ -4,8 +4,8 @@ Viết theo mét, bám vào cạnh phòng; mat_bang.py tự đổi ra đơn vị
   Đặt giữa phòng: <món> <phòng> @ <x> <y> <rộng> <cao> [hướng|ghế]                      vd: tb M0 @ 2 1 .9 1.3 l2r2
   ct (bàn trà): ct <phòng> @ x y bán_kính · pl (cây): pl <phòng> @ x y
 Phòng: M0 M1.. = khung thông thứ mấy trong 'mo'; N1 = khung đầu của phòng N1, N1.1 = khung thứ hai.
-wl = vách mỏng · ke = mặt bếp phụ (không chậu, không bếp nấu) · wx <phòng> <từ> <đến> = cửa sổ trên tường chéo (0..1). Cửa (do), cửa sổ (wi), cửa kính lô gia (gl) tự xuyên hết bề dày tường."""
-TL = {'dj-28': 44.5, 'dj-24': 70, 'dj-01': 28.2, 'dj-31': 33.3, 'dj-23': 64, 'dj-30': 63, 'dj-20': 55, 'dj-25': 75, 'dj-06': 84, 'dj-21': 93, 'dj-08a': 105, 'gc-28': 33.5, 'gc-03': 73, 'gc-05a': 80, 'mn-1': 73.8, 'mn-2': 74, 'mn-01': 72.3, 'mn-12a': 80.2, 'mn-14': 87.1}  # m² để tính tỉ lệ khi bản vẽ không ghi (không hiện ra web)
+st <phòng> @ x y rộng cao <hướng đi lên><mức đầu, mỗi mức .25 m> (cầu thang; mức x = chiếu nghỉ, vd x2) · wl = vách mỏng · ke = mặt bếp phụ (không chậu, không bếp nấu) · wx <phòng> <từ> <đến> = cửa sổ trên tường chéo (0..1). Cửa (do), cửa sổ (wi), cửa kính lô gia (gl) tự xuyên hết bề dày tường."""
+TL = {'dj-28': 44.5, 'dj-24': 70, 'dj-01': 28.2, 'dj-31': 33.3, 'dj-23': 64, 'dj-30': 63, 'dj-20': 55, 'dj-25': 75, 'dj-06': 84, 'dj-21': 93, 'dj-08a': 105, 'dj-dl01-t1': 69, 'dj-dl01-t2': 65, 'gc-28': 33.5, 'gc-03': 73, 'gc-05a': 80, 'mn-1': 73.8, 'mn-2': 74, 'mn-01': 72.3, 'mn-12a': 80.2, 'mn-14': 87.1}  # m² để tính tỉ lệ khi bản vẽ không ghi (không hiện ra web)
 SO = 'pl G1 @ .35 .35;'
 DO = {
 'st-b4 st-b5': """ws G2 l 1.2 .6 .6;do G2 d .35 .8;gl G1 d .3 2.2;pl G1 @ .3 .4;pl G1 @ .7 .4;pl G1 @ 2.4 .4;
@@ -107,6 +107,14 @@ do W2 u .68 .7;bs W2 l .05 1 .6;wc W2 l 1.5 .4 .68;sh W2.1 d 0 1.18 .93;do NP l 
 bed N1 d 3.05 1.6 2.1;wd N1 l 2.2 2.15 .58;do N1 d .75 .8;wi N1 r 2.5 1.8;wx N1 .15 .85;cab N1 l 1 1.1 .4;do W1 r .75 .75;sh W1 @ .03 .3 .82 1.25 u;wc W1 d 1.1 .45 .7;bs W1 d 1.75 .85 .55;
 bed N2 d 1.5 1.8 2.05;wd N2 l 1.25 2.1 .58;do N2 l .1 .8;tv N2 u 1.4 2 .28;wi N2 r .6 2.1;bed N3 d 1.5 1.75 2.05;wd N3 l 1.4 1.45 .58;cab N3 l .05 1.3 .5;tv N3 u 1.4 1.8 .25;do N3.1 u .12 .82;do N3 r 2.02 .75;
 do W2 r .1 .72;sh W2 l 0 1.5 1.1;wc W2 d 1.35 .45 .68;bs W2 d 2.1 .95 .55;pl G1 @ .45 .4;pl G1 @ .45 .8;pl G1 @ .45 3.3""",
+'dj-dl01-t1': """tb M0 @ 1.15 1.7 1 1.6 lr2;sofa M0 d 3.2 2.1 .85;rug M0 @ 2.75 1.4 2.9 2.4;ct M0 @ 4.25 2.55 .42;tv M0 u 3.1 1.8 .35;wi M0 r .4 3.6;pl M0 @ 6.1 .45;cab M0 d .7 1.6 .35;
+kit M1 u .05 2.3 .6;ke M1 l .65 1.5 .6;cab M1 l 2.2 .7 .65;ke M1 r .65 2.2 .6;st M3 @ 1.45 1.4 .9 1.45 d0;st M3 @ .05 2.88 2.3 1.05 x3;st M3 @ .05 1.4 .9 1.45 u3;wl M3 @ .97 1.4 .05 1.45;wl M3 @ 1.4 1.7 .05 1.15;
+do N3 d .08 .85;bed N3 u 1.05 1.6 2.05;wd N3 l .05 2.1 .6;tv N3 d 1.2 1.6 .35;gl N3 r .8 2.2;ws G1 u .1 .6 .6;pl G1 @ .5 2.6;pl G1 @ .5 3.1;
+do W1 d .95 .8;sh W1.1 u 0 1.2 .9;wc W1 r .3 .4 .68;bs W1 l .5 1.1 .5""",
+'dj-dl01-t2': """do N1.1 d .25 .85;bed N1 u 1.5 1.8 2.1;wd N1 l .05 2 .6;cab N1 d .8 2.6 .45;wi N1 r .4 2.6;do W1 d 1.52 .75;sh W1 l 0 1.2 1.1;bs W1 u 1.25 1 .55;wc W1 d .4 .4 .68;
+do W2 d .9 .8;sh W2.1 u 0 1.18 .9;wc W2 r .3 .4 .68;bs W2 l .5 1.1 .5;do N2 l .12 .85;bed N2 l 1.4 1.6 2;wd N2 d .1 2.7 .6;cab N2 u 1.05 1.5 .5;wi N2 r .5 3;
+wl M1 @ 0 .02 .05 3.2;wl M1 @ 0 .02 1 .05;wl M1 @ 2.2 .02 1 .05;sofa M1 l .55 2 .85;rug M1 @ .5 .5 2 2.1;ct M1 @ 1.7 1.55 .35;tv M1 r .6 1.8 .35;cab M1 d .5 2 .4;
+st M2 @ .05 .1 .9 1.5 u1;st M2 @ .05 1.65 2.28 1.1 x1;st M2 @ 1.42 .1 .9 1.5 u0;wl M2 @ .97 .1 .05 1.5;wl M2 @ 1.37 .1 .05 1.5""",
 'gc-28': """cab M0 r .72 .7 .55;kit M0 r 1.45 1.7 .6;sofa M1 l .35 1.6 .8;rug M1 @ .6 .3 1.4 1.7;ct M1 @ 1.35 1.15 .3;tb M1 @ 3.2 .95 .72 .7 ud1;gl N1 u .15 3;bed N1 l .65 1.8 2.05;wd N1 r 0 1.45 .58;tv N1 r 1.5 1.5 .45;gl N1 d .9 2.4;
 do W2 r 1.1 .75;sh W2 u 0 1 1.05;wc W2 u 1.3 .4 .65;bs W2 l 1.1 .85 .55;ws G1 l .2 .6 .6;pl G1 @ 3.1 .5""",
 'gc-03': """kit M3 d .65 1.65 .6;ke M0 l 1.85 2.05 .6;cab M3 d 2.33 .88 .62;tb M0 @ 2.85 1.05 .85 1.35 lr2;cab M0 u .05 1.15 .35;sofa M1 d .1 2.2 .85;rug M1 @ .1 .6 2.2 1.5;ct M1 @ 1.15 1.3 .32;tv M1 u .1 2.4 .3;gl M1 r .3 2.4;
