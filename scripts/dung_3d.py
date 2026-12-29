@@ -93,7 +93,7 @@ def hop(x0,y0,x1,y1,z0,z1,mt,bo=.008,seg=2,mem=False):
     return ob
 def goi(x0,y0,x1,y1,z,mt,xoay=0,day=.15):
     """Gối phồng giữa, mỏng ở mép."""
-    w,h=(x1-x0)/2,(y1-y0)/2; n=8 if WEB else 16; vs=[];fs=[]
+    w,h=(x1-x0)/2,(y1-y0)/2; n=12 if WEB else 16; vs=[];fs=[]
     for sg in (1,-1):
         for i in range(n+1):
             for j in range(n+1):
@@ -219,6 +219,7 @@ def vach(a,kieu):
                 u=(k_+.02) if dau==0 else L-k_-.02; e=W+.02
                 q=(x0+u-.02,cym+sg*e,x0+u+.02,cym+sg*(e+L-2*k_)) if ngang else (cxm+sg*e,y0+u-.02,cxm+sg*(e+L-2*k_),y0+u+.02)
                 g=box(min(q[0],q[2]),min(q[1],q[3]),max(q[0],q[2]),max(q[1],q[3])); nm=ten(g.centroid.x,g.centroid.y)
+                if nm and nm[0]=='W': tot=None; break   # WC chật: chỉ dựng khuôn cửa
                 if nm is None or not san.buffer(.03).contains(g): continue
                 diem=g.intersection(vat).area*100+(0 if nm!='O' and nm[0]!='S' else 1)
                 if tot is None or diem<tot[0]: tot=(diem,g.bounds)
@@ -290,12 +291,15 @@ def canh_tuong(x0,y0,x1,y1):
             if tuong.contains(p) or not khoi.contains(p): r.append((d,sg)); break
         else: r.append((9,sg))
     sg=min(r)[1]; return ('u' if sg>0 else 'd') if ng else ('r' if sg>0 else 'l')
+if WEB:
+    import do_web; do_web.vat_lieu(V,mat); VAT0=unary_union([bx(b) for j,b,_ in items if j in('wd','cab','tv','sofa','tb','kit','bs','wc')]+[bx(b).buffer(.35) for j,b,_ in items if j=='do']+CANH)
 gh=M.tab_dau_giuong(o,items)
 def den(x,y,z): DENNGU.append((x,y,z)); tru(x,y,z,z+.03,.05,'kim'); tru(x,y,z+.03,z+.2,.008,'kim',seg=12,bo=0); tru(x,y,z+.18,z+.36,.1,'denlen',.075)
 for a in gh:
     x0,x1=px(a[0]),px(a[2]); y0,y1=py(a[3]),py(a[1]); hop(x0,y0,x1,y1,.04,.46,'sang',.01); den((x0+x1)/2,(y0+y1)/2,.46)
 for k,a,d in items:
     if k in('do','wi','gl','wl','wx'): continue
+    if WEB and do_web.ve(globals(),k,a,d): continue
     if k=='pl':
         g=ten(px(a[0]),py(a[1])); cay(px(a[0]),py(a[1]),.27,0,True,.32 if g and g[0]=='G' else .45); continue
     if k=='ct':

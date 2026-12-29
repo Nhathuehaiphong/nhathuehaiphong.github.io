@@ -74,7 +74,7 @@ def xuat(g):
             elif n not in('tuong','tuongw'): bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.normal.z<.5],context='FACES')
             else: bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.normal.z<-.5 and f.calc_center_median().z<.01],context='FACES')
             bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=.0005)
-        elif n not in('la','la2','kinh'):
+        elif n not in('la','la2','kinh','kho'):
             for _ in range(4):   # chia nhỏ mặt lớn để bóng đổ mềm trên tủ, giường
                 e=[x for x in bm.edges if x.calc_length()>.38]
                 if not e: break
@@ -170,13 +170,48 @@ def xuat(g):
             e={'n':n,'v':len(u),'p':them(u[:,:3].astype('<i2').tobytes()),'k':them(u[:,3:6].astype('i1').tobytes()),'u':them(u[:,6:8].astype('<u2').tobytes())}
         else:
             no=np.empty(nv*3,np.float32); me.vertices.foreach_get('normal',no); ix=tr
+            if n in('tranh','manhinh'):
+                uv=np.empty(len(me.loops)*2,np.float32); me.uv_layers[0].data.foreach_get('uv',uv); co=co[tr]; no=no.reshape(-1,3)[tr].ravel(); nv=len(co); ix=np.arange(nv)
+                for b in('ngay','toi'): mau[n,b]=mau[n,b][tr]
             e={'n':n,'v':nv,'p':them(np.round(co*P).astype('<i2').tobytes()),'k':them(np.round(no.reshape(-1,3)*127).astype('i1').tobytes())}
+            if n in('tranh','manhinh'): e['x']=them((uv*65535).round().astype('<u2').tobytes())
             if n!='kinh':
                 for b in('ngay','toi'): e['a' if b=='ngay' else 't']=them((np.clip(mau[n,b]/4,0,1)**(1/2.2)*255).round().astype('u1').tobytes())
         e['c']=len(ix); e['w']=4 if e['v']>65535 else 2; e['i']=them(ix.astype('<u4' if e['w']==4 else '<u2').tobytes()); dau['m'].append(e)
     dau.update(di(g)); h=json.dumps(dau,ensure_ascii=False,separators=(',',':')).encode(); h+=b' '*(-len(h)%4)
     z=gzip.compress(struct.pack('<I',len(h))+h+du,9,mtime=0); open(os.path.join(OUT,ID+'.bin'),'wb').write(z)
     print('XONG',ID,'đỉnh',sum(e['v'] for e in dau['m']),'tam giác',sum(e['c'] for e in dau['m'])//3,'KB',len(z)//1024,round(time.time()-t0),'s',flush=True)
+
+def goc_rong(g,T_,X,Y,san,items,bx,tuong):
+    """Góc quay rộng kiểu ảnh nhà: nhìn thẳng theo trục, máy lùi ra sau bức tường gần. Trả tối đa 2 góc [x,y điểm trên tường gần, hướng, bề ngang, chiều sâu]."""
+    from shapely.geometry import Polygon
+    idx=np.argwhere(T_); cx,cy=X[0,idx[:,1]].mean(),Y[idx[:,0],0].mean(); i=np.argmin((X[0,idx[:,1]]-cx)**2+(Y[idx[:,0],0]-cy)**2); cx,cy=float(X[0,idx[i,1]]),float(Y[idx[i,0],0])
+    vach=g['tuong']
+    # khu mở (khách, bếp...): không đo quá phần của phòng đó
+    bx0,bx1,by0,by1=X[0,idx[:,1]].min()-.65,X[0,idx[:,1]].max()+.65,Y[idx[:,0],0].min()-.65,Y[idx[:,0],0].max()+.65
+    def tia(x,y,dx,dy):
+        l=LineString([(x,y),(x+dx*12,y+dy*12)]).intersection(vach); v=Point(x,y).distance(l) if not l.is_empty else 3; return max(.1,min(v,(bx1-x)*dx+(by1-y)*dy if dx+dy>0 else (bx0-x)*dx+(by0-y)*dy))
+    E={0:tia(cx,cy,1,0),1:tia(cx,cy,0,1),2:tia(cx,cy,-1,0),3:tia(cx,cy,0,-1)}
+    # ô chữ nhật quanh tâm phòng: đo bề ngang ở nhiều điểm để không vướng góc khuất
+    def rong(h):
+        dx,dy=[(1,0),(0,1),(-1,0),(0,-1)][h]; sau=E[(h+2)%4]; truoc=E[h]; t=np.linspace(-sau*.6,truoc*.8,7)
+        tr=sorted(tia(cx+dx*v,cy+dy*v,-dy,dx) for v in t); ph=sorted(tia(cx+dx*v,cy+dy*v,dy,-dx) for v in t); return tr[3],ph[3],sau,truoc
+    DI={'wi':3,'gl':3,'bed':3,'tv':2.4,'sofa':2.6,'kit':2.6,'tb':1.6,'bs':1.6,'sh':1.4,'wc':1.2,'wd':1,'cab':.7,'st':.8,'pl':.3,'ct':.5}; kq=[]
+    for h in range(4):
+        dx,dy=[(1,0),(0,1),(-1,0),(0,-1)][h]; tr,ph,sau,truoc=rong(h); w,s=tr+ph,sau+truoc; diem=0; che=0
+        for k,a,d in items:
+            if k not in DI or k in('ct','pl') : continue
+            b=bx(a).bounds; U=[(X_-cx)*dx+(Y_-cy)*dy+sau for X_ in b[::2] for Y_ in b[1::2]]; L_=[-(X_-cx)*dy+(Y_-cy)*dx for X_ in b[::2] for Y_ in b[1::2]]   # món đồ kê sát tường gần: tủ cao thì tránh góc này, đồ thấp thì ẩn đi
+            if min(U)<.25 and max(U)>.12 and max(L_)>-ph and min(L_)<tr and k!='tb':
+                if k in('wi','gl'): che=max(che,.32)
+                elif k in('wd','kit','ke','sh','st'): diem-=4
+                elif k=='bed': diem-=1.5
+                elif k!='tv': che=max(che,min(1.05,max(U)+.08))
+                else: che=max(che,min(.6,max(U)+.05))
+            c=bx(a).centroid; u=(c.x-cx)*dx+(c.y-cy)*dy; v=-(c.x-cx)*dy+(c.y-cy)*dx
+            if -ph-.35<v<tr+.35 and -sau-.2<u<truoc+.35: diem+=(2.4 if k=='bed' and d and {'u':1,'d':3,'l':2,'r':0}[d]==h else 0)+DI[k]*(.15+.85*max(0,min(1,(u+sau)/s)))*(1.25 if d and k in('bed','sofa') and u>0 else 1)
+        lech=(tr-ph)/2; x,y=cx-dx*sau-dy*lech,cy-dy*sau+dx*lech; kq.append((diem+.35*min(s,6)/max(w,1),[round(x,2),round(y,2),round(h*math.pi/2,4),round(w,2),round(s,2),round(che,2)]))
+    kq.sort(key=lambda z:-z[0]); return [kq[0][1]]+([kq[1][1]] if kq[1][0]>kq[0][0]*.6 else [])
 
 def di(g):
     """Vùng đi được (lưới 8 cm), điểm đứng ngắm đẹp nhất và hướng nhìn của từng phòng."""
@@ -202,7 +237,7 @@ def di(g):
     from scipy import ndimage as nd
     lb,n=nd.label(G,np.ones((3,3))); chinh=1+int(np.argmax([(lb==i+1).sum() for i in range(n)]))
     # phòng: khu mở gồm nhiều nhãn (khách, bếp, sảnh), lấy theo nhãn trong bản vẽ
-    vung=dict(phong); r=[]
+    vung=dict(phong); r=[]; tuong_=g['tuong'].difference(g['cat']) if g['cat'] is not None else g['tuong']
     khoi_v=[bx(a).bounds for k,a,d in items if k in('wd',)]
     can=thoang.difference(unary_union(g['CANH']) if g['CANH'] else Point(999,999)).difference(unary_union([box(*b) for b in khoi_v]) if khoi_v else Point(999,999))
     nh=[(k,px(x),py(y)) for k,x,y in M.T[ID]['nhan']]   # nhãn trong khu mở (khách, bếp, sảnh...)
@@ -227,7 +262,7 @@ def di(g):
             if do_:
                 an=math.atan2(ty-y,tx-x); t=round(an/math.pi*18)%36; d_=min(math.hypot(tx-x,ty-y),2.6 if k[0] in 'WB' else 4.2)*min(1,dai[[(t+z)%36 for z in range(-2,3)]].min()/.9)+.25*min(w[t],2)
             if tot is None or d_>tot[0]: tot=(float(d_),round(float(x),2),round(float(y),2),round(t*math.pi/18,3))
-        c=Point(o[1],o[2]) if o else p.representative_point(); r.append([k,tot[1],tot[2],tot[3],round(c.x,2),round(c.y,2),int(lien),round(dt,1)])
+        c=Point(o[1],o[2]) if o else p.representative_point(); r.append([k,tot[1],tot[2],tot[3],round(c.x,2),round(c.y,2),int(lien),round(dt,1),goc_rong(g,T_,X,Y,san,items,bx,tuong_)])
     bits=np.packbits(G.ravel()).tobytes().hex()
     b=san.bounds
     return {'r':r,'g':[round(x0,3),round(y0,3),q,nx,ny,bits],'b':[round(v,2) for v in b]}

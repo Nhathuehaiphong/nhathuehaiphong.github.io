@@ -189,7 +189,7 @@
 
 ## Xem căn 3D (đi vào trong)
 - Trang `xem3d.html?k=<loại>` (giống giá trị trong `matbang.json`, thêm `!` là lật gương, `a+b` là căn hai tầng). Trang chi tiết căn tự hiện nút "Đi vào xem căn 3D" khi loại mặt bằng có trong `matbang.json` → `k3`.
-- Thêm một loại: `WEB=1 python3 scripts/dung_3d.py <loại>` (khoảng 6 phút, ra `matbang/3d/<loại>.bin` và hai ảnh ánh sáng ngày, tối) → `python3 scripts/anh_bia_3d.py <loại>` → `python3 scripts/mat_bang.py`. Sửa phòng hay đồ đạc trong `mat_bang.py`, `do_dac.py` thì phải chạy lại cả ảnh mặt bằng và mô hình này.
+- Thêm một loại: `WEB=1 python3 scripts/dung_3d.py <loại>` (khoảng 10 phút, ra `matbang/3d/<loại>.bin` và hai ảnh ánh sáng ngày, tối) → `python3 scripts/anh_bia_3d.py <loại>` → `python3 scripts/mat_bang.py`. Sửa phòng hay đồ đạc trong `mat_bang.py`, `do_dac.py` thì phải chạy lại cả ảnh mặt bằng và mô hình này.
 - Sửa trang xem: sửa `scripts/xem3d.js` rồi đóng gói bằng esbuild (lệnh ở dòng đầu tệp, cần `npm i three esbuild`). Vân gỗ, đá: `scripts/van_be_mat.py`.
-- Chi tiết trang trí (trần giật cấp, LED, lam gỗ, tranh, gương, đèn thả, phụ kiện bếp, lô gia mở có lan can kính) nằm ở `scripts/trang_tri.py`, chỉ dùng cho mô hình 3D. `LAI=1` cùng `WEB=1` chỉ khử nhiễu và lưu lại ảnh ánh sáng. Đổi mô hình thì tăng số `?v=` trong `xem3d.html` và `scripts/xem3d.js`.
+- Chi tiết trang trí (trần giật cấp, LED, lam gỗ, tranh, gương, đèn thả, phụ kiện bếp, lô gia mở có lan can kính) nằm ở `scripts/trang_tri.py`; sofa, giường, ghế, cây, bàn ăn chi tiết ở `scripts/do_web.py`; cả hai chỉ dùng cho mô hình 3D. Góc quay rộng khi tự tham quan do `goc_rong` trong `scripts/xuat_web.py` chọn (máy lùi ra sau tường gần). `dj-01` còn dùng nội thất kiểu cũ, cần dựng lại. `LAI=1` cùng `WEB=1` chỉ khử nhiễu và lưu lại ảnh ánh sáng. Đổi mô hình thì tăng số `?v=` trong `xem3d.html` và `scripts/xem3d.js`.
 - Nội thất và khung cảnh ngoài cửa sổ là minh hoạ, trang luôn ghi rõ điều này.
