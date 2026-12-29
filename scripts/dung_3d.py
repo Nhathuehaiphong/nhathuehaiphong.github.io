@@ -6,7 +6,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mat_bang as M
 from shapely.geometry import box, Polygon, Point, LineString
 from shapely.ops import unary_union
-WEB=bool(os.environ.get('WEB'))   # WEB=1: xuất mô hình đi vào xem được (scripts/xuat_web.py) thay vì chụp ảnh
+TREN=bool(os.environ.get('TREN'))   # TREN=1: ảnh mặt bằng nhìn từ trên với nội thất chi tiết
+WEB=TREN or bool(os.environ.get('WEB'))   # WEB=1: xuất mô hình đi vào xem được (scripts/xuat_web.py) thay vì chụp ảnh
 ID=sys.argv[1]; KS=float(sys.argv[2]) if len(sys.argv)>2 else 1.6; SP=int(sys.argv[3]) if len(sys.argv)>3 else 96
 OUT=sys.argv[4] if len(sys.argv)>4 else os.path.join(M.ROOT,'matbang','anh')
 o=M.T[ID]; items=M.FU[ID][0]; rd=random.Random(5)
@@ -83,6 +84,7 @@ def obj(me,name,mt,smooth=False):
     return ob
 def hop(x0,y0,x1,y1,z0,z1,mt,bo=.008,seg=2,mem=False):
     """Hộp theo mét, bo cạnh; mem=True: phồng mềm như nệm, gối."""
+    if TREN and (mt=='led' or z0>=1.3 and mt not in('khung','kinh') and not(2.19<z0<2.21)): return   # nhìn từ trên: bỏ tủ treo, tranh, đèn thả che mặt bàn
     if x1<x0:x0,x1=x1,x0
     if y1<y0:y0,y1=y1,y0
     dx,dy,dz=(x1-x0)/2,(y1-y0)/2,(z1-z0)/2; vs=[(a*dx,b*dy,c*dz) for a in(-1,1) for b in(-1,1) for c in(-1,1)]
@@ -120,6 +122,7 @@ def chan(x0,y0,x1,y1,z,mt,seed=0,phong=.05):
         for j in range(n): a=i*(n+1)+j; fs.append((a,a+n+1,a+n+2,a+1))
     me=bpy.data.meshes.new('c'); me.from_pydata(vs,[],fs); me.update(); return obj(me,'c',mt,True)
 def tru(x,y,z0,z1,r,mt,r2=None,rx=None,ry=None,seg=48,bo=.006):
+    if TREN and z0>=1.3 and mt!='denlen': return
     r2=r if r2 is None else r2; vs=[];fs=[]
     if WEB: seg=min(seg,28 if r*(rx or 1)>.08 else 14); bo=0 if r*(rx or 1)<.06 else bo
     for z,rr in ((z0,r),(z1,r2)):
@@ -174,7 +177,7 @@ tuong=khoi.difference(san)
 for k,a,d in items:
     if k=='wl': tuong=tuong.union(bx(a))
 LG=[]   # lô gia mở ra trời: (ô mở, hướng, x0,y0,x1,y1)
-if WEB:
+if WEB and not TREN:
     for k,P in phong.items():
         if k[0]!='G': continue
         x0,y0,x1,y1=P.bounds; cx_,cy_=(x0+x1)/2,(y0+y1)/2; ung=[]
@@ -188,9 +191,10 @@ if WEB:
         if not any(g_.intersects(q) for g_ in [bx(a) for i_,a,d in items if i_=='wi']): LG.append((q,h)); lo.append(q)
 cat=unary_union([g.buffer(.004,join_style=2) for g in lo+([cb] if cb else [])]) if lo else Polygon()
 tuongc=tuong.difference(cat)
-HT=2.75 if WEB else CAO; DEN=[]; DENNGU=[]; VATCAN=[]
+HT=2.335 if TREN else 2.75 if WEB else CAO; DEN=[]; DENNGU=[]; VATCAN=[]
 dun(tuongc,0,HT,'tuong')
-if WEB:
+if TREN: dun(tuongc,2.335,2.36,'nap')
+elif WEB:
     lt=lambda gs,z: dun(unary_union([tuong.intersection(q.buffer(.004,join_style=2)) for q in gs]) if gs else Polygon(),z,HT,'tuong')
     lt([bx(a) for k,a,d in items if k in('wi','gl')]+cheo,CAO); lt([q for q,h in LG],2.45)
     for q,h in LG:   # bệ thấp, lan can kính, tay vịn
@@ -396,6 +400,7 @@ for k,a,d in items:
         hop(x0,y0,x1,y1,.02,.85,'trang',.02,4); hop(x0+.02,y0+.02,x1-.02,y1-.02,.85,.862,'su',.01); xx,yy=(x0+x1)/2,(y0+y1)/2; tru(xx,yy,.862,.87,min(w,h)*.33,'khung'); tru(xx,yy,.87,.874,min(w,h)*.28,'kinh',bo=0)
 if WEB:
     import trang_tri; trang_tri.lam(globals())
+if WEB and not TREN:
     import xuat_web
     if os.environ.get('ANH'): import chup_anh; chup_anh.chup(globals()); sys.exit()   # ANH=1: chụp ảnh phủ lên mô hình
     if os.environ.get('DAU'): xuat_web.sua_dau(globals()); sys.exit()
@@ -405,10 +410,11 @@ wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; wd.node_tree.nodes[
 su=bpy.data.lights.new('s','SUN'); su.energy=3.6; su.angle=math.radians(9); su.color=(1,.94,.85); so=bpy.data.objects.new('s',su); so.rotation_euler=(math.radians(17),math.radians(-19),0); CO.objects.link(so)
 P=46; VW=(X1-X0)*s+2*P; VH=(Y1-Y0)*s+2*P; WM=VW/s*m; HM=VH/s*m; Dc=56
 cam=bpy.data.cameras.new('c'); cam.sensor_fit='HORIZONTAL'; cam.sensor_width=36; cam.lens=36*Dc/WM; cam.clip_end=100; co=bpy.data.objects.new('c',cam); co.location=(0,0,Dc); CO.objects.link(co); sc.camera=co
+if TREN: import chup_anh; chup_anh.tren(globals())
 r=sc.render; r.engine='CYCLES'; r.resolution_x=round(VW*KS); r.resolution_y=round(VH*KS); r.film_transparent=True; r.image_settings.file_format='PNG'; r.image_settings.color_mode='RGBA'
 c=sc.cycles; c.samples=SP; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.max_bounces=7; c.transparent_max_bounces=12; c.sample_clamp_indirect=4; c.caustics_reflective=False; c.caustics_refractive=False; c.filter_width=1.2
 r.use_persistent_data=False; r.threads_mode='AUTO'
-sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.45
+sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.62 if TREN else .45
 os.makedirs(OUT,exist_ok=True); tam=os.path.join('/tmp','r_%s.png'%ID); r.filepath=tam; bpy.ops.render.render(write_still=True)
 from PIL import Image
 im=Image.open(tam).convert('RGBA'); nen=Image.new('RGBA',im.size,(255,255,255,255)); nen.alpha_composite(im); nen.convert('RGB').save(os.path.join(OUT,ID+'.webp'),quality=84,method=6)

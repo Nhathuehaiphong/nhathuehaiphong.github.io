@@ -53,6 +53,23 @@ def vat_lieu(g,n,v,tex):
             n2=N('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=9; n2.inputs['Detail'].default_value=4; ge=N('ShaderNodeNewGeometry'); L.new(ge.outputs['Position'],n2.inputs['Vector']); u2=N('ShaderNodeBump'); u2.inputs['Strength'].default_value=.35; u2.inputs['Distance'].default_value=.03; L.new(n2.outputs[0],u2.inputs['Height']); L.new(u.outputs[0],u2.inputs['Normal']); L.new(u2.outputs[0],b.inputs['Normal'])
     return m
 
+def tren(g):
+    """Ảnh mặt bằng nhìn từ trên: thay vật liệu chi tiết, thêm ánh đèn ngủ, cắt mọi thứ cao hơn 2,36 m."""
+    M,V,phong,CO=[g[k] for k in 'M V phong CO'.split()]; sc=bpy.context.scene; D3=os.path.join(M.ROOT,'matbang','3d'); kho={}; B=bang(M); W={}
+    def tex(n):
+        if n not in kho: kho[n]=bpy.data.images.load(os.path.join(D3,'tex',n+'.webp'))
+        return kho[n]
+    B['nap']=('#26282c','',1,0,0); B['tuong']=('#f3f0ea','',1,0,0)
+    for ob in CO.objects:
+        if ob.type not in('MESH','CURVE') or not ob.data.materials: continue
+        n=ob.data.materials[0].name.split('.')[0]
+        if n not in W: W[n]=vat_lieu(g,n,B.get(n,('#e5e0d8','',1,0,0)),tex)
+        ob.data.materials[0]=W[n]
+    if 'denlen' in W: W['denlen'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.2
+    for x,y,z in g['DENNGU']: l=bpy.data.lights.new('n','POINT'); l.energy=5; l.color=(1,.72,.42); l.shadow_soft_size=.08; o=bpy.data.objects.new('n',l); o.location=(x,y,z+.32); CO.objects.link(o)
+    sc.world.node_tree.nodes['Background'].inputs[1].default_value=1.05
+    c=sc.camera.data; c.clip_start=g['Dc']-2.362; c.clip_end=80
+
 def chup(g):
     M,ID,V,san,phong,HT,CO=[g[k] for k in 'M ID V san phong HT CO'.split()]; sc=bpy.context.scene; D3=os.path.join(M.ROOT,'matbang','3d'); kho={}; t0=time.time()
     def tex(n):

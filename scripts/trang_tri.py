@@ -10,38 +10,39 @@ def lam(g):
     import do_web, bpy
     TD=[]   # chỗ tường đã có đồ trang trí
     def ghi(f,u,v0,v1): q=f(u-.06,u+.2,v0,v1); TD.append(box(min(q[0],q[2]),min(q[1],q[3]),max(q[0],q[2]),max(q[1],q[3])))
-    ZT=HT-.15   # mặt dưới trần giật cấp
+    ZT=HT-.15 if not g['TREN'] else 2.32   # mặt dưới trần giật cấp
     CUA=unary_union([bx(a).buffer(.02) for k,a,d in items if k=='do']+([cb] if cb else []))
     HO=unary_union([bx(a) for k,a,d in items if k in('do','wi','gl')]+g['cheo']+([cb] if cb else [])).buffer(.02)
     vat=unary_union([bx(b) for j,b,_ in items if j not in('do','wi','gl','wl','wx','pl','ct','rug')]+[Point(px(b[0]),py(b[1])).buffer(b[2]*g['m']) for j,b,_ in items if j=='ct']+g['CANH'])
     # ---- len chân tường
     for P in [mo]+[p for k,p in phong.items() if k[0] in 'NS']: dun(P.difference(P.buffer(-.013,join_style=2)).difference(HO.buffer(.05)),0,.09,'cua')
-    # ---- trần giật cấp, LED hắt, đèn âm trần
-    for k,P in [('O',mo)]+[(k,p) for k,p in phong.items() if k[0]=='N']:
-        for q in (P.geoms if hasattr(P,'geoms') else [P]):
-            tr=q.buffer(-.42,join_style=2).buffer(-.35,join_style=2).buffer(.35,join_style=2); tr=[t for t in (tr.geoms if hasattr(tr,'geoms') else [tr]) if t.area>1.2]
-            U=unary_union(tr) if tr else Polygon()
-            dun(q.difference(U.buffer(.06,join_style=2)),ZT,HT+.01,'tuong'); dun(U.buffer(.061,join_style=2).difference(U),ZT,ZT+.03,'tuong') if tr else None
-            for t in tr:
-                dun(t.buffer(.05,join_style=2).difference(t.buffer(.025,join_style=2)),ZT+.032,ZT+.045,'led')
-                c=list(t.simplify(.02).exterior.coords)
-                for a,b in zip(c,c[1:]):
-                    L=math.dist(a,b)
-                    if L<.5: continue
-                    n=((b[1]-a[1])/L,-(b[0]-a[0])/L); mid=((a[0]+b[0])/2,(a[1]+b[1])/2)
-                    if t.contains(Point(mid[0]+n[0]*.1,mid[1]+n[1]*.1)): n=(-n[0],-n[1])   # n hướng ra ngoài khoảng trần
-                    DEN.append(('RECT',(mid[0]+n[0]*.03,mid[1]+n[1]*.03,ZT+.05),(L*.96,.03),(-n[0]*.55,-n[1]*.55,.85),4.2*L,2.6*L,math.atan2(b[1]-a[1],b[0]-a[0])))
-            vong=q.buffer(-.21,join_style=2)
-            for v in (vong.geoms if hasattr(vong,'geoms') else [vong]):
-                if v.is_empty: continue
-                R=v.exterior; n=max(2,round(R.length/1.5)); da=[]
-                for i in range(n):
-                    p=R.interpolate((i+.5)/n,True)
-                    if U.buffer(.12).contains(p) or any(p.distance(z)<.8 for z in da): continue
-                    da.append(p); tru(p.x,p.y,ZT-.006,ZT+.002,.05,'kim',bo=0); tru(p.x,p.y,ZT-.008,ZT-.004,.036,'led',bo=0); DEN.append(('SPOT',(p.x,p.y,ZT-.02),.03,(0,0,-1),13,5.5,0))
-    for k,P in phong.items():
-        if k[0] in 'WGS':
-            c=P.representative_point(); tru(c.x,c.y,HT-.035,HT-.002,.14,'led',bo=0); tru(c.x,c.y,HT-.03,HT,.15,'cua',bo=0); DEN.append(('DISK',(c.x,c.y,HT-.05),.28,(0,0,-1),{'W':20,'G':10,'S':14}[k[0]]*min(1.3,max(.6,P.area/4)),{'W':15,'G':0,'S':10}[k[0]],0))
+    if not g['TREN']:
+        # ---- trần giật cấp, LED hắt, đèn âm trần
+        for k,P in [('O',mo)]+[(k,p) for k,p in phong.items() if k[0]=='N']:
+            for q in (P.geoms if hasattr(P,'geoms') else [P]):
+                tr=q.buffer(-.42,join_style=2).buffer(-.35,join_style=2).buffer(.35,join_style=2); tr=[t for t in (tr.geoms if hasattr(tr,'geoms') else [tr]) if t.area>1.2]
+                U=unary_union(tr) if tr else Polygon()
+                dun(q.difference(U.buffer(.06,join_style=2)),ZT,HT+.01,'tuong'); dun(U.buffer(.061,join_style=2).difference(U),ZT,ZT+.03,'tuong') if tr else None
+                for t in tr:
+                    dun(t.buffer(.05,join_style=2).difference(t.buffer(.025,join_style=2)),ZT+.032,ZT+.045,'led')
+                    c=list(t.simplify(.02).exterior.coords)
+                    for a,b in zip(c,c[1:]):
+                        L=math.dist(a,b)
+                        if L<.5: continue
+                        n=((b[1]-a[1])/L,-(b[0]-a[0])/L); mid=((a[0]+b[0])/2,(a[1]+b[1])/2)
+                        if t.contains(Point(mid[0]+n[0]*.1,mid[1]+n[1]*.1)): n=(-n[0],-n[1])   # n hướng ra ngoài khoảng trần
+                        DEN.append(('RECT',(mid[0]+n[0]*.03,mid[1]+n[1]*.03,ZT+.05),(L*.96,.03),(-n[0]*.55,-n[1]*.55,.85),4.2*L,2.6*L,math.atan2(b[1]-a[1],b[0]-a[0])))
+                vong=q.buffer(-.21,join_style=2)
+                for v in (vong.geoms if hasattr(vong,'geoms') else [vong]):
+                    if v.is_empty: continue
+                    R=v.exterior; n=max(2,round(R.length/1.5)); da=[]
+                    for i in range(n):
+                        p=R.interpolate((i+.5)/n,True)
+                        if U.buffer(.12).contains(p) or any(p.distance(z)<.8 for z in da): continue
+                        da.append(p); tru(p.x,p.y,ZT-.006,ZT+.002,.05,'kim',bo=0); tru(p.x,p.y,ZT-.008,ZT-.004,.036,'led',bo=0); DEN.append(('SPOT',(p.x,p.y,ZT-.02),.03,(0,0,-1),13,5.5,0))
+        for k,P in phong.items():
+            if k[0] in 'WGS':
+                c=P.representative_point(); tru(c.x,c.y,HT-.035,HT-.002,.14,'led',bo=0); tru(c.x,c.y,HT-.03,HT,.15,'cua',bo=0); DEN.append(('DISK',(c.x,c.y,HT-.05),.28,(0,0,-1),{'W':20,'G':10,'S':14}[k[0]]*min(1.3,max(.6,P.area/4)),{'W':15,'G':0,'S':10}[k[0]],0))
     def mat_tuong(f,R,v=None):
         """Khoảng từ lưng đồ tới mặt tường (âm = lùi ra sau); None nếu sau lưng không có tường."""
         for i in range(0,30):
@@ -53,6 +54,7 @@ def lam(g):
         q=f(u-.06,u-.03,v0,v1); b=box(min(q[0],q[2]),min(q[1],q[3]),max(q[0],q[2]),max(q[1],q[3])); return tuong.buffer(.005).contains(b) and not b.intersects(HO)
     def tam(f,u,v0,v1,z0,z1,o_,mt):
         """Tấm phẳng có ảnh: o_ là ô trong tệp tex/tranh.webp (lưới 4 cột x 2 hàng; ô 6 = hai ô ngang)."""
+        if g['TREN'] and o_!=6: return
         P=[f(u,u,v,v)[:2]+(z,) for v,z in ((v0,z0),(v1,z0),(v1,z1),(v0,z1))]; c,h=o_%4,o_//4; w=2 if o_==6 else 1; e=.004; U=[(c/4+e,1-(h+1)/2+e),((c+w)/4-e,1-(h+1)/2+e),((c+w)/4-e,1-h/2-e),(c/4+e,1-h/2-e)]
         me=bpy.data.meshes.new('tr'); me.from_pydata(P,[],[(0,1,2,3)]); me.update(); n=me.polygons[0].normal; q0,q1=f(0,0,0,0),f(1,1,0,0); ra=(q1[0]-q0[0],q1[1]-q0[1])
         if n.x*ra[0]+n.y*ra[1]<0: me=bpy.data.meshes.new('tr'); me.from_pydata(P,[],[(3,2,1,0)]); me.update(); U=[U[2],U[3],U[0],U[1]]

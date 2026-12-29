@@ -188,6 +188,7 @@
 - 904 CML (29/12/2026): 11 ảnh anh gửi, để nguyên. Ảnh 10 (WC) đã cắt mép phải vì có người trong gương, không thay bằng ảnh gốc. Ghi chú kho "12tr bao phí" chưa rõ internet nên chưa ghi `phi`.
 
 ## Xem căn 3D (đi vào trong)
+- **Đang tạm ẩn trên web** (29/12/2026): đặt `BAT_3D=True` trong `scripts/mat_bang.py` rồi chạy lại file đó để hiện nút. Ảnh mặt bằng nhìn từ trên giờ chụp bằng nội thất mới: `TREN=1 python3 scripts/dung_3d.py <loại> 1.5 14` (khoảng 2 phút, ra `matbang/anh/<loại>.webp`).
 - Trang `xem3d.html?k=<loại>` (giống giá trị trong `matbang.json`, thêm `!` là lật gương, `a+b` là căn hai tầng). Trang chi tiết căn tự hiện nút "Đi vào xem căn 3D" khi loại mặt bằng có trong `matbang.json` → `k3`.
 - Thêm một loại: `WEB=1 python3 scripts/dung_3d.py <loại>` (khoảng 10 phút, ra `matbang/3d/<loại>.bin` và hai ảnh ánh sáng ngày, tối) → `python3 scripts/anh_bia_3d.py <loại>` → `python3 scripts/mat_bang.py`. Sửa phòng hay đồ đạc trong `mat_bang.py`, `do_dac.py` thì phải chạy lại cả ảnh mặt bằng và mô hình này.
 - Sửa trang xem: sửa `scripts/xem3d.js` rồi đóng gói bằng esbuild (lệnh ở dòng đầu tệp, cần `npm i three esbuild`). Vân gỗ, đá: `scripts/van_be_mat.py`.
