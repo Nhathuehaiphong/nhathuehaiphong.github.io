@@ -4,19 +4,38 @@ import bpy, math, os, json, struct, gzip, time
 import numpy as np
 from shapely.geometry import box, Point, LineString
 from shapely.ops import unary_union
-KC=int(os.environ.get('KC','1024')); MAU=int(os.environ.get('MAU','10'))
-KHUNG_=('tuong','san','gach','ban','tran')
+KC=int(os.environ.get('KC','1024')); MAU=int(os.environ.get('MAU','18'))
+KHUNG_=('tuong','tuongw','san','gach','ban','tran')
 
 def khu_nhieu(A,ten):
     """Khử nhiễu ảnh ánh sáng bằng nút Denoise có sẵn trong Blender; vùng trống được lấp bằng điểm gần nhất trước."""
     from scipy import ndimage as nd
-    n=A.shape[0]; i=nd.distance_transform_edt(A.sum(2)<=0,return_distances=False,return_indices=True); A=np.minimum(A[i[0],i[1]],8)
+    n=A.shape[0]; co=A[:,:,3]>.5; A=A[:,:,:3]
+    # bỏ một điểm ở mép mỗi mảng (hay lọt vào trong tường nên đen), mảng quá mảnh thì giữ
+    trong=nd.binary_erosion(co,np.ones((3,3))); lb,sl=nd.label(co,np.ones((3,3))); du_=np.bincount(lb[trong],minlength=sl+1)>0; giu=trong|(co&~du_[lb])
+    A=np.minimum(A,8).astype(np.float32); m0=giu.astype(np.float32); lbg=lb*giu
+    def mo_(X,w,sg): return np.dstack([nd.gaussian_filter(X[:,:,q]*w,sg) for q in range(3)])/np.maximum(nd.gaussian_filter(w,sg),1e-6)[:,:,None]
+    # dải hẹp: làm mịn riêng trong từng mảng, vì bộ khử nhiễu không đủ chỗ để đoán
+    hep=nd.maximum(nd.distance_transform_edt(giu),lbg,np.arange(sl+1))<26
+    for l,vung in enumerate(nd.find_objects(lbg),1):
+        if vung is None or not hep[l]: continue
+        o=tuple(slice(max(0,v.start-1),v.stop+1) for v in vung); w=(lbg[o]==l).astype(np.float32); M_=mo_(A[o],w,4.5); A[o]=np.where(w[:,:,None]>0,M_,A[o])
+    # vùng trống: lấp bằng màu đã làm mịn quanh đó, không để lộ sọc
+    F=np.where(giu[:,:,None],A,0); co_=giu.copy()
+    for sg in (2,4,9,20,60):
+        w=nd.gaussian_filter(m0,sg); X=mo_(A,m0,sg); t=(~co_)&(w>.02); F[t]=X[t]; co_|=t
+    A=F
     im=bpy.data.images.new('dn',n,n,float_buffer=True); im.colorspace_settings.name='Non-Color'; im.pixels.foreach_set(np.dstack([A,np.ones((n,n),np.float32)]).astype(np.float32).ravel()); im.update()
     sc=bpy.data.scenes.new('dn'); ng=bpy.data.node_groups.new('dn','CompositorNodeTree'); ng.interface.new_socket('Image',in_out='OUTPUT',socket_type='NodeSocketColor')
     a=ng.nodes.new('CompositorNodeImage'); a.image=im; d=ng.nodes.new('CompositorNodeDenoise'); d.inputs['HDR'].default_value=True; o=ng.nodes.new('NodeGroupOutput'); ng.links.new(a.outputs[0],d.inputs[0]); ng.links.new(d.outputs[0],o.inputs[0])
     sc.compositing_node_group=ng; sc.render.use_compositing=True; r=sc.render; r.engine='CYCLES'; sc.cycles.samples=1; r.resolution_x=r.resolution_y=n; r.image_settings.file_format='OPEN_EXR'; r.image_settings.color_depth='32'; r.filepath='/tmp/dn_%s.exr'%ten
     c=bpy.data.objects.new('c',bpy.data.cameras.new('c')); sc.collection.objects.link(c); sc.camera=c
     bpy.ops.render.render(write_still=True,scene=sc.name); q=bpy.data.images.load(r.filepath); q.colorspace_settings.name='Non-Color'; B=np.empty(n*n*4,np.float32); q.pixels.foreach_get(B); return B.reshape(n,n,4)[:,:,:3]
+
+def luu_anh(A,ID,buoi,OUT):
+    from PIL import Image
+    A=khu_nhieu(A.reshape(KC,KC,4),ID)[::-1]; B=np.clip(A/4,0,1)**(1/2.2)*255; B=np.clip(B+np.random.default_rng(1).uniform(-.5,.5,B.shape),0,255).astype(np.uint8)
+    Image.fromarray(B).save(os.path.join(OUT,'%s-%s.webp'%(ID,buoi)),quality=93,method=6)
 
 def lam_min(me,v):
     """Đỉnh nằm lọt trong khối khác bị đen: lấy theo đỉnh lân cận, rồi làm mịn nhẹ."""
@@ -41,16 +60,18 @@ def xuat(g):
     for ob in list(CO.objects): bpy.data.objects.remove(ob)
     import bmesh
     OB={}
-    ngoai=khoi.buffer(-.02); V['tuongn']=V['tuong']; nhom['tuongn']=nhom['tuong']   # tuongn: mặt ngoài nhà và đỉnh tường, không cần ảnh ánh sáng
+    ngoai=khoi.buffer(-.02); V['tuongn']=V['tuongw']=V['tuong']; nhom['tuongn']=nhom['tuongw']=nhom['tuong']   # tuongw: tường WC ốp gạch; tuongn: mặt ngoài nhà và đỉnh tường, không cần ảnh ánh sáng
     for n,ms in nhom.items():
         bm=bmesh.new()
         for me in ms: bm.from_mesh(me)
-        if n in('tuong','tuongn'):
+        if n in('tuong','tuongn','tuongw'):
+            WC=[p.buffer(.05) for k,p in phong.items() if k[0]=='W']
+            def la_wc(f): c=f.calc_center_median(); q_=Point(c.x+f.normal.x*.03,c.y+f.normal.y*.03); return abs(f.normal.z)<.5 and any(p.contains(q_) for p in WC)
             def la_ngoai(f): c=f.calc_center_median(); return f.normal.z>.5 or not ngoai.contains(Point(c.x+f.normal.x*.03,c.y+f.normal.y*.03))
-            bmesh.ops.delete(bm,geom=[f for f in bm.faces if la_ngoai(f)==(n=='tuong')],context='FACES')
+            bmesh.ops.delete(bm,geom=[f for f in bm.faces if (n!='tuongn' if la_ngoai(f) else n!=('tuongw' if la_wc(f) else 'tuong'))],context='FACES')
         if n in KHUNG_:
             if n=='tran': bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.normal.z>-.5],context='FACES')
-            elif n!='tuong': bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.normal.z<.5],context='FACES')
+            elif n not in('tuong','tuongw'): bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.normal.z<.5],context='FACES')
             else: bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.normal.z<-.5 and f.calc_center_median().z<.01],context='FACES')
             bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=.0005)
         elif n not in('la','la2','kinh'):
@@ -88,46 +109,51 @@ def xuat(g):
                 q=(c.x,c.y+sg*.5) if ng else (c.x+sg*.5,c.y)
                 if not khoi.contains(Point(q)): hv+=np.array([q[0]-c.x,q[1]-c.y])*b.area
     az=math.atan2(hv[1],hv[0])+.55 if abs(hv).sum()>0 else .8
-    su=bpy.data.lights.new('s','SUN'); su.angle=math.radians(2.5); su.color=(1,.9,.76); so=bpy.data.objects.new('s',su); el=math.radians(36)
+    su=bpy.data.lights.new('s','SUN'); su.angle=math.radians(2.5); su.color=(1,.9,.76); so=bpy.data.objects.new('s',su); el=math.radians(27)
     from mathutils import Vector
     so.rotation_euler=Vector((-math.cos(az)*math.cos(el),-math.sin(az)*math.cos(el),-math.sin(el))).to_track_quat('-Z','Y').to_euler(); CO.objects.link(so)
     den=[]
-    lo_=list(phong.items())
-    kh=mo
-    for h in [mo]+[p for _,p in lo_]:
-        for q in (h.geoms if hasattr(h,'geoms') else [h]):
-            x0,y0,x1,y1=q.bounds; nx,ny=max(1,round((x1-x0)/2.6)),max(1,round((y1-y0)/2.6))
-            for i in range(nx):
-                for j in range(ny):
-                    c=Point(x0+(x1-x0)*(i+.5)/nx,y0+(y1-y0)*(j+.5)/ny)
-                    if not q.buffer(-.15).contains(c): continue
-                    l=bpy.data.lights.new('d','AREA'); l.shape='DISK'; l.size=.5; ob=bpy.data.objects.new('d',l); ob.location=(c.x,c.y,HT-.03); CO.objects.link(ob); den.append((l,min(6,q.area/nx/ny)))
-    c=sc.cycles; sc.render.engine='CYCLES'; c.samples=MAU; c.max_bounces=4; c.diffuse_bounces=4; c.sample_clamp_indirect=6; c.use_adaptive_sampling=False; c.use_denoising=True; c.caustics_reflective=False; c.caustics_refractive=False
-    bk=sc.render.bake; bk.use_pass_direct=True; bk.use_pass_indirect=True; bk.use_pass_color=False; bk.margin=6; bk.margin_type='EXTEND'; bk.use_selected_to_active=False
+    for loai,vt,co_,hg,toi_,ngay_,xoay in g['DEN']:
+        l=bpy.data.lights.new('d',{'POINT':'POINT','SPOT':'SPOT'}.get(loai,'AREA')); ob=bpy.data.objects.new('d',l); ob.location=vt; CO.objects.link(ob)
+        if loai=='RECT':
+            from mathutils import Matrix
+            l.shape='RECTANGLE'; l.size,l.size_y=co_; z=-Vector(hg).normalized(); x=Vector((math.cos(xoay),math.sin(xoay),0)); y=z.cross(x).normalized(); ob.matrix_world=Matrix.Translation(vt)@Matrix((x,y,z)).transposed().to_4x4()
+        elif loai=='DISK': l.shape='DISK'; l.size=co_
+        else: l.shadow_soft_size=co_
+        if loai=='SPOT': l.spot_size=math.radians(105); l.spot_blend=.8
+        he=3.5 if loai in('POINT','SPOT') else 1; den.append((l,toi_*he,ngay_*he))
+    # cổng sáng ở cửa sổ, lô gia: trời chiếu vào ít nhiễu hơn
+    for q,h in [(bx(a),None) for k,a,d in items if k=='wi']+g['LG']+[(q,None) for q in g['cheo']]:
+        x0,y0,x1,y1=q.bounds; ng=(x1-x0)>(y1-y0)
+        for sg in (1,-1):
+            v=(0,sg) if ng else (sg,0); m_=((x0+x1)/2+v[0]*.35,(y0+y1)/2+v[1]*.35)
+            if khoi.contains(Point(m_)): continue
+            l=bpy.data.lights.new('p','AREA'); l.shape='RECTANGLE'; l.size=max(x1-x0,y1-y0); l.size_y=2.4; l.cycles.is_portal=True; ob=bpy.data.objects.new('p',l); ob.location=((x0+x1)/2+v[0]*.16,(y0+y1)/2+v[1]*.16,1.4); ob.rotation_euler=Vector((-v[0],-v[1],0)).to_track_quat('-Z','Y').to_euler(); CO.objects.link(ob); break
+    c=sc.cycles; sc.render.engine='CYCLES'; c.samples=MAU; c.max_bounces=4; c.diffuse_bounces=4; c.sample_clamp_indirect=3; c.use_adaptive_sampling=False; c.use_denoising=True; c.caustics_reflective=False; c.caustics_refractive=False
+    bk=sc.render.bake; bk.use_pass_direct=True; bk.use_pass_indirect=True; bk.use_pass_color=False; bk.margin=0; bk.use_selected_to_active=False
     OUT=os.path.join(M.ROOT,'matbang','3d'); os.makedirs(OUT,exist_ok=True)
     from PIL import Image
     mau={}
     for buoi in ('ngay','toi'):
         ng=buoi=='ngay'; c.samples=MAU
-        nen.inputs[0].default_value=(.82,.9,1,1) if ng else (.10,.14,.27,1); nen.inputs[1].default_value=5 if ng else .35
-        su.energy=10 if ng else 0
-        for l,s_ in den: l.energy=(8 if ng else 13)*s_; l.color=(1,.95,.88) if ng else (1,.78,.52)
-        im=bpy.data.images.new(buoi,KC,KC,float_buffer=True); im.colorspace_settings.name='Non-Color'
+        nen.inputs[0].default_value=(.82,.9,1,1) if ng else (.10,.14,.27,1); nen.inputs[1].default_value=6 if ng else .35
+        su.energy=16 if ng else 0
+        for l,toi_,ngay_ in den: l.energy=ngay_*2 if ng else toi_; l.color=(1,.95,.88) if ng else (1,.78,.52)
+        if os.environ.get('LAI') and os.path.exists('/tmp/lm_%s_%s.npy'%(ID,buoi)): luu_anh(np.load('/tmp/lm_%s_%s.npy'%(ID,buoi)),ID,buoi,OUT); continue
+        im=bpy.data.images.new(buoi,KC,KC,alpha=True,float_buffer=True); im.generated_color=(0,0,0,0); im.colorspace_settings.name='Non-Color'
         for o in K:
             nt=o.data.materials[0].node_tree; q=nt.nodes.get('BK') or nt.nodes.new('ShaderNodeTexImage'); q.name='BK'; q.image=im; nt.nodes.active=q
         chon(K); bk.target='IMAGE_TEXTURES'; bpy.ops.object.bake(type='DIFFUSE')
-        A=np.empty(KC*KC*4,np.float32); im.pixels.foreach_get(A); np.save('/tmp/lm_%s_%s.npy'%(ID,buoi),A); A=khu_nhieu(A.reshape(KC,KC,4)[:,:,:3],ID)[::-1]; print('  sáng',buoi,'tb',A[A.sum(2)>0].mean(),round(time.time()-t0),'s',flush=True)
-        import cv2
-        B=np.clip(A/4,0,1)**(1/2.2)*255; B=np.clip(B+np.random.default_rng(1).uniform(-.5,.5,B.shape),0,255).astype(np.uint8)
-        Image.fromarray(B).save(os.path.join(OUT,'%s-%s.webp'%(ID,buoi)),quality=82,method=6)
+        A=np.empty(KC*KC*4,np.float32); im.pixels.foreach_get(A); np.save('/tmp/lm_%s_%s.npy'%(ID,buoi),A); luu_anh(A,ID,buoi,OUT); print('  sáng',buoi,round(time.time()-t0),'s',flush=True)
         for o in D:
             if 'c_'+buoi not in o.data.color_attributes: o.data.color_attributes.new('c_'+buoi,'FLOAT_COLOR','POINT')
             o.data.color_attributes.active_color=o.data.color_attributes['c_'+buoi]
-        c.samples=MAU*7
+        c.samples=MAU*3
         chon(D); bk.target='VERTEX_COLORS'; bpy.ops.object.bake(type='DIFFUSE')
         for o in D:
-            v=np.empty(len(o.data.vertices)*4,np.float32); o.data.color_attributes['c_'+buoi].data.foreach_get('color',v); mau[o.name,buoi]=lam_min(o.data,v.reshape(-1,4)[:,:3])
+            v=np.empty(len(o.data.vertices)*4,np.float32); o.data.color_attributes['c_'+buoi].data.foreach_get('color',v); mau[o.name,buoi]=lam_min(o.data,np.minimum(v.reshape(-1,4)[:,:3],6 if ng else 1.5))
         print('  đồ đạc',buoi,round(time.time()-t0),'s',flush=True)
+    if os.environ.get('LAI'): return   # LAI=1: chỉ khử nhiễu và lưu lại ảnh ánh sáng đã tính
     # ---- ghi tệp
     dau={'m':[],'h':HT}; du=b''
     P=3000.0   # đơn vị 1/3000 m
@@ -161,6 +187,7 @@ def di(g):
         if k=='pl': vat.append(Point(px(a[0]),py(a[1])).buffer(.12))
         elif k=='ct': vat.append(Point(px(a[0]),py(a[1])).buffer(a[2]*m))
         else: vat.append(bx(a).buffer(.16 if k=='tb' else 0))
+    vat+=g['VATCAN']
     vach=unary_union([bx(a) for k,a,d in items if k=='wl'] or [Point(999,999).buffer(.01)])
     cua=[]
     for k,a,d in items:
@@ -190,7 +217,7 @@ def di(g):
         dt=float(p.area) if not o else float((contains_xy(p,X,Y)&(gan==o[0])).sum()*q*q)
         idx=np.argwhere(T_); idx=idx[::max(1,len(idx)//160)]; tot=None; bd=can.intersection(p.buffer(.02)).buffer(.001)
         bd=max(bd.geoms,key=lambda z:z.area) if hasattr(bd,'geoms') else bd; vien=bd.boundary
-        do_=[bx(a).centroid for j,a,_ in items if j in({'W':('wc','bs','sh'),'B':('kit',)}.get(k[0],())) and p.buffer(.1).contains(bx(a).centroid)]   # WC, bếp: đứng xa nhìn về thiết bị
+        do_=[bx(a).centroid for j,a,_ in items if j in({'W':('wc','bs','sh'),'B':('kit',),'L':('tv','sofa'),'O':('tv','sofa'),'K':('tv','sofa'),'P':('tv','bed')}.get(k[0],())) and p.buffer(.1).contains(bx(a).centroid)]   # WC, bếp: đứng xa nhìn về thiết bị
         tx,ty=(sum(c.x for c in do_)/len(do_),sum(c.y for c in do_)/len(do_)) if do_ else (0,0)
         for j,i in idx:
             x,y=X[j,i],Y[j,i]; dai=[]
@@ -198,7 +225,7 @@ def di(g):
                 an=t*math.pi/18; f=LineString([(x,y),(x+15*math.cos(an),y+15*math.sin(an))]).intersection(vien); dai.append(min(7,Point(x,y).distance(f)) if not f.is_empty else 0)
             dai=np.array(dai); w=np.array([(lambda v:np.minimum(v,6).mean()*min(1,v.min()/.9))(dai[[(t+z)%36 for z in range(-4,5)]]) for t in range(36)]); t=int(w.argmax()); d_=w[t]
             if do_:
-                an=math.atan2(ty-y,tx-x); t=round(an/math.pi*18)%36; d_=min(math.hypot(tx-x,ty-y),2.6)+.25*min(w[t],2)
+                an=math.atan2(ty-y,tx-x); t=round(an/math.pi*18)%36; d_=min(math.hypot(tx-x,ty-y),2.6 if k[0] in 'WB' else 4.2)*min(1,dai[[(t+z)%36 for z in range(-2,3)]].min()/.9)+.25*min(w[t],2)
             if tot is None or d_>tot[0]: tot=(float(d_),round(float(x),2),round(float(y),2),round(t*math.pi/18,3))
         c=Point(o[1],o[2]) if o else p.representative_point(); r.append([k,tot[1],tot[2],tot[3],round(c.x,2),round(c.y,2),int(lien),round(dt,1)])
     bits=np.packbits(G.ravel()).tobytes().hex()

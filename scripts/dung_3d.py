@@ -173,13 +173,30 @@ else: cb=None
 tuong=khoi.difference(san)
 for k,a,d in items:
     if k=='wl': tuong=tuong.union(bx(a))
+LG=[]   # lô gia mở ra trời: (ô mở, hướng, x0,y0,x1,y1)
+if WEB:
+    for k,P in phong.items():
+        if k[0]!='G': continue
+        x0,y0,x1,y1=P.bounds; cx_,cy_=(x0+x1)/2,(y0+y1)/2; ung=[]
+        for h,dx,dy,L in (('r',1,0,y1-y0),('l',-1,0,y1-y0),('u',0,1,x1-x0),('d',0,-1,x1-x0)):
+            bx_,by_=(x1 if dx>0 else x0 if dx<0 else cx_),(y1 if dy>0 else y0 if dy<0 else cy_)
+            xa=[not khoi.contains(Point(bx_+dx*t,by_+dy*t)) for t in (.45,.8,1.6)]
+            if all(xa): ung.append((L,h))
+        if not ung: continue
+        L,h=max(ung); e=.06
+        q={'r':(x1-.01,y0+e,x1+W*2.6,y1-e),'l':(x0-W*2.6,y0+e,x0+.01,y1-e),'u':(x0+e,y1-.01,x1-e,y1+W*2.6),'d':(x0+e,y0-W*2.6,x1-e,y0+.01)}[h]; q=box(*q)
+        if not any(g_.intersects(q) for g_ in [bx(a) for i_,a,d in items if i_=='wi']): LG.append((q,h)); lo.append(q)
 cat=unary_union([g.buffer(.004,join_style=2) for g in lo+([cb] if cb else [])]) if lo else Polygon()
 tuongc=tuong.difference(cat)
-HT=2.6 if WEB else CAO
+HT=2.75 if WEB else CAO; DEN=[]; DENNGU=[]; VATCAN=[]
 dun(tuongc,0,HT,'tuong')
 if WEB:
     lt=lambda gs,z: dun(unary_union([tuong.intersection(q.buffer(.004,join_style=2)) for q in gs]) if gs else Polygon(),z,HT,'tuong')
-    lt([bx(a) for k,a,d in items if k in('wi','gl')]+cheo,CAO); lt([bx(a) for k,a,d in items if k=='do'],2.05); lt([cb] if cb else [],2.1)
+    lt([bx(a) for k,a,d in items if k in('wi','gl')]+cheo,CAO); lt([q for q,h in LG],2.45)
+    for q,h in LG:   # bệ thấp, lan can kính, tay vịn
+        t=tuong.intersection(q.buffer(.004,join_style=2)); dun(t,0,.16,'tuong'); x0,y0,x1,y1=q.bounds; a_,b_=(x0+x1)/2,(y0+y1)/2; ng_=h in 'ud'
+        hop(*((x0,b_-.006,x1,b_+.006) if ng_ else (a_-.006,y0,a_+.006,y1)),.16,1.1,'kinh',.001); hop(*((x0,b_-.025,x1,b_+.025) if ng_ else (a_-.025,y0,a_+.025,y1)),1.1,1.14,'khung',.004)
+    lt([bx(a) for k,a,d in items if k=='do'],2.05); lt([cb] if cb else [],2.1)
 else: dun(tuongc,CAO,CAO+.02,'nap')
 dun(khoi,-.12,-.012,'nap')
 dun(mo.union(tuong.intersection(cat)).buffer(.001),-.01,0,'san')
@@ -233,11 +250,11 @@ def vach(a,kieu):
         d=W+.1; k=ten(cxm,cym+sg*d) if ngang else ten(cxm+sg*d,cym)
         if k and (k[0]=='N' or (k=='O' and kieu=='gl')):
             for side in (0,1):
-                Lr=min(.42,(x1-x0 if ngang else y1-y0)*.28); n=40; vs=[];fs=[]
+                Lr=min(.62 if WEB else .42,(x1-x0 if ngang else y1-y0)*(.3 if WEB else .28)); n=40; vs=[];fs=[]
                 for i in range(n+1):
                     t=i/n; u=(x0-.04+t*Lr if side==0 else x1+.04-t*Lr) if ngang else (y0-.04+t*Lr if side==0 else y1+.04-t*Lr)
                     off=(cym if ngang else cxm)+sg*(W+.055+.032*math.sin(t*2*math.pi*5.5))
-                    for z in (.02,2.25): vs.append((u,off,z) if ngang else (off,u,z))
+                    for z in (.02,2.585 if WEB else 2.25): vs.append((u,off,z) if ngang else (off,u,z))
                 fs=[(2*i,2*i+2,2*i+3,2*i+1) for i in range(n)]
                 me=bpy.data.meshes.new('r'); me.from_pydata(vs,[],fs); me.update(); ob=obj(me,'r','rem',True); q=ob.modifiers.new('s','SOLIDIFY'); q.thickness=.012
 for k,a,d in items:
@@ -274,7 +291,7 @@ def canh_tuong(x0,y0,x1,y1):
         else: r.append((9,sg))
     sg=min(r)[1]; return ('u' if sg>0 else 'd') if ng else ('r' if sg>0 else 'l')
 gh=M.tab_dau_giuong(o,items)
-def den(x,y,z): tru(x,y,z,z+.03,.05,'kim'); tru(x,y,z+.03,z+.2,.008,'kim',seg=12,bo=0); tru(x,y,z+.18,z+.36,.1,'denlen',.075)
+def den(x,y,z): DENNGU.append((x,y,z)); tru(x,y,z,z+.03,.05,'kim'); tru(x,y,z+.03,z+.2,.008,'kim',seg=12,bo=0); tru(x,y,z+.18,z+.36,.1,'denlen',.075)
 for a in gh:
     x0,x1=px(a[0]),px(a[2]); y0,y1=py(a[3]),py(a[1]); hop(x0,y0,x1,y1,.04,.46,'sang',.01); den((x0+x1)/2,(y0+y1)/2,.46)
 for k,a,d in items:
@@ -374,6 +391,7 @@ for k,a,d in items:
     elif k=='ws':
         hop(x0,y0,x1,y1,.02,.85,'trang',.02,4); hop(x0+.02,y0+.02,x1-.02,y1-.02,.85,.862,'su',.01); xx,yy=(x0+x1)/2,(y0+y1)/2; tru(xx,yy,.862,.87,min(w,h)*.33,'khung'); tru(xx,yy,.87,.874,min(w,h)*.28,'kinh',bo=0)
 if WEB:
+    import trang_tri; trang_tri.lam(globals())
     import xuat_web; xuat_web.xuat(globals()); sys.exit()
 # ---------- ánh sáng, máy ảnh ----------
 wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; wd.node_tree.nodes['Background'].inputs[0].default_value=(.86,.92,1,1); wd.node_tree.nodes['Background'].inputs[1].default_value=.85
