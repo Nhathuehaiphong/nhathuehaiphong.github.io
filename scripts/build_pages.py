@@ -82,6 +82,9 @@ def specs(u):
     if u.get('wc'): a.append('%s WC' % u['wc'])
     if u.get('h'): a.append('Hướng ' + u['h'])
     if u.get('bdn'): a.append('Đã bao điện nước')
+    if u.get('phi') and u.get('g') is not None:
+        q, i = u['phi'].get('q'), u['phi'].get('i')
+        a.append('Đã bao phí quản lý, internet' if q and i else 'Đã bao phí quản lý' if q else 'Đã bao internet, chưa bao phí quản lý' if i else 'Chưa bao phí')
     return ' · '.join(x for x in a if x)
 
 def font(size, weight='Bold'):
@@ -225,7 +228,7 @@ def main():
         if short in seen: continue
         seen.add(short)
         h = hashlib.sha1()
-        h.update(json.dumps([u.get(k) for k in ('p', 'c', 'g', 's', 'pn', 'dt', 'wc', 'h')] + ([1] if u.get('bdn') else []), ensure_ascii=False).encode())
+        h.update(json.dumps([u.get(k) for k in ('p', 'c', 'g', 's', 'pn', 'dt', 'wc', 'h')] + ([1] if u.get('bdn') else []) + ([u['phi']] if u.get('phi') else []), ensure_ascii=False).encode())
         for x in (u.get('im') or [])[:1]:
             fp = os.path.join(ROOT, x)
             if os.path.exists(fp): h.update(open(fp, 'rb').read())
