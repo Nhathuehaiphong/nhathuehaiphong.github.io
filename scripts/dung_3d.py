@@ -396,7 +396,10 @@ for k,a,d in items:
         hop(x0,y0,x1,y1,.02,.85,'trang',.02,4); hop(x0+.02,y0+.02,x1-.02,y1-.02,.85,.862,'su',.01); xx,yy=(x0+x1)/2,(y0+y1)/2; tru(xx,yy,.862,.87,min(w,h)*.33,'khung'); tru(xx,yy,.87,.874,min(w,h)*.28,'kinh',bo=0)
 if WEB:
     import trang_tri; trang_tri.lam(globals())
-    import xuat_web; xuat_web.xuat(globals()); sys.exit()
+    import xuat_web
+    if os.environ.get('ANH'): import chup_anh; chup_anh.chup(globals()); sys.exit()   # ANH=1: chụp ảnh phủ lên mô hình
+    if os.environ.get('DAU'): xuat_web.sua_dau(globals()); sys.exit()
+    xuat_web.xuat(globals()); sys.exit()
 # ---------- ánh sáng, máy ảnh ----------
 wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; wd.node_tree.nodes['Background'].inputs[0].default_value=(.86,.92,1,1); wd.node_tree.nodes['Background'].inputs[1].default_value=.85
 su=bpy.data.lights.new('s','SUN'); su.energy=3.6; su.angle=math.radians(9); su.color=(1,.94,.85); so=bpy.data.objects.new('s',su); so.rotation_euler=(math.radians(17),math.radians(-19),0); CO.objects.link(so)

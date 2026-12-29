@@ -5,7 +5,7 @@ Chạy lại khi sửa:  python3 scripts/mat_bang.py
 Phòng: N1 ngủ master, N2, N3, NP phòng ngủ nhỏ (+), W1 WC trong phòng master, W2 WC chung, W3 WC phụ, G1 G2 G3 lô gia,
 L khách + ăn, B bếp, S sảnh, H hành lang, O không gian chung (khách + bếp + ăn), P phòng studio.
 Mỗi loại: mo = các khung thông nhau (không tường), nhan = nhãn trong khung thông, r = phòng có tường, cua = cửa chính."""
-import json, os
+import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = {}
 def t(id, mo, nhan, r, cua=None, a=None, dt=None): T[id] = dict(mo=mo, nhan=nhan, r=r, cua=cua, a=a or {}, dt=dt)
@@ -364,5 +364,10 @@ def main():
             if bad: print('  tỉ lệ', id, bad)
     j = {'t': {k: {'r': [[a, b] for a, b in o['a'].items()], 'dt': o['dt'],'p':sorted(set(o['r'])|{n[0] for n in o['nhan']})} for k, o in T.items()}, 'b': BANG}
     D3=os.path.join(ROOT,'matbang','3d'); j['k3']=sorted(f[:-4] for f in (os.listdir(D3) if os.path.isdir(D3) else []) if f.endswith('.bin'))   # loại đã có mô hình đi vào xem
+    an={}
+    for f in sorted(os.listdir(D3) if os.path.isdir(D3) else []):
+        q=re.match(r'(.+?)-([A-Z]\d?-\d-[nt])\.webp$',f)
+        if q: an.setdefault(q[1],[]).append(q[2])
+    if an: json.dump(an,open(os.path.join(D3,'anh.json'),'w'),separators=(',',':'))   # ảnh chụp phủ lên mô hình
     json.dump(j, open(os.path.join(ROOT, 'matbang.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 if __name__ == '__main__': main()

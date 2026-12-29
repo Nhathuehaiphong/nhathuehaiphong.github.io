@@ -46,6 +46,45 @@ def lam_min(me,v):
         if lan>3: v[w>0]=v[w>0]*.65+tb[w>0]*.35
     return v
 
+def dat_den(g):
+    """Trời, nắng, đèn trong nhà, cổng sáng ở cửa sổ. Dùng chung cho tính sáng và chụp ảnh."""
+    items,bx,khoi,CO=[g[k] for k in 'items bx khoi CO'.split()]; sc=bpy.context.scene
+    wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; nen=wd.node_tree.nodes['Background']
+    hv=np.zeros(2)
+    for k,a,d in items:
+        if k in('wi','gl'):
+            b=bx(a); c=b.centroid; ng=(b.bounds[2]-b.bounds[0])>(b.bounds[3]-b.bounds[1])
+            for sg in(1,-1):
+                q=(c.x,c.y+sg*.5) if ng else (c.x+sg*.5,c.y)
+                if not khoi.contains(Point(q)): hv+=np.array([q[0]-c.x,q[1]-c.y])*b.area
+    az=math.atan2(hv[1],hv[0])+.55 if abs(hv).sum()>0 else .8
+    su=bpy.data.lights.new('s','SUN'); su.angle=math.radians(2.5); su.color=(1,.9,.76); so=bpy.data.objects.new('s',su); el=math.radians(27)
+    from mathutils import Vector
+    so.rotation_euler=Vector((-math.cos(az)*math.cos(el),-math.sin(az)*math.cos(el),-math.sin(el))).to_track_quat('-Z','Y').to_euler(); CO.objects.link(so)
+    den=[]
+    for loai,vt,co_,hg,toi_,ngay_,xoay in g['DEN']:
+        l=bpy.data.lights.new('d',{'POINT':'POINT','SPOT':'SPOT'}.get(loai,'AREA')); ob=bpy.data.objects.new('d',l); ob.location=vt; CO.objects.link(ob)
+        if loai=='RECT':
+            from mathutils import Matrix
+            l.shape='RECTANGLE'; l.size,l.size_y=co_; z=-Vector(hg).normalized(); x=Vector((math.cos(xoay),math.sin(xoay),0)); y=z.cross(x).normalized(); ob.matrix_world=Matrix.Translation(vt)@Matrix((x,y,z)).transposed().to_4x4()
+        elif loai=='DISK': l.shape='DISK'; l.size=co_
+        else: l.shadow_soft_size=co_
+        if loai=='SPOT': l.spot_size=math.radians(105); l.spot_blend=.8
+        he=3.5 if loai in('POINT','SPOT') else 1; den.append((l,toi_*he,ngay_*he))
+    # cổng sáng ở cửa sổ, lô gia: trời chiếu vào ít nhiễu hơn
+    for q,h in [(bx(a),None) for k,a,d in items if k=='wi']+g['LG']+[(q,None) for q in g['cheo']]:
+        x0,y0,x1,y1=q.bounds; ng=(x1-x0)>(y1-y0)
+        for sg in (1,-1):
+            v=(0,sg) if ng else (sg,0); m_=((x0+x1)/2+v[0]*.35,(y0+y1)/2+v[1]*.35)
+            if khoi.contains(Point(m_)): continue
+            l=bpy.data.lights.new('p','AREA'); l.shape='RECTANGLE'; l.size=max(x1-x0,y1-y0); l.size_y=2.4; l.cycles.is_portal=True; ob=bpy.data.objects.new('p',l); ob.location=((x0+x1)/2+v[0]*.16,(y0+y1)/2+v[1]*.16,1.4); ob.rotation_euler=Vector((-v[0],-v[1],0)).to_track_quat('-Z','Y').to_euler(); CO.objects.link(ob); break
+    return su,nen,den
+
+def dat_buoi(su,nen,den,ng):
+    nen.inputs[0].default_value=(.82,.9,1,1) if ng else (.10,.14,.27,1); nen.inputs[1].default_value=6 if ng else .35
+    su.energy=16 if ng else 0
+    for l,toi_,ngay_ in den: l.energy=ngay_*2 if ng else toi_; l.color=(1,.95,.88) if ng else (1,.78,.52)
+
 def xuat(g):
     M,ID,items,san,tuong,khoi,phong,mo,bx,px,py,CO,V,W,HT=[g[k] for k in 'M ID items san tuong khoi phong mo bx px py CO V W HT'.split()]
     sc=bpy.context.scene; t0=time.time()
@@ -99,36 +138,7 @@ def xuat(g):
     for n,o in OB.items():
         q=bpy.data.materials.new('b_'+n); q.use_nodes=True; nt=q.node_tree; nt.nodes.clear(); d_=nt.nodes.new('ShaderNodeBsdfDiffuse'); ou=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(d_.outputs[0],ou.inputs[0])
         cu=V[n].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value; d_.inputs[0].default_value=g['rgb'](TB[n]) if n in TB else tuple(cu); o.data.materials.clear(); o.data.materials.append(q)
-    # ---- đèn
-    wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; nen=wd.node_tree.nodes['Background']
-    hv=np.zeros(2)
-    for k,a,d in items:
-        if k in('wi','gl'):
-            b=bx(a); c=b.centroid; ng=(b.bounds[2]-b.bounds[0])>(b.bounds[3]-b.bounds[1])
-            for sg in(1,-1):
-                q=(c.x,c.y+sg*.5) if ng else (c.x+sg*.5,c.y)
-                if not khoi.contains(Point(q)): hv+=np.array([q[0]-c.x,q[1]-c.y])*b.area
-    az=math.atan2(hv[1],hv[0])+.55 if abs(hv).sum()>0 else .8
-    su=bpy.data.lights.new('s','SUN'); su.angle=math.radians(2.5); su.color=(1,.9,.76); so=bpy.data.objects.new('s',su); el=math.radians(27)
-    from mathutils import Vector
-    so.rotation_euler=Vector((-math.cos(az)*math.cos(el),-math.sin(az)*math.cos(el),-math.sin(el))).to_track_quat('-Z','Y').to_euler(); CO.objects.link(so)
-    den=[]
-    for loai,vt,co_,hg,toi_,ngay_,xoay in g['DEN']:
-        l=bpy.data.lights.new('d',{'POINT':'POINT','SPOT':'SPOT'}.get(loai,'AREA')); ob=bpy.data.objects.new('d',l); ob.location=vt; CO.objects.link(ob)
-        if loai=='RECT':
-            from mathutils import Matrix
-            l.shape='RECTANGLE'; l.size,l.size_y=co_; z=-Vector(hg).normalized(); x=Vector((math.cos(xoay),math.sin(xoay),0)); y=z.cross(x).normalized(); ob.matrix_world=Matrix.Translation(vt)@Matrix((x,y,z)).transposed().to_4x4()
-        elif loai=='DISK': l.shape='DISK'; l.size=co_
-        else: l.shadow_soft_size=co_
-        if loai=='SPOT': l.spot_size=math.radians(105); l.spot_blend=.8
-        he=3.5 if loai in('POINT','SPOT') else 1; den.append((l,toi_*he,ngay_*he))
-    # cổng sáng ở cửa sổ, lô gia: trời chiếu vào ít nhiễu hơn
-    for q,h in [(bx(a),None) for k,a,d in items if k=='wi']+g['LG']+[(q,None) for q in g['cheo']]:
-        x0,y0,x1,y1=q.bounds; ng=(x1-x0)>(y1-y0)
-        for sg in (1,-1):
-            v=(0,sg) if ng else (sg,0); m_=((x0+x1)/2+v[0]*.35,(y0+y1)/2+v[1]*.35)
-            if khoi.contains(Point(m_)): continue
-            l=bpy.data.lights.new('p','AREA'); l.shape='RECTANGLE'; l.size=max(x1-x0,y1-y0); l.size_y=2.4; l.cycles.is_portal=True; ob=bpy.data.objects.new('p',l); ob.location=((x0+x1)/2+v[0]*.16,(y0+y1)/2+v[1]*.16,1.4); ob.rotation_euler=Vector((-v[0],-v[1],0)).to_track_quat('-Z','Y').to_euler(); CO.objects.link(ob); break
+    su,nen,den=dat_den(g)
     c=sc.cycles; sc.render.engine='CYCLES'; c.samples=MAU; c.max_bounces=4; c.diffuse_bounces=4; c.sample_clamp_indirect=3; c.use_adaptive_sampling=False; c.use_denoising=True; c.caustics_reflective=False; c.caustics_refractive=False
     bk=sc.render.bake; bk.use_pass_direct=True; bk.use_pass_indirect=True; bk.use_pass_color=False; bk.margin=0; bk.use_selected_to_active=False
     OUT=os.path.join(M.ROOT,'matbang','3d'); os.makedirs(OUT,exist_ok=True)
@@ -136,9 +146,7 @@ def xuat(g):
     mau={}
     for buoi in ('ngay','toi'):
         ng=buoi=='ngay'; c.samples=MAU
-        nen.inputs[0].default_value=(.82,.9,1,1) if ng else (.10,.14,.27,1); nen.inputs[1].default_value=6 if ng else .35
-        su.energy=16 if ng else 0
-        for l,toi_,ngay_ in den: l.energy=ngay_*2 if ng else toi_; l.color=(1,.95,.88) if ng else (1,.78,.52)
+        dat_buoi(su,nen,den,ng)
         if os.environ.get('LAI') and os.path.exists('/tmp/lm_%s_%s.npy'%(ID,buoi)): luu_anh(np.load('/tmp/lm_%s_%s.npy'%(ID,buoi)),ID,buoi,OUT); continue
         im=bpy.data.images.new(buoi,KC,KC,alpha=True,float_buffer=True); im.generated_color=(0,0,0,0); im.colorspace_settings.name='Non-Color'
         for o in K:
@@ -202,16 +210,21 @@ def goc_rong(g,T_,X,Y,san,items,bx,tuong):
         for k,a,d in items:
             if k not in DI or k in('ct','pl') : continue
             b=bx(a).bounds; U=[(X_-cx)*dx+(Y_-cy)*dy+sau for X_ in b[::2] for Y_ in b[1::2]]; L_=[-(X_-cx)*dy+(Y_-cy)*dx for X_ in b[::2] for Y_ in b[1::2]]   # món đồ kê sát tường gần: tủ cao thì tránh góc này, đồ thấp thì ẩn đi
-            if min(U)<.25 and max(U)>.12 and max(L_)>-ph and min(L_)<tr and k!='tb':
-                if k in('wi','gl'): che=max(che,.32)
+            if min(U)<.25 and max(U)>(-.45 if k in('wi','gl') else .12) and max(L_)>-ph and min(L_)<tr and k!='tb':
+                if k in('wi','gl'): che=max(che,.42)
                 elif k in('wd','kit','ke','sh','st'): diem-=4
                 elif k=='bed': diem-=1.5
-                elif k!='tv': che=max(che,min(1.05,max(U)+.08))
-                else: che=max(che,min(.6,max(U)+.05))
+                elif k!='tv': che=max(che,min(1.15,max(U)+.18))
+                else: che=max(che,min(.7,max(U)+.15))
             c=bx(a).centroid; u=(c.x-cx)*dx+(c.y-cy)*dy; v=-(c.x-cx)*dy+(c.y-cy)*dx
             if -ph-.35<v<tr+.35 and -sau-.2<u<truoc+.35: diem+=(2.4 if k=='bed' and d and {'u':1,'d':3,'l':2,'r':0}[d]==h else 0)+DI[k]*(.15+.85*max(0,min(1,(u+sau)/s)))*(1.25 if d and k in('bed','sofa') and u>0 else 1)
         lech=(tr-ph)/2; x,y=cx-dx*sau-dy*lech,cy-dy*sau+dx*lech; kq.append((diem+.35*min(s,6)/max(w,1),[round(x,2),round(y,2),round(h*math.pi/2,4),round(w,2),round(s,2),round(che,2)]))
     kq.sort(key=lambda z:-z[0]); return [kq[0][1]]+([kq[1][1]] if kq[1][0]>kq[0][0]*.6 else [])
+
+def sua_dau(g):
+    """DAU=1: chỉ tính lại vùng đi và góc quay trong phần đầu tệp .bin, không dựng lại ánh sáng."""
+    p=os.path.join(g['M'].ROOT,'matbang','3d',g['ID']+'.bin'); z=gzip.decompress(open(p,'rb').read()); n=struct.unpack('<I',z[:4])[0]; d=json.loads(z[4:4+n]); d.update(di(g)); h=json.dumps(d,ensure_ascii=False,separators=(',',':')).encode(); h+=b' '*(-len(h)%4)
+    open(p,'wb').write(gzip.compress(struct.pack('<I',len(h))+h+z[4+n:],9,mtime=0)); print([(r[0],[q[5] for q in r[8]]) for r in d['r']])
 
 def di(g):
     """Vùng đi được (lưới 8 cm), điểm đứng ngắm đẹp nhất và hướng nhìn của từng phòng."""
