@@ -86,7 +86,7 @@ def lam(g):
             if u is not None and tuong_dac(f,u,R/2-.75,R/2+.75): tranh(f,u,R/2-.75,R/2-.05,1.2,2.05,so); tranh(f,u,R/2+.05,R/2+.75,1.2,2.05,so+1)
             for v in (R+.24,-.24):   # đèn cây
                 q=f(.22,.24,v-.01,v+.01); p=Point((q[0]+q[2])/2,(q[1]+q[3])/2)
-                if san.buffer(-.16).contains(p) and not vat.intersects(p.buffer(.17)) and not HO.intersects(p.buffer(.55)):
+                if san.buffer(-.16).contains(p) and not vat.intersects(p.buffer(.17)) and not HO.intersects(p.buffer(.55)) and not any(j=='pl' and p.distance(Point(px(b[0]),py(b[1])))<.45 for j,b,_ in items):
                     tru(p.x,p.y,0,.025,.14,'dong'); tru(p.x,p.y,.02,1.5,.011,'dong',bo=0); tru(p.x,p.y,1.42,1.72,.19,'denlen',.14); DEN.append(('POINT',(p.x,p.y,1.35),.12,None,16,0,0)); VC.append(p.buffer(.15)); break
         elif k=='tv':
             c=canh(x0,y0,x1,y1); f,D,R=khung(a,c); u=mat_tuong(f,R)
