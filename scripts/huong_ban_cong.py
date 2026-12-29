@@ -28,7 +28,7 @@ B = {
  'DOJI': _m(Đông_Bắc='22 23 24', Tây_Nam='08 09 10 11 27 28', Tây_Bắc='15 16 18 18A 20', Đông_Nam='31 32 33 34'),
 }
 def so_can(c):
-    m = re.match(r'^(12A|12B|15A|22A|22B|08A|\d{1,2})(12A|12B|18A|\d{2})(?![\dA-Z])', c)
+    m = re.match(r'^(12A|12B|15A|22A|22B|08A|\d{1,2})(05A|08A|12A|12B|15A|18A|\d{2})(?![\dA-Z])', c)
     return m.groups() if m else (None, None)
 def huong(p, c):
     P, C = str(p or '').upper(), str(c or '').upper().strip()

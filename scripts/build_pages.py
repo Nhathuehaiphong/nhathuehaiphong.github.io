@@ -84,7 +84,8 @@ def specs(u):
     if u.get('bdn'): a.append('Đã bao điện nước')
     if u.get('phi') and u.get('g') is not None:
         q, i = u['phi'].get('q'), u['phi'].get('i')
-        a.append('Đã bao phí quản lý, internet' if q and i else 'Đã bao phí quản lý' if q else 'Đã bao internet, chưa bao phí quản lý' if i else 'Chưa bao phí')
+        if u['phi'].get('n'): a.append('Miễn phí quản lý %s năm từ ngày bàn giao' % u['phi']['n'] + (', đã bao internet' if i else ''))
+        else: a.append('Đã bao phí quản lý, internet' if q and i else 'Đã bao phí quản lý' if q else 'Đã bao internet, chưa bao phí quản lý' if i else 'Chưa bao phí')
     return ' · '.join(x for x in a if x)
 
 def font(size, weight='Bold'):

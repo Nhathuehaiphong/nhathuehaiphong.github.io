@@ -5,7 +5,7 @@ Viết theo mét, bám vào cạnh phòng; mat_bang.py tự đổi ra đơn vị
   ct (bàn trà): ct <phòng> @ x y bán_kính · pl (cây): pl <phòng> @ x y
 Phòng: M0 M1.. = khung thông thứ mấy trong 'mo'; N1 = khung đầu của phòng N1, N1.1 = khung thứ hai.
 wl = vách mỏng · ke = mặt bếp phụ (không chậu, không bếp nấu) · wx <phòng> <từ> <đến> = cửa sổ trên tường chéo (0..1). Cửa (do), cửa sổ (wi), cửa kính lô gia (gl) tự xuyên hết bề dày tường."""
-TL = {'dj-28': 44.5, 'mn-1': 73.8, 'mn-2': 74, 'mn-01': 72.3, 'mn-12a': 80.2, 'mn-14': 87.1}  # m² để tính tỉ lệ khi bản vẽ không ghi (không hiện ra web)
+TL = {'dj-28': 44.5, 'dj-24': 70, 'dj-01': 28.2, 'dj-31': 33.3, 'dj-23': 64, 'dj-30': 63, 'dj-20': 55, 'dj-25': 75, 'dj-06': 84, 'dj-21': 93, 'dj-08a': 105, 'gc-28': 33.5, 'gc-03': 73, 'gc-05a': 80, 'mn-1': 73.8, 'mn-2': 74, 'mn-01': 72.3, 'mn-12a': 80.2, 'mn-14': 87.1}  # m² để tính tỉ lệ khi bản vẽ không ghi (không hiện ra web)
 SO = 'pl G1 @ .35 .35;'
 DO = {
 'st-b4 st-b5': """ws G2 l 1.2 .6 .6;do G2 d .35 .8;gl G1 d .3 2.2;pl G1 @ .3 .4;pl G1 @ .7 .4;pl G1 @ 2.4 .4;
@@ -82,6 +82,39 @@ bed M1 l 0 1 1.95;cab M1 l 1.35 1.2 .5;sh W2 u .5 1.4 .85;wc W2 l .95 .4 .65;bs 
 'dj-24': """sofa M0 u .2 2.2 .8;rug M0 @ .3 .8 2.2 1.8;ct M0 @ 1.4 1.65 .4;tv M0 d .3 1.8 .3;tb M0 @ 3.1 1.45 1.3 .95 ud2;kit M0 u 3.2 2.75 .6;ke M0 r .6 .9 .6;cab M0 r 1.55 .85 .7;gl M0 l .4 2.8;do W2 d .1 .75;bs W2 u .1 .8 .5;sh W2 r 0 .95 1;wc W2 r 1.2 .4 .7;
 do N1 u 3.3 .8;bed N1 d .9 1.7 2;wd N1 r 1.5 1.7 .55;tv N1 u .5 2.4 .3;wi N1 l .4 2.4;do W1 l .1 .75;bs W1 r .2 .8 .5;wc W1 r 1.35 .4 .7;sh W1 d 0 1.7 .95;
 do N2 u .1 .8;wd N2 u 1 1.4 .6;bed N2 r 1.5 1.65 2;tv N2 l 1.6 1.4 .2;do N2 l 3.55 .75;pl G1 @ .5 .4;pl G1 @ .5 .8;pl G1 @ .5 3.3;pl G2 @ .4 .5;pl G2 @ .8 .5""",
+'dj-01': """kit M0 u 5.3 2.3 .55;cab M0 u 4.6 .65 .6;tb M0 @ 3.15 .05 .7 .75 lr1;tv M0 u .6 1.5 .4;bed M1 d 1.68 1.55 2.05;wd M1 r .05 1.6 .58;cab M1 l .1 2 .5;gl G1 r .1 1.4;wi M1 l .3 1.5;do W2 u .1 .72;wc W2 r .25 .4 .65;bs W2 d .05 .8 .5;sh W2 d .92 .85 .9;pl G1 @ .4 .4""",
+'dj-31': """bed M0 l .75 1.65 2.05;tv M0 r .5 1.8 .4;tb M0 @ 3.05 3.1 .85 .7 ud1;sofa M0 l 3 1.3 .8;ct M0 @ 1.25 3.65 .28;wd M0 d 0 1.95 .58;cab M0 r 4.6 .6 .6;kit M1 r .05 1.9 .58;do W2 r .1 .75;bs W2 l .05 .85 .58;sh W2 l .95 1.05 1.05;wc W2 d 1.25 .45 .65;gl G1 d .8 2.7;pl G1 @ .4 .45;pl G1 @ .8 .45""",
+'dj-23': """sofa M0 d .2 2.1 .8;rug M0 @ .3 1.1 2.1 1.8;ct M0 @ 1.4 1.95 .38;tv M0 u .35 1.75 .35;tb M0 @ 3.35 .5 1.3 .85 ud2;cab M0 d 3.2 .9 .7;kit M0 d 4.15 1.65 .6;ke M1 d 0 1.05 .6;gl M0 l .3 2.9;
+bed N1 u .9 1.8 2.05;wd N1 r 0 1.6 .6;tv N1 d .2 2.6 .35;do N1 d 3.25 .85;wi N1 l .7 2.3;do W1 l 1.77 .75;sh W1 u 0 1.6 .9;wc W1 r 1.15 .4 .65;bs W1 d .1 1.4 .6;
+bed N2 r .9 1.6 2;wd N2 d .95 1.85 .58;do N2.1 d .05 .8;do N2 l .05 .8;tv N2 l 1.1 1.3 .2;do W2 d .1 .75;bs W2 u .05 .8 .5;sh W2 u .9 .9 .95;wc W2 r 1.2 .4 .65;ws G2 l .1 .6 .6;pl G1 @ .5 .4;pl G1 @ .5 .8;pl G1 @ .5 3.2""",
+'dj-30': """sofa M0 l .2 2.1 .85;rug M0 @ .5 .2 2 2.1;ct M0 @ 1.55 1.3 .38;tv M0 r .35 1.7 .35;cab M0 l 3.15 .95 .65;kit M0 l 4.15 1.65 .6;ke M1 l 0 1 .6;tb M0 @ 2.2 3.3 .9 1.3 lr2;gl M0 u .3 3;
+do N1 l 3.25 .85;bed N1 r .95 1.75 2.1;wd N1 d 1.55 1.62 .58;tv N1 l .4 2.4 .3;wi N1 u .4 2.2;do W1 u .72 .75;bs W1 l .05 1.4 .55;wc W1 d 1.6 .45 .65;sh W1 r 0 1.5 .9;
+do N2 l .05 .85;bed N2.1 d 1.1 1.6 2.05;wd N2.1 l 0 1.85 .58;do N2 u 3.5 .75;tv N2 u 1.9 1.4 .2;do W2 l .1 .75;bs W2 r .05 .85 .55;sh W2 r .93 .85 .95;wc W2 d .15 .45 .65;ws G2 r .1 .6 .6;pl G1 @ .4 .45;pl G1 @ .8 .45;pl G1 @ 3.1 .45""",
+'dj-20': """tb M0 @ 1.6 .4 .9 1.25 lr2;cab M0 u 0 .85 .35;sofa M0 r 2.45 1.95 .8;rug M0 @ .5 2.4 1.9 2;ct M0 @ 1.55 3.4 .38;tv M0 l 2.5 1.75 .35;gl M0 d .85 2.2;cab M1 u .02 1.02 .7;kit M1 u 1.08 1.5 .6;ke M1 r 0 1.6 .6;
+do W2 d .03 .75;bs W2.1 u .05 1.05 .55;wc W2.1 u 1.35 .45 .7;sh W2.1 r 0 1.45 1.1;do N2 u 2.12 .85;wd N2 u 0 1.95 .55;bed N2 l .95 1.55 2.05;tv N2 r .95 1.8 .3;wi N2 d .3 2.7;
+do N1.1 l .1 .82;wd N1.1 r .05 1.45 .55;bed N1 l .65 1.6 2.1;tv N1 r .6 1.7 .3;wi N1 d .4 2.7;pl G1 @ .4 .45;pl G1 @ .8 .45;pl G1 @ 2.8 .45""",
+'dj-25': """sofa M0 d .3 2 .8;rug M0 @ .4 1.4 2 1.8;ct M0 @ 1.4 2.35 .4;tv M0 u .5 1.6 .3;tb M0 @ 3.35 1.45 1.2 .85 ud2;cab M0 r 1.25 .9 .65;kit M0 r 2.2 1.08 .58;ke M0 d 3.45 1.65 .58;cab M0 d 5.13 .58 .58;gl M0 l .3 3.3;cab M2 l .05 1.5 .47;do G2 l .35 .75;ws G2 r .1 .6 .6;
+bed N1 d .85 1.7 2.05;do N1 d 3.5 .82;wd N1 r 3.05 1.4 .5;wd N1 @ 3.42 2.5 .95 .5 u;cab N1 @ 1 1.75 1.4 .4 u;wi N1 l 1.95 2.2;wx N1 .15 .85;sh W1 @ .02 .38 1.45 .75 u;do W1 l 1.95 .75;wc W1 r 1.25 .4 .65;bs W1 r 1.95 .75 .55;
+bed N2 r 1.2 1.65 2;tv N2 l 1.2 2.3 .3;wd N2 d 1.6 1.5 .55;do N2 d .68 .8;wx N2 .1 .9;do W2 u .1 .7;bs W2 r .05 .8 .55;wc W2 r 1 .4 .65;sh W2.1 d 0 1.05 .85;pl G1 @ .45 .4;pl G1 @ .45 .8;pl G1 @ .45 3.5""",
+'dj-06': """sofa M0 u .25 2.05 .8;rug M0 @ .3 .7 2.1 1.8;ct M0 @ 1.4 1.5 .38;tv M0 d .45 1.7 .35;gl M0 l .25 2.6;tb M0 @ 3.9 .35 .85 1.25 lr2;cab M1 l 0 .95 .72;kit M1 r .05 2.2 .58;ke M1 d .65 1.75 .58;cab M2 r .1 2.9 .48;cab M5 d .1 1.6 .25;
+bed N1 d 1.1 1.6 2;wd N1 r .95 1.95 .58;do N1 d 3.62 .82;wi N1 l 1.6 2.2;wx N1 .15 .9;cab N1 @ 1.15 1.45 1.5 .4 u;sh W1 @ .02 .4 1.5 .8 u;wc W1 r 1.35 .4 .65;bs W1 r 2.1 .85 .55;do W1 l 2.15 .75;do G2 d .9 .8;ws G2 l 1.2 .6 .6;
+bed N2 d .65 1.75 2;wd N2 r 1.1 1.85 .56;do N2 r .1 .8;tv N2 u .6 1.9 .3;wi N2 l .4 2.2;sh W2 u 0 1.52 .9;wc W2 r 1.2 .4 .65;bs W2 r 1.8 .85 .55;do W2 l 1.9 .75;pl G1 @ .45 .4;pl G1 @ .45 .8;pl G1 @ .45 2.8""",
+'dj-21': """tv M0 u .1 2.6 .3;sofa M0 d .2 2.5 .9;rug M0 @ .3 .8 2.5 1.8;ct M0 @ 1.4 1.75 .4;tb M0 @ 4.35 1.3 .85 1.95 lr3;gl M0 l .25 2.9;kit M3 r .05 3 .6;cab M5 d .02 .8 .6;
+bed N1 u .9 1.8 2.05;wd N1 r 0 1.95 .6;do N1.1 d .08 .85;tv N1 d .4 2.4 .4;wi N1 l .8 2.4;do W1 d .1 .75;bs W1 u .05 1.8 .6;wc W1 r .85 .4 .65;sh W1.1 d 0 .88 1.05;
+do N3 l .1 .8;bed N3 r .95 1.65 2.05;tv N3 l 1.2 1.1 .2;wd N3 d 1.2 1.6 .58;do N3.1 d .12 .82;cab N3 r .05 .8 .5;bed N2 d 1.05 1.65 2.05;wd N2 r 1.3 1.95 .58;do N2 r .1 .8;tv N2 u .4 2.2 .35;wi N2 l .3 1.4;
+do W2 u .68 .7;bs W2 l .05 1 .6;wc W2 l 1.5 .4 .68;sh W2.1 d 0 1.18 .93;do NP l .1 .8;cab NP r .05 1.75 .55;do G3 u .8 .72;ws G3 l .1 .6 .6;pl G1 @ .45 .4;pl G1 @ .45 .8;pl G1 @ .45 3""",
+'dj-08a': """sofa M0 u 4.6 2.85 .95;rug M0 @ 4.7 .8 2.7 1.8;ct M0 @ 6.05 1.75 .45;tv M3 d .05 3.1 .3;tb M0 @ 2.35 .1 1 2 lr3;cab M0 l 1 1.05 .73;kit M1 l .05 2.6 .58;ke M1 r .05 1.5 .58;do G2.1 d .13 .8;ws G2 l .3 .6 .6;gl G1 l .25 2.9;
+bed N1 d 3.05 1.6 2.1;wd N1 l 2.2 2.15 .58;do N1 d .75 .8;wi N1 r 2.5 1.8;wx N1 .15 .85;cab N1 l 1 1.1 .4;do W1 r .75 .75;sh W1 @ .03 .3 .82 1.25 u;wc W1 d 1.1 .45 .7;bs W1 d 1.75 .85 .55;
+bed N2 d 1.5 1.8 2.05;wd N2 l 1.25 2.1 .58;do N2 l .1 .8;tv N2 u 1.4 2 .28;wi N2 r .6 2.1;bed N3 d 1.5 1.75 2.05;wd N3 l 1.4 1.45 .58;cab N3 l .05 1.3 .5;tv N3 u 1.4 1.8 .25;do N3.1 u .12 .82;do N3 r 2.02 .75;
+do W2 r .1 .72;sh W2 l 0 1.5 1.1;wc W2 d 1.35 .45 .68;bs W2 d 2.1 .95 .55;pl G1 @ .45 .4;pl G1 @ .45 .8;pl G1 @ .45 3.3""",
+'gc-28': """cab M0 r .72 .7 .55;kit M0 r 1.45 1.7 .6;sofa M1 l .35 1.6 .8;rug M1 @ .6 .3 1.4 1.7;ct M1 @ 1.35 1.15 .3;tb M1 @ 3.2 .95 .72 .7 ud1;gl N1 u .15 3;bed N1 l .65 1.8 2.05;wd N1 r 0 1.45 .58;tv N1 r 1.5 1.5 .45;gl N1 d .9 2.4;
+do W2 r 1.1 .75;sh W2 u 0 1 1.05;wc W2 u 1.3 .4 .65;bs W2 l 1.1 .85 .55;ws G1 l .2 .6 .6;pl G1 @ 3.1 .5""",
+'gc-03': """kit M3 d .65 1.65 .6;ke M0 l 1.85 2.05 .6;cab M3 d 2.33 .88 .62;tb M0 @ 2.85 1.05 .85 1.35 lr2;cab M0 u .05 1.15 .35;sofa M1 d .1 2.2 .85;rug M1 @ .1 .6 2.2 1.5;ct M1 @ 1.15 1.3 .32;tv M1 u .1 2.4 .3;gl M1 r .3 2.4;
+do N2 l 2 .85;wd N2 l 0 1.85 .55;bed N2 u 1.45 1.65 2.05;tv N2 d 1.5 1.7 .28;wi N2 r .5 2;do W2 d 1.1 .75;bs W2 u 1.1 .85 .55;sh W2 u 0 1 .95;wc W2 l 1.1 .4 .65;
+do N1 u .6 .85;wd N1 @ 1.25 1 .55 1.98 l;bed N1 d 2.25 1.8 2.05;tv N1 u 2.25 2 .3;gl N1 r .3 2.4;cab N1 d 0 1.1 .5;do W1 r .75 .75;wc W1 u .3 .4 .65;bs W1 u .95 1.3 .55;sh W1 d .6 1.7 .75;sh W1.1 d 0 .65 1.2;ws G1 d .1 .6 .6;pl G1 @ .5 .5;pl G1 @ .5 .9""",
+'gc-05a': """kit M0 r .05 1.95 .6;ke M0 u 1.5 .85 .55;cab M0 r 2.1 .9 .68;cab M0 l 1.3 2 .33;tb M0 @ 1.55 3.95 1.35 .85 ud2;sofa M0 r 5.55 2.3 .85;rug M0 @ .6 5.7 1.9 2;ct M0 @ 1.4 6.7 .32;tv M0 l 5.7 2 .3;gl M0 d .6 2.2;cab M2 l .15 1.65 .55;sofa M2 l 2.05 1.5 .7;do G2 u .73 .7;ws G2 l .3 .6 .6;
+do W1 r .95 .75;sh W1 l 0 .9 1.1;bs W1 l .97 .85 .6;wc W1 u 1.45 .4 .65;sh W1 d .3 1.75 .72;bed N1 l .6 1.7 2.05;tv N1 r .95 1.6 .28;wi N1 d 1.5 1.3;wd N1.1 r 1.25 1.8 .55;do N1.2 r .07 .88;
+do W2 u 1.2 .75;wc W2 l .3 .4 .65;sh W2 d .4 .85 .9;bs W2 d 1.3 .72 .55;do N2.1 u .07 .88;wd N2 u 0 1.95 .58;bed N2 l 1.2 1.6 2;tv N2 r 1.2 1.2 .3;wi N2 d 1 1.2;pl G1 @ .4 .6;pl G1 @ 2 .6""",
 'mn-1': """cab N1 l .05 .9 .5;bed N1 l 1.2 1.6 2;wd N1 d 0 1.8 .55;do N1 d 2.02 .75;wi N1 u .8 1.5;do W1 r .15 .75;bs W1 l .1 .8 .5;wc W1 l 1.1 .4 .65;sh W1 d .3 1.5 1;
 wi N2 u .3 1.5;bed N2 u .02 1.15 1.95;cab N2 u 1.25 .95 .5;wd N2 l 3 1.5 .55;do N2 d 1.3 .8;do W2 u 1.1 .75;wc W2 l .3 .4 .65;sh W2 d 0 1.05 1;bs W2 d 1.25 .75 .5;
 gl M0 u .4 2;sofa M0 l .3 2 .8;rug M0 @ .7 .3 1.6 2;ct M0 @ 1.2 1.3 .35;tv M0 r .4 1.9 .35;kit M3 d 3.1 2.5 .6;cab M3 d 2.15 .85 .65;cab M3 l .1 1.7 .35;tb M2 @ 5.4 .3 1.6 .8 ud2;ws G2 u .3 .6 .6;do G2 d .2 .8;pl G1 @ .4 .5;pl G1 @ .8 .5;pl G1 @ 2.3 .5""",
