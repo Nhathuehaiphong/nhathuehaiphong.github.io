@@ -226,3 +226,5 @@
 - Không đăng ảnh có dòng chữ "Nội dung tạo bằng AI" ở góc (31/12/2026): đã gỡ 5 ảnh của VM-423, VM-425, VM-428, VM-429; chỉ thay bằng ảnh chụp thật, không xóa dòng chữ rồi đăng lại.
 
 - Lạch Tray Tầng 3 (304), thêm 31/12/2026: `dn` có thêm `sg` (phí dịch vụ gồm gửi xe máy, thang máy, vệ sinh hành lang) và `i` (miễn phí internet). Thiếu `wu` / `su` nghĩa là chưa rõ tính theo người, phòng hay tháng, không đoán.
+
+- `dn.dd`: số buổi dọn phòng miễn phí mỗi tuần (thêm 31/12/2026, VM-225).
