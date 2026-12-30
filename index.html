@@ -984,9 +984,9 @@ $('xbody').addEventListener('click',async e=>{
 /* --- 2. So sánh căn --- */
 let cmp=[];
 const cmpUrl=()=>SURL+'/#ss-'+cmp.map(i=>slug(units[i]).slice(4)).join('~');
-function cmpSync(){document.querySelectorAll('#grid article[data-i]').forEach(a=>{const i=+a.dataset.i,car=a.querySelector('.car');if(!car)return;let b=car.querySelector('.cmpk');if(!b){b=document.createElement('button');b.type='button';b.className='cmpk';b.dataset.i=i;car.appendChild(b)}const on=cmp.includes(i);b.setAttribute('aria-pressed',on);b.innerHTML=`<i>${on?'✓':''}</i>So sánh giá`});
-  dcmpSync();
-  $('cbar').hidden=cmp.length===0;$('ctxt').textContent=`${cmp.length}/3 căn`;$('cgo').disabled=cmp.length<2;$('cgo').style.opacity=cmp.length<2?.5:1}
+/* 31/12/2026 anh bỏ nút So sánh giá trên thẻ, trang chi tiết và thanh dưới; link #ss- cũ vẫn mở được bảng */
+function cmpSync(){dcmpSync();
+  $('cbar').hidden=true;$('ctxt').textContent=`${cmp.length}/3 căn`;$('cgo').disabled=cmp.length<2;$('cgo').style.opacity=cmp.length<2?.5:1}
 new MutationObserver(()=>cmpSync()).observe($('grid'),{childList:true,subtree:false});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.cmpk');if(!b)return;e.stopPropagation();const i=+b.dataset.i;
   if(cmp.includes(i))cmp=cmp.filter(x=>x!==i);else{if(cmp.length>=3){toast('So sánh tối đa 3 căn');return}cmp.push(i)}cmpSync()},true);
@@ -1005,7 +1005,7 @@ ${row('Diện tích',u=>u.dt?`<span class="${dts.length>1&&u.dt===maxDt?'best':'
 ${row('Số WC',u=>u.wc?esc(u.wc):'–')}
 ${row('Hướng',u=>esc(u.h||'–'))}
 ${row('Tình trạng',u=>esc(u.s==='Trống'?'Trống':stTxt(u)))}
-${row('',(u,i)=>`<button type="button" class="op" data-i="${i}">Xem chi tiết</button><button type="button" class="op rm" data-rm="${i}">Bỏ khỏi so sánh</button>`)}
+${row('',(u,i)=>`<button type="button" class="op" data-i="${i}">Xem chi tiết</button>`)}
 </tbody></table></div>
 <button type="button" class="go" id="cclink">Copy link so sánh gửi khách</button>
 ${dGuest?'':'<button type="button" class="go alt" id="cctext">Copy tin so sánh (kèm link)</button>'}
@@ -1050,7 +1050,7 @@ function openNews(){xOpen('Bản tin căn mới cho nhóm CTV',`<textarea id="nt
 })();
 /* nút Tạo bài đăng trong trang chi tiết (chỉ CTV) */
 document.addEventListener('click',e=>{if(e.target.closest('#dpost')){openPost(dcur)}});
-new MutationObserver(()=>{if($('dbox').hidden||$('dcmp'))return;const a=document.querySelector('#dsh .dact');if(!a)return;
+if(false)new MutationObserver(()=>{if($('dbox').hidden||$('dcmp'))return;const a=document.querySelector('#dsh .dact');if(!a)return;
   const c=document.createElement('button');c.type='button';c.className='btn ghost'+(dGuest?' wide':'');c.id='dcmp';a.appendChild(c);dcmpSync()}).observe($('dsh'),{childList:true});
 /* mở theo link: #ss-... (so sánh) và #du-an-... (dự án) */
 function fromHash2(){const h=location.hash.slice(1);
@@ -1671,6 +1671,7 @@ html body .bar .wrap{padding-block:8px 10px!important;gap:8px!important}
 html body #nhseg button{min-height:42px!important}html body .bar .wrap{grid-template-columns:1fr 1fr!important}html body .bar .f:first-child,html body .bar .f:nth-child(n){grid-column:auto!important}html body .bar #nhbox{grid-column:1/-1!important}
 html body .bar .f select,html body .bar .f input{height:44px!important;min-height:44px!important}html body .bar .f select{padding-left:10px!important;padding-right:24px!important;background-position:right 8px center!important;font-size:15px!important}html body .bar .mrow{grid-column:auto!important}html body .bar .mbtn{min-height:44px!important;height:44px!important;font-size:14px!important;padding:0 6px!important;white-space:nowrap}
 html body main{padding-top:10px!important}html body #qf{padding-bottom:8px;margin-bottom:0}html body .count{margin-bottom:8px!important}}
+html body .dact>.btn:nth-child(3):last-child{grid-column:1/-1}
 /* Trái tim lưu căn + gửi danh sách */
 .tim{position:absolute;right:10px;bottom:10px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
 .tim svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}.tim[aria-pressed=true]{color:#d12c3f}.tim[aria-pressed=true] svg{fill:currentColor}
