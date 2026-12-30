@@ -201,3 +201,8 @@
 - Bỏ chế độ khách: ai mở link nào cũng thấy đủ Copy tin, Lưu ảnh, Copy link, So sánh giá. Không tách link khách và link CTV nữa. `dLink` trong index.html chỉ dùng để đếm lượt xem.
 - Tên căn giữ kiểu cũ ("Tầng 23 · Tulip"), loại căn và diện tích để ở hàng thông số bên dưới. Đã thử ghép vào tên, anh chê loạn, không làm lại.
 - Bỏ câu "cập nhật mỗi ngày" ở mọi ngôn ngữ.
+
+## Trái tim lưu căn, đầu trang gọn (anh chốt 30/12/2026)
+- Đầu trang: bỏ câu giới thiệu, bảng 5 số thu thành một dòng "trống · sắp trống · Full", ô lọc xếp 2 cột. Lọc nhanh có thêm "Trên 20 triệu". Bỏ 3 số lượt xem / copy / lưu ảnh trên thẻ căn (vẫn đếm ở GoatCounter).
+- Nút tim: lưu tối đa 20 căn trong localStorage `canDaLuu`, mỗi máy một danh sách riêng. "Đã lưu" mở bảng gửi: ảnh ghép (6 căn một ảnh), tin nhắn KHÔNG có link, và link danh sách `#ds-...`.
+- Khách sợ lừa đảo nên ngại bấm link: ưu tiên ảnh và chữ, link chỉ để phụ. Ảnh, tin không ghi tên hay SĐT của chủ web; chỉ hiện SĐT mà CTV tự nhập ở cuối trang.
