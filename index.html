@@ -1125,11 +1125,11 @@ async function anh(ds){/* mỗi ảnh tối đa 6 căn, 2 cột */
 /* --- bảng căn đã lưu / danh sách nhận qua link --- */
 let nay=[],files=null,lan=0,urls=[];
 function mo(ds,nhan){nay=ds;files=null;const l=++lan;urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
-  xOpen(nhan?`${ds.length} căn gửi cho bạn`:`Căn đã lưu (${ds.length})`,`<div class="dsn"><button type="button" class="ch1" id="dsanh" disabled>Đang ghép ảnh…</button><button type="button" class="ch2" id="dstin">Copy tin nhắn (không có link)</button><button type="button" class="nho" id="dslink">Copy link danh sách</button></div>
+  xOpen(nhan?`${ds.length} căn gửi cho bạn`:`Căn đã lưu (${ds.length})`,`<div class="dsn"><button type="button" class="ch1" id="dsanh" disabled>Đang chuẩn bị ảnh…</button><button type="button" class="ch2" id="dstin">Copy tin nhắn (không có link)</button><button type="button" class="nho" id="dslink">Copy link danh sách</button></div>
 ${nhan?'':'<p class="dsg">Khách ngại bấm link thì gửi ảnh và tin nhắn là đủ: giá, diện tích, tình trạng đều có sẵn trong ảnh.</p>'}
 <ul class="ds">${ds.map(i=>{const u=units[i];return `<li>${u.im&&u.im[0]?`<img class="a" src="${esc(u.im[0])}" alt="">`:'<span class="a"></span>'}<button type="button" class="o" data-mo="${i}"><b>${esc(pname(u.p))} · ${esc(disp(u))}</b><em>${esc(priceTxt(u))}</em><br>${esc(ct(u))}<br><span class="${u.s==='Full'?'fu':''}">${esc(tt(u))}</span></button>${nhan?'':`<button type="button" class="r" data-bo="${i}" aria-label="Bỏ căn này">✕</button>`}</li>`}).join('')}</ul>
 <div class="dsx" id="dsx"></div>`);
-  anh(ds).then(f=>{if(l!==lan||!$('dsanh'))return;files=f;const b=$('dsanh');b.disabled=false;b.textContent=f.length>1?`Gửi ${f.length} ảnh ghép qua Zalo`:'Gửi 1 ảnh ghép qua Zalo';urls=f.map(x=>URL.createObjectURL(x));$('dsx').innerHTML=urls.map(u=>`<img src="${u}" alt="Ảnh ghép các căn đã lưu">`).join('')}).catch(()=>{const b=$('dsanh');if(l===lan&&b)b.textContent='Chưa ghép được ảnh'})}
+  anh(ds).then(f=>{if(l!==lan||!$('dsanh'))return;files=f;const b=$('dsanh');b.disabled=false;b.textContent='Gửi ảnh tổng hợp'+(f.length>1?` (${f.length} ảnh)`:'');urls=f.map(x=>URL.createObjectURL(x));$('dsx').innerHTML=urls.map(u=>`<img src="${u}" alt="Ảnh ghép các căn đã lưu">`).join('')}).catch(()=>{const b=$('dsanh');if(l===lan&&b)b.textContent='Chưa tạo được ảnh'})}
 $('timbar').addEventListener('click',()=>mo(con(),false));
 $('xbody').addEventListener('click',async e=>{const q=s=>e.target.closest(s);let b;
   if(b=q('[data-bo]')){const k=key(units[+b.dataset.bo]);luu=luu.filter(x=>x!==k);ghi();ve();const d=con();d.length?mo(d,false):xClose();return}
@@ -1138,7 +1138,7 @@ $('xbody').addEventListener('click',async e=>{const q=s=>e.target.closest(s);let
   if(q('#dslink')){const ok=await copyText(lk(nay));toast(ok?'Đã copy link danh sách':lk(nay));return}
   if(q('#dsanh')&&files){window.gcEv&&gcEv('gui-danh-sach','Gửi ảnh '+nay.length+' căn');
     if(navigator.canShare&&navigator.canShare({files})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files});return}catch(x){if(x&&x.name==='AbortError')return}}
-    urls.forEach((u,i)=>{const a=document.createElement('a');a.href=u;a.download=files[i].name;document.body.appendChild(a);a.click();a.remove()});toast('Đã tải ảnh ghép về máy')}});
+    urls.forEach((u,i)=>{const a=document.createElement('a');a.href=u;a.download=files[i].name;document.body.appendChild(a);a.click();a.remove()});toast('Đã tải ảnh về máy')}});
 window.__moDs=h=>{const ds=[...new Set(h.split('~').map(find).filter(i=>i>=0))].slice(0,MAX);if(ds.length)mo(ds,true)};
 /* --- dòng tóm tắt thay bảng 5 số --- */
 const NG={vi:['trống','sắp trống','Full'],en:['available','available soon','rented'],ja:['空室','まもなく空室','成約済み'],ko:['공실','곧 공실','계약 완료'],zh:['空置','即将空出','已出租']};
