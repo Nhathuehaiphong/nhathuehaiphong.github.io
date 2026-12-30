@@ -559,14 +559,14 @@ const PERKS=[
 const FIT={'Studio':'Phù hợp 1–2 người ở, người đi làm, sinh viên, chuyên gia độc thân','1 ngủ':'Phù hợp 1–2 người ở, cặp đôi trẻ, người đi làm, chuyên gia','1 ngủ +':'Phù hợp 2–3 người ở, vợ chồng trẻ có con nhỏ, chuyên gia','2 ngủ':'Phù hợp 3–4 người ở: gia đình nhỏ, nhóm bạn ở ghép, chuyên gia','2 ngủ +':'Phù hợp 4–5 người ở: gia đình, ở ghép, chuyên gia cần thêm phòng làm việc','3 ngủ':'Phù hợp 5–6 người ở: gia đình đông người, nhóm chuyên gia ở ghép','3 ngủ Duplex':'Phù hợp 5–6 người ở: gia đình đông người, nhóm chuyên gia ở ghép','Dualkey':'Phù hợp gia đình nhiều thế hệ hoặc nhóm ở ghép cần không gian riêng'};
 const hash=t=>[...t].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
 const LINE='━━━━━━━━━━━━━━';
-/* dn: tiền điện, nước, phí dịch vụ chưa gồm trong giá thuê. e = đồng/số điện; w = tiền nước, wu: p phòng, n người, t tháng; w=0 là miễn phí; s = phí dịch vụ, su như wu */
-const DNT={vi:{e:'Điện',w:'nước',s:'phí dịch vụ',k:'/số',p:'/phòng',n:'/người',t:'/tháng',f:'miễn phí nước'},
-en:{e:'Electricity',w:'water',s:'service fee',k:'/kWh',p:'/room',n:'/person',t:'/month',f:'free water'},
-ja:{e:'電気',w:'水道',s:'サービス料',k:'/kWh',p:'/部屋',n:'/人',t:'/月',f:'水道無料'},
-ko:{e:'전기',w:'수도',s:'서비스비',k:'/kWh',p:'/방',n:'/인',t:'/월',f:'수도 무료'},
-zh:{e:'电费',w:'水费',s:'服务费',k:'/度',p:'/间',n:'/人',t:'/月',f:'水费全免'}};
+/* dn: tiền điện, nước, phí dịch vụ chưa gồm trong giá thuê. e = đồng/số điện; w = tiền nước, wu: p phòng, n người, t tháng; w=0 là miễn phí; s = phí dịch vụ, su như wu; thiếu wu/su là chưa rõ tính theo gì; sg: phí dịch vụ gồm gửi xe máy, thang máy, vệ sinh hành lang; i: miễn phí internet */
+const DNT={vi:{e:'Điện',w:'nước',s:'phí dịch vụ',k:'/số',p:'/phòng',n:'/người',t:'/tháng',f:'miễn phí nước',g:'gồm gửi xe máy, thang máy, vệ sinh hành lang',i:'miễn phí internet'},
+en:{e:'Electricity',w:'water',s:'service fee',k:'/kWh',p:'/room',n:'/person',t:'/month',f:'free water',g:'incl. motorbike parking, elevator, hallway cleaning',i:'free internet'},
+ja:{e:'電気',w:'水道',s:'サービス料',k:'/kWh',p:'/部屋',n:'/人',t:'/月',f:'水道無料',g:'バイク駐輪・エレベーター・共用廊下清掃込み',i:'インターネット無料'},
+ko:{e:'전기',w:'수도',s:'서비스비',k:'/kWh',p:'/방',n:'/인',t:'/월',f:'수도 무료',g:'오토바이 주차·엘리베이터·복도 청소 포함',i:'인터넷 무료'},
+zh:{e:'电费',w:'水费',s:'服务费',k:'/度',p:'/间',n:'/人',t:'/月',f:'水费全免',g:'含摩托车停车、电梯、走廊清洁',i:'免费网络'}};
 const dnT=(u,l)=>{const d=u.dn;if(!d||u.bdn)return'';const X=DNT[l||lang]||DNT.vi,vi=X===DNT.vi,f=v=>v.toLocaleString(vi?'de-DE':'en-US')+(vi?'đ':' VND');
-  return [d.e?`${X.e} ${f(d.e)}${X.k}`:'',d.w===0?X.f:d.w?`${X.w} ${f(d.w)}${X[d.wu]}`:'',d.s?`${X.s} ${f(d.s)}${X[d.su]}`:''].filter(Boolean).join(' · ')};
+  return [d.e?`${X.e} ${f(d.e)}${X.k}`:'',d.w===0?X.f:d.w?`${X.w} ${f(d.w)}${X[d.wu]||''}`:'',d.s?`${X.s} ${f(d.s)}${X[d.su]||''}${d.sg?` (${X.g})`:''}`:'',d.i?X.i:''].filter(Boolean).join(' · ')};
 const dnH=u=>{const t=dnT(u);return t?`<p class="bdn dn">⚡💧 ${esc(t)}</p>`:''};
 /* bdn: giá thuê đã bao điện nước */
 const BDN={vi:'Đã bao điện nước',en:'Electricity & water included',ja:'電気・水道代込み',ko:'전기·수도 요금 포함',zh:'含水电费'};const bdnT=()=>BDN[lang]||BDN.vi;/* nt ở căn Full: ngày khách trả căn, YYYY-MM-DD hoặc YYYY-MM khi chỉ biết tháng */

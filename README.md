@@ -224,3 +224,5 @@
 - Ảnh homestay không được lộ tên chủ nhà (31/12/2026): gương trong ảnh 1 và 2 của LA-11 có in tên chủ, đã xóa chữ, dùng file `hs-la-11-1m.jpg`, `hs-la-11-2m.jpg`; không thay lại bằng ảnh gốc. Ảnh mới phải xem bằng mắt gương, biển, thẻ wifi, giấy dán cửa trước khi đẩy.
 
 - Không đăng ảnh có dòng chữ "Nội dung tạo bằng AI" ở góc (31/12/2026): đã gỡ 5 ảnh của VM-423, VM-425, VM-428, VM-429; chỉ thay bằng ảnh chụp thật, không xóa dòng chữ rồi đăng lại.
+
+- Lạch Tray Tầng 3 (304), thêm 31/12/2026: `dn` có thêm `sg` (phí dịch vụ gồm gửi xe máy, thang máy, vệ sinh hành lang) và `i` (miễn phí internet). Thiếu `wu` / `su` nghĩa là chưa rõ tính theo người, phòng hay tháng, không đoán.
