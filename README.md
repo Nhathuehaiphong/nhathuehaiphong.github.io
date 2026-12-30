@@ -222,3 +222,5 @@
 - Ghép ảnh trên canvas phải lấy ảnh qua `anhChac` (cả hai trang), không vẽ thẳng từ `new Image()`: Safari trên iPhone có lúc vẽ ra ô trống.
 
 - Ảnh homestay không được lộ tên chủ nhà (31/12/2026): gương trong ảnh 1 và 2 của LA-11 có in tên chủ, đã xóa chữ, dùng file `hs-la-11-1m.jpg`, `hs-la-11-2m.jpg`; không thay lại bằng ảnh gốc. Ảnh mới phải xem bằng mắt gương, biển, thẻ wifi, giấy dán cửa trước khi đẩy.
+
+- Không đăng ảnh có dòng chữ "Nội dung tạo bằng AI" ở góc (31/12/2026): đã gỡ 5 ảnh của VM-423, VM-425, VM-428, VM-429; chỉ thay bằng ảnh chụp thật, không xóa dòng chữ rồi đăng lại.
