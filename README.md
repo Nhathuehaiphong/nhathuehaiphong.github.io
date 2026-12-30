@@ -203,7 +203,7 @@
 - Bỏ câu "cập nhật mỗi ngày" ở mọi ngôn ngữ.
 
 ## Trái tim lưu căn, đầu trang gọn (anh chốt 30/12/2026)
-- Đầu trang: bỏ câu giới thiệu, bảng 5 số thu thành dòng to "289 căn hộ · 14 dự án" (anh yêu cầu có tổng số căn) và dòng nhỏ "trống · sắp trống · Full", ô lọc xếp 2 cột. Lọc nhanh có thêm "Trên 20 triệu". Bỏ 3 số lượt xem / copy / lưu ảnh trên thẻ căn (vẫn đếm ở GoatCounter).
+- Đầu trang: bỏ câu giới thiệu, bảng 5 số thu thành một dòng cùng cỡ chữ "289 căn hộ · trống · sắp trống · Full" (anh chốt 31/12, không ghi số dự án), ô lọc xếp 2 cột. Lọc nhanh có thêm "Trên 20 triệu". Bỏ 3 số lượt xem / copy / lưu ảnh trên thẻ căn (vẫn đếm ở GoatCounter).
 - Nút tim: lưu tối đa 20 căn trong localStorage `canDaLuu`, mỗi máy một danh sách riêng. "Đã lưu" mở bảng gửi: ảnh ghép (6 căn một ảnh), tin nhắn KHÔNG có link, và link danh sách `#ds-...`.
 - Khách sợ lừa đảo nên ngại bấm link: ưu tiên ảnh và chữ, link chỉ để phụ. Ảnh, tin không ghi tên hay SĐT của chủ web; chỉ hiện SĐT mà CTV tự nhập ở cuối trang.
 - Chữ trên nút (anh chốt 31/12/2026): "Lưu Ảnh Tổng Hợp", "Copy Tin", "Ghép Căn Cho Khách", "Lưu Ảnh". Tin danh sách mở đầu bằng 🏢.
