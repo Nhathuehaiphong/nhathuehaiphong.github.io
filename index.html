@@ -100,7 +100,7 @@ h1{font-size:clamp(22px,3.2vw,30px);line-height:1.15;margin:0 0 4px;font-weight:
 <div class="f"><label for="sort" data-t="lSort">Sắp xếp</label><select id="sort"><option value="n">Nổi bật</option><option value="m">Hàng mới về</option><option value="p">Giá tăng dần</option><option value="pd">Giá giảm dần</option><option value="a">Theo dự án</option></select></div>
 <div class="row" id="tw" aria-label="Tòa" hidden></div>
 <div class="row" id="pn" aria-label="Loại căn" hidden></div>
-<div class="mrow"><button class="mbtn" id="mopen" type="button">🎯 Ghép căn theo nhu cầu khách</button></div>
+<div class="mrow"><button class="mbtn" id="mopen" type="button">Ghép Căn Cho Khách</button></div>
 </div></nav>
 <style>
 .mrow{grid-column:1/-1;display:flex}
@@ -416,7 +416,7 @@ const isCTV=true;
 
 const DIRW={en:{'Đông':'East','Tây':'West','Nam':'South','Bắc':'North'},ja:{'Đông':'東','Tây':'西','Nam':'南','Bắc':'北'},ko:{'Đông':'동','Tây':'서','Nam':'남','Bắc':'북'},zh:{'Đông':'东','Tây':'西','Nam':'南','Bắc':'北'}};
 let lang='vi';try{lang=localStorage.getItem('ctvLang')||'vi'}catch(e){}if(!UI[lang])lang='vi';
-const BTX={tin:{vi:'Copy tin',en:'Copy text',ja:'文をコピー',ko:'글 복사',zh:'复制文案'},anh:{vi:'Lưu ảnh',en:'Save photos',ja:'写真を保存',ko:'사진 저장',zh:'保存照片'}};const bTx=k=>BTX[k][lang]||BTX[k].vi;const BLB={grid:{vi:'Tạo ảnh ghép',en:'Make collages',ja:'コラージュを作る',ko:'콜라주 만들기',zh:'生成拼图'},all:{vi:'Tải hết ảnh về',en:'Save all photos',ja:'全ての写真を保存',ko:'사진 모두 저장',zh:'保存全部照片'}};const bLbl=k=>BLB[k][lang]||BLB[k].en;const BTT={tin:{vi:'Copy tin gửi khách',en:'Copy listing text'},anh:{vi:'Lưu ảnh căn',en:'Save unit photos'}};
+const BTX={tin:{vi:'Copy Tin',en:'Copy text',ja:'文をコピー',ko:'글 복사',zh:'复制文案'},anh:{vi:'Lưu Ảnh',en:'Save photos',ja:'写真を保存',ko:'사진 저장',zh:'保存照片'}};const bTx=k=>BTX[k][lang]||BTX[k].vi;const BLB={grid:{vi:'Tạo ảnh ghép',en:'Make collages',ja:'コラージュを作る',ko:'콜라주 만들기',zh:'生成拼图'},all:{vi:'Tải hết ảnh về',en:'Save all photos',ja:'全ての写真を保存',ko:'사진 모두 저장',zh:'保存全部照片'}};const bLbl=k=>BLB[k][lang]||BLB[k].en;const BTT={tin:{vi:'Copy tin gửi khách',en:'Copy listing text'},anh:{vi:'Lưu ảnh căn',en:'Save unit photos'}};
 const _t=(k,...a)=>{const v=(UI[lang]&&UI[lang][k]!==undefined?UI[lang][k]:UI.vi[k]);return typeof v==='function'?v(...a):v};
 const typeL=x=>lang==='vi'?x:(TYPEL[lang]?.[x]||x);
 const pnL=pn=>{if(lang==='vi'||!pn)return pn;if(pn==='Studio'||pn==='Dualkey')return typeL(pn);const m=pn.match(/^(\d)\s*ngủ\s*(\+)?/);if(!m)return pn;const b=typeL(m[1]+' ngủ');return b+(m[2]?(lang==='en'?' + study':lang==='ja'?'＋書斎':lang==='ko'?' + 서재':'+书房'):'')};
@@ -1125,11 +1125,11 @@ async function anh(ds){/* mỗi ảnh tối đa 6 căn, 2 cột */
 /* --- bảng căn đã lưu / danh sách nhận qua link --- */
 let nay=[],files=null,lan=0,urls=[];
 function mo(ds,nhan){nay=ds;files=null;const l=++lan;urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
-  xOpen(nhan?`${ds.length} căn gửi cho bạn`:`Căn đã lưu (${ds.length})`,`<div class="dsn"><button type="button" class="ch1" id="dsanh" disabled>Đang chuẩn bị ảnh…</button><button type="button" class="ch2" id="dstin">Copy tin nhắn (không có link)</button><button type="button" class="nho" id="dslink">Copy link danh sách</button></div>
+  xOpen(nhan?`${ds.length} căn gửi cho bạn`:`Căn đã lưu (${ds.length})`,`<div class="dsn"><button type="button" class="ch1" id="dsanh" disabled>Đang chuẩn bị ảnh…</button><button type="button" class="ch2" id="dstin">Copy Tin</button><button type="button" class="nho" id="dslink">Copy link danh sách</button></div>
 ${nhan?'':'<p class="dsg">Khách ngại bấm link thì gửi ảnh và tin nhắn là đủ: giá, diện tích, tình trạng đều có sẵn trong ảnh.</p>'}
 <ul class="ds">${ds.map(i=>{const u=units[i];return `<li>${u.im&&u.im[0]?`<img class="a" src="${esc(u.im[0])}" alt="">`:'<span class="a"></span>'}<button type="button" class="o" data-mo="${i}"><b>${esc(pname(u.p))} · ${esc(disp(u))}</b><em>${esc(priceTxt(u))}</em><br>${esc(ct(u))}<br><span class="${u.s==='Full'?'fu':''}">${esc(tt(u))}</span></button>${nhan?'':`<button type="button" class="r" data-bo="${i}" aria-label="Bỏ căn này">✕</button>`}</li>`}).join('')}</ul>
 <div class="dsx" id="dsx"></div>`);
-  anh(ds).then(f=>{if(l!==lan||!$('dsanh'))return;files=f;const b=$('dsanh');b.disabled=false;b.textContent='Gửi ảnh tổng hợp'+(f.length>1?` (${f.length} ảnh)`:'');urls=f.map(x=>URL.createObjectURL(x));$('dsx').innerHTML=urls.map(u=>`<img src="${u}" alt="Ảnh ghép các căn đã lưu">`).join('')}).catch(()=>{const b=$('dsanh');if(l===lan&&b)b.textContent='Chưa tạo được ảnh'})}
+  anh(ds).then(f=>{if(l!==lan||!$('dsanh'))return;files=f;const b=$('dsanh');b.disabled=false;b.textContent='Lưu Ảnh Tổng Hợp'+(f.length>1?` (${f.length} ảnh)`:'');urls=f.map(x=>URL.createObjectURL(x));$('dsx').innerHTML=urls.map(u=>`<img src="${u}" alt="Ảnh ghép các căn đã lưu">`).join('')}).catch(()=>{const b=$('dsanh');if(l===lan&&b)b.textContent='Chưa tạo được ảnh'})}
 $('timbar').addEventListener('click',()=>mo(con(),false));
 $('xbody').addEventListener('click',async e=>{const q=s=>e.target.closest(s);let b;
   if(b=q('[data-bo]')){const k=key(units[+b.dataset.bo]);luu=luu.filter(x=>x!==k);ghi();ve();const d=con();d.length?mo(d,false):xClose();return}
@@ -1143,7 +1143,7 @@ window.__moDs=h=>{const ds=[...new Set(h.split('~').map(find).filter(i=>i>=0))].
 /* --- dòng tóm tắt thay bảng 5 số --- */
 const NG={vi:['trống','sắp trống','Full'],en:['available','available soon','rented'],ja:['空室','まもなく空室','成約済み'],ko:['공실','곧 공실','계약 완료'],zh:['空置','即将空出','已出租']};
 const tom=document.createElement('p');tom.id='tomtat';$('upd').before(tom);
-function tomtat(){if(!units.length)return;const w=NG[lang]||NG.vi,n=x=>units.filter(u=>u.s===x).length,TG={vi:['căn hộ','dự án'],en:['apartments','projects'],ja:['物件','プロジェクト'],ko:['매물','프로젝트'],zh:['套公寓','个项目']}[lang]||['căn hộ','dự án'],h=`<span class="tong"><b>${units.length}</b> ${TG[0]} · <b>${new Set(units.map(u=>u.p)).size}</b> ${TG[1]}</span><span class="t"><b>${n('Trống')}</b> ${w[0]}</span> · <b>${n('Sắp Trống')}</b> ${w[1]} · <span class="fl"><b>${n('Full')}</b> ${w[2]}</span>`;if(tom.innerHTML!==h)tom.innerHTML=h;const m=$('mopen');if(lang==='vi'&&m)m.textContent='Ghép căn cho khách';if(lang==='vi')$('q').placeholder='Tìm tòa, tầng'}
+function tomtat(){if(!units.length)return;const w=NG[lang]||NG.vi,n=x=>units.filter(u=>u.s===x).length,TG={vi:['căn hộ','dự án'],en:['apartments','projects'],ja:['物件','プロジェクト'],ko:['매물','프로젝트'],zh:['套公寓','个项目']}[lang]||['căn hộ','dự án'],h=`<span class="tong"><b>${units.length}</b> ${TG[0]} · <b>${new Set(units.map(u=>u.p)).size}</b> ${TG[1]}</span><span class="t"><b>${n('Trống')}</b> ${w[0]}</span> · <b>${n('Sắp Trống')}</b> ${w[1]} · <span class="fl"><b>${n('Full')}</b> ${w[2]}</span>`;if(tom.innerHTML!==h)tom.innerHTML=h;const m=$('mopen');if(lang==='vi'&&m)m.textContent='Ghép Căn Cho Khách';if(lang==='vi')$('q').placeholder='Tìm tòa, tầng'}
 new MutationObserver(tomtat).observe($('grid'),{childList:true});tomtat();ve();
 })();
 }
