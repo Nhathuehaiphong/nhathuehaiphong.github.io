@@ -1104,7 +1104,7 @@ new MutationObserver(ve).observe($('grid'),{childList:true});new MutationObserve
 /* --- tin nhắn, link, ảnh --- */
 const tt=u=>u.s==='Trống'?'Đang trống':u.s==='Full'?'Đã cho thuê':stTxt(u);
 const ct=u=>[u.pn,areaTxt(u),u.wc?u.wc+' WC':''].filter(Boolean).join(' · ');
-const tin=ds=>['🏠 '+ds.length+' CĂN HỘ CHO THUÊ HẢI PHÒNG','',...ds.map((i,k)=>{const u=units[i];return `${k+1}. ${pname(u.p)} · ${disp(u)}\n${[ct(u),priceTxt(u)].filter(Boolean).join(' · ')}\n${tt(u)}`+(k<ds.length-1?'\n':'')}),myPhone()?'\n📲 Liên hệ: '+myPhone():''].filter((x,k)=>x!==''||k===1).join('\n');
+const tin=ds=>['🏙️ '+ds.length+' CĂN HỘ CHO THUÊ HẢI PHÒNG','',...ds.map((i,k)=>{const u=units[i];return `${k+1}. ${pname(u.p)} · ${disp(u)}\n${[ct(u),priceTxt(u)].filter(Boolean).join(' · ')}\n${tt(u)}`+(k<ds.length-1?'\n':'')}),myPhone()?'\n📲 Liên hệ: '+myPhone():''].filter((x,k)=>x!==''||k===1).join('\n');
 const lk=ds=>SURL+'/#ds-'+ds.map(i=>key(units[i])).join('~');
 const tai=s=>new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
 async function anh(ds){/* mỗi ảnh tối đa 6 căn, 2 cột */
