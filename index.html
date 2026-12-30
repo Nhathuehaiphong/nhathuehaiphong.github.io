@@ -433,7 +433,7 @@ const MOI_TRANG=24,PGT={vi:['Trang','Trước','Sau'],en:['Page','Prev','Next'],
 /* Hai mức giá: u.g = giá dài hạn, u.gn = giá ngắn hạn (triệu/tháng). Có u.gn nghĩa là chủ nhà nhận khách ngắn hạn.
    fNh: '' = đang xem giá dài hạn (tất cả căn), 'n' = đang xem giá ngắn hạn (căn có u.gn, kể cả Full). uMode: căn được bấm đổi giá riêng */
 let fNh='';const uMode=new Map();
-const nhOk=u=>u.gn!=null;
+/* nh: có nhận ngắn hạn nhưng chưa có giá, hiện "giá liên hệ" */const nhOk=u=>u.gn!=null||!!u.nh;const gnT=u=>u.gn!=null?fmtPrice(u.gn)+' triệu/tháng':'liên hệ';
 const isN=u=>nhOk(u)&&(uMode.get(u)||(fNh?'n':'d'))==='n';
 const giaOf=u=>fNh?(nhOk(u)?u.gn:null):u.g;window.__gia=giaOf;
 const giaHien=u=>isN(u)?u.gn:u.g;
@@ -575,7 +575,7 @@ const kind=pn=>!pn?'CĂN HỘ':pn==='Studio'?'CĂN HỘ STUDIO':pn==='Dualkey'?'
 function msg(u){
   const t=tower(u.c),k=hash(u.c);
   const L=[`🇻🇳🇻🇳🇻🇳 ${pname(u.p).toUpperCase()}${t?' – TÒA '+t.toUpperCase():''}`,`🏠 ${kind(u.pn)}`,LINE];
-  L.push(isN(u)?`🏷️ Giá thuê ngắn hạn: ${fmtPrice(u.gn)} triệu/tháng`:u.g!=null?`🏷️ Giá thuê${nhOk(u)?' dài hạn':''}: ${fmtPrice(u.g)} triệu/tháng`:'🏷️ Giá thuê: liên hệ');if(u.bdn&&u.g!=null&&!isN(u))L.push('⚡ '+BDN.vi);if(dnT(u,'vi'))L.push('⚡ '+dnT(u,'vi'));if(u.tho)L.push('📌 '+(u.tho==='bp'?THOBP:THO).vi);if(u.cbp&&u.g!=null)L.push('📌 '+CBP.vi);if(phiT(u,'vi'))L.push('📌 '+phiT(u,'vi'));if(u.kd)L.push('📌 '+kdT(u,'vi'));
+  L.push(isN(u)?`🏷️ Giá thuê ngắn hạn: ${gnT(u)}`:u.g!=null?`🏷️ Giá thuê${nhOk(u)?' dài hạn':''}: ${fmtPrice(u.g)} triệu/tháng`:'🏷️ Giá thuê: liên hệ');if(u.nh&&u.gn==null&&!isN(u))L.push('📌 Có nhận thuê ngắn hạn, giá liên hệ');if(u.bdn&&u.g!=null&&!isN(u))L.push('⚡ '+BDN.vi);if(dnT(u,'vi'))L.push('⚡ '+dnT(u,'vi'));if(u.tho)L.push('📌 '+(u.tho==='bp'?THOBP:THO).vi);if(u.cbp&&u.g!=null)L.push('📌 '+CBP.vi);if(phiT(u,'vi'))L.push('📌 '+phiT(u,'vi'));if(u.kd)L.push('📌 '+kdT(u,'vi'));
   const sp=[u.dt?`📐 Diện tích: ${String(u.dt)} m²`:'',u.wc?`🚿 ${u.wc} WC`:''].filter(Boolean);
   if(sp.length)L.push(sp.join('  ·  '));
   L.push(LINE);
@@ -997,14 +997,14 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('.cmpk');if(!b)r
   if(cmp.includes(i))cmp=cmp.filter(x=>x!==i);else{if(cmp.length>=3){toast('So sánh tối đa 3 căn');return}cmp.push(i)}cmpSync()},true);
 $('cclr').addEventListener('click',()=>{cmp=[];cmpSync()});
 $('cgo').addEventListener('click',()=>{if(cmp.length>=2)openCmp()});
-function cmpText(){return ['🔎 SO SÁNH CĂN HỘ',...cmp.map((i,k)=>{const u=units[i];return `${k+1}️⃣ ${pname(u.p)} · ${disp(u)}\n   ${[u.pn,priceTxt(u)+(nhOk(u)?` (ngắn hạn ${fmtPrice(u.gn)} triệu)`:''),areaTxt(u),u.wc?u.wc+' WC':'',u.h?'Hướng '+u.h:''].filter(Boolean).join(' · ')}\n   ${u.s==='Trống'?'Trống':stTxt(u)}`}),'',`📸 Xem ảnh và so sánh: ${cmpUrl()}`,myPhone()&&!dGuest?`📲 ${myPhone()}`:''].filter(Boolean).join('\n')}
+function cmpText(){return ['🔎 SO SÁNH CĂN HỘ',...cmp.map((i,k)=>{const u=units[i];return `${k+1}️⃣ ${pname(u.p)} · ${disp(u)}\n   ${[u.pn,priceTxt(u)+(nhOk(u)?` (ngắn hạn ${gnT(u)})`:''),areaTxt(u),u.wc?u.wc+' WC':'',u.h?'Hướng '+u.h:''].filter(Boolean).join(' · ')}\n   ${u.s==='Trống'?'Trống':stTxt(u)}`}),'',`📸 Xem ảnh và so sánh: ${cmpUrl()}`,myPhone()&&!dGuest?`📲 ${myPhone()}`:''].filter(Boolean).join('\n')}
 function openCmp(){const us=cmp.map(i=>[i,units[i]]);const gs=us.map(([,u])=>u.g).filter(g=>g!=null),dts=us.map(([,u])=>u.dt).filter(Boolean);const minG=gs.length?Math.min(...gs):null,maxDt=dts.length?Math.max(...dts):null;
   const row=(h,f)=>`<tr><th>${h}</th>${us.map(([i,u])=>`<td>${f(u,i)}</td>`).join('')}</tr>`;
   const html=`<div class="cwrap"><table class="ctab"><tbody>
 ${row('',(u,i)=>(u.im&&u.im[0])?`<img src="${esc(u.im[0])}" alt="${esc(pname(u.p)+' '+disp(u))}">`:'<img alt="">')}
 ${row('Căn',u=>`<b>${esc(disp(u))}</b><br>${esc(pname(u.p))}`)}
 ${row('Giá thuê',u=>u.g!=null?`<b class="${gs.length>1&&u.g===minG?'best':''}">${esc(fmtPrice(u.g))} triệu</b>${gs.length>1&&u.g===minG?'<br><span class="best">Rẻ nhất</span>':''}`:'Liên hệ')}
-${us.some(([,u])=>nhOk(u))?row('Giá ngắn hạn',u=>nhOk(u)?`<b>${esc(fmtPrice(u.gn))} triệu</b>`:'Không nhận'):''}
+${us.some(([,u])=>nhOk(u))?row('Giá ngắn hạn',u=>nhOk(u)?`<b>${esc(gnT(u))}</b>`:'Không nhận'):''}
 ${row('Loại căn',u=>esc(u.pn||'–'))}
 ${row('Diện tích',u=>u.dt?`<span class="${dts.length>1&&u.dt===maxDt?'best':''}">${esc(areaTxt(u))}</span>`:'–')}
 ${row('Số WC',u=>u.wc?esc(u.wc):'–')}

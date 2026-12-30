@@ -228,3 +228,6 @@
 - Lạch Tray Tầng 3 (304), thêm 31/12/2026: `dn` có thêm `sg` (phí dịch vụ gồm gửi xe máy, thang máy, vệ sinh hành lang) và `i` (miễn phí internet). Thiếu `wu` / `su` nghĩa là chưa rõ tính theo người, phòng hay tháng, không đoán.
 
 - `dn.dd`: số buổi dọn phòng miễn phí mỗi tuần (thêm 31/12/2026, VM-225).
+
+- `nh`: 1 = chủ nhà nhận khách ngắn hạn nhưng chưa có giá (thêm 31/12/2026). Web vẫn đưa vào mục Ngắn hạn và ghi giá liên hệ. Có giá thì ghi `gn` và bỏ `nh`.
+- 2912 Lotus: 6 ảnh trên web đã chỉnh màu cho đồng bộ theo yêu cầu (ảnh gốc ở Drive STT 519), không thay lại bằng ảnh gốc.
