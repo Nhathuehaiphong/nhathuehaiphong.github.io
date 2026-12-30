@@ -219,3 +219,4 @@
 - 31/12/2026: file lịch bên LG đòi đăng nhập (chủ nhà có thể đã tắt chia sẻ link), lịch dừng ở 29/12.
 - Biểu tượng tin homestay (anh chốt 31/12/2026): 🏢 đầu tin, 🏷️ trước giá; không dùng 🏡 và 💰.
 - Tin copy, ảnh tổng hợp và danh sách đã lưu KHÔNG ghi mã LA-, LG-, MP- (anh chốt 31/12/2026), chỉ ghi tầng và tòa. Căn không có số tầng (VM-, VC-, VI-, LX-) thì vẫn ghi mã vì không có tên khác. Thẻ căn và trang chi tiết trên web vẫn giữ mã để tra cứu.
+- Ghép ảnh trên canvas phải lấy ảnh qua `anhChac` (cả hai trang), không vẽ thẳng từ `new Image()`: Safari trên iPhone có lúc vẽ ra ô trống.

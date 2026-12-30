@@ -372,7 +372,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('.tim');if(!b)ret
 const ttD=r=>nhacL(r)&&nhomR(r)?TTR(r)[1]==='Full'?'Đã cho thuê':TTR(r)[1]:'Còn trống',ctD=r=>[r.G.n.split(' · ')[0],r.u.dt?r.u.dt+' m²':'',r.G.n.split(' · ')[1]].filter(Boolean).join(' · '),tenT=u=>u.f?`Tầng ${u.f}${u.tw?' · '+u.tw:''}`:'',maT=u=>tenT(u)||u.so,vatD=u=>quy(u).some(x=>/chưa gồm VAT/i.test(x)),hdD=()=>`${luc(S.a)} đến ${luc(S.b)} · ${dai(DB.ben[0])}`;
 const tinDS=R=>[`🏢 ${R.length} CĂN HOMESTAY HẢI PHÒNG`,`📅 ${hdD()}`,`👥 ${nguoi()}`,'',...R.flatMap((r,i)=>[`${i+1}. ${daOf(r.u)} · ${maT(r.u)}`,ctD(r),`🏷️ ${tien(r.sum)}${r.kh==='Không thuê theo giờ'?'/đêm':''}${vatD(r.u)?' (chưa gồm VAT)':''}`,nhomR(r)?'📌 '+(nhacL(r)):'',...r.ct.filter(x=>/^Thêm \d/.test(x[0])).map(x=>`(đã gồm ${x[0]})`),...tienQ(r.u).filter(x=>/cọc/i.test(x)).map(x=>'📌 '+x),...r.lu.map(x=>'📌 '+x),'@']),dt?'📲 Liên hệ: '+dt:''].filter((x,k)=>x!==''||k===3).join('\n').replace(/\n@/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
 const lkDS=R=>`${location.origin}${location.pathname}#ds-${R.map(r=>maU(r.u)).join('~')}@${iso(ng(S.a))}T${gi(S.a)}_${iso(ng(S.b))}T${gi(S.b)}_${S.nl}-${S.t2}-${S.t1}`;
-const taiA=x=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='/'+x});
+/* iPhone: ảnh báo "tải xong" nhưng có lúc chưa giải mã, vẽ ra ô trống. Vẽ sẵn ra canvas riêng, thấy có hình thật mới dùng; chưa có thì tải lại, tối đa 6 lần (31/12/2026) */
+const anhChac=async src=>{for(let l=0;l<6;l++){let u='';try{const r=await fetch(src,l?{cache:'reload'}:{});if(!r.ok)throw 0;u=URL.createObjectURL(await r.blob());
+  const i=new Image();await new Promise((ok,no)=>{i.onload=ok;i.onerror=no;i.src=u});if(i.decode)try{await i.decode()}catch(_){}
+  for(let k=0;k<4;k++){const v=document.createElement('canvas');v.width=i.naturalWidth;v.height=i.naturalHeight;const x=v.getContext('2d');x.drawImage(i,0,0);const n=x.getImageData(v.width>>1,v.height>>1,1,1).data,m=x.getImageData(v.width>>2,v.height>>2,1,1).data;if(n[3]&&m[3]){URL.revokeObjectURL(u);return v}await new Promise(r=>setTimeout(r,120*(k+1)))}}catch(_){}
+  if(u)URL.revokeObjectURL(u);await new Promise(r=>setTimeout(r,200*(l+1)))}return null};
+const taiA=x=>anhChac('/'+x);
 async function anhDS(R){try{await Promise.all(['500 32px','600 32px','700 36px','800 50px'].map(f=>document.fonts.load(f+' Montserrat','Tầng đ')))}catch(_){}
  const ra=[],P=[];for(let k=0;k<R.length;k+=6)P.push(R.slice(k,k+6));
  for(let g=0;g<P.length;g++){const b=P[g],mot=b.length===1,W=1440,m=40,cw=mot?W-2*m:(W-3*m)/2,ih=Math.round(cw*.72),ch=ih+276,h0=190,H=h0+Math.ceil(b.length/(mot?1:2))*(ch+m)+(dt?84:0),cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,W,H);
@@ -380,7 +385,7 @@ async function anhDS(R){try{await Promise.all(['500 32px','600 32px','700 36px',
   chu('Homestay Hải Phòng',m,80,'800 50px','#0b2a4f');if(P.length>1){c.textAlign='right';chu(`${g+1}/${P.length}`,W-m,80,'700 36px','#56657a');c.textAlign='left'}chu(`${hdD()} · ${nguoi()}`,m,140,'600 34px','#33506b',W-2*m);
   const im=await Promise.all(b.map(r=>(r.u.im||[]).length?taiA(r.u.im[0]):null));
   b.forEach((r,k)=>{const x=m+(mot?0:k%2)*(cw+m),y=h0+(mot?k:Math.floor(k/2))*(ch+m),i=im[k];c.save();c.beginPath();c.roundRect?c.roundRect(x,y,cw,ih,18):c.rect(x,y,cw,ih);c.clip();c.fillStyle='#e9edf2';c.fillRect(x,y,cw,ih);
-   if(i){const z=Math.max(cw/i.width,ih/i.height),sw=cw/z,sh=ih/z;c.drawImage(i,(i.width-sw)/2,(i.height-sh)/2,sw,sh,x,y,cw,ih)}else{c.textAlign='center';chu('Ảnh đang cập nhật',x+cw/2,y+ih/2,'500 32px','#56657a');c.textAlign='left'}c.restore();
+   if(i){const z=Math.max(cw/i.width,ih/i.height),sw=cw/z,sh=ih/z;c.drawImage(i,(i.width-sw)/2,(i.height-sh)/2,sw,sh,x,y,cw,ih)}else{c.textAlign='center';chu((r.u.im||[]).length?'Ảnh chưa tải được':'Ảnh đang cập nhật',x+cw/2,y+ih/2,'500 32px','#56657a');c.textAlign='left'}c.restore();
    c.fillStyle='#0b2a4f';c.beginPath();c.arc(x+48,y+48,30,0,7);c.fill();c.textAlign='center';chu(g*6+k+1,x+48,y+60,'700 34px','#fff');c.textAlign='left';
    chu(tien(r.sum)+(r.kh==='Không thuê theo giờ'?' / đêm':' / '+r.mt.split(' · ')[1]),x,y+ih+62,'800 44px','#a87708',cw);chu(daOf(r.u),x,y+ih+114,'700 34px','#0b2a4f',cw);chu(maT(r.u),x,y+ih+158,'600 32px','#0b2a4f',cw);chu(ctD(r),x,y+ih+202,'500 31px','#33506b',cw);
    chu(ttD(r)+(r.u.luu?' · giá tạm tính':'')+(vatD(r.u)?' · chưa gồm VAT':''),x,y+ih+246,'600 29px',r.full?'#a01f18':nhomR(r)?'#7a5200':'#17663a',cw)});

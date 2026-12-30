@@ -725,7 +725,12 @@ $('ssave').addEventListener('click',async e=>{if(SITE){const u=cur,bt=$('ssave')
   bt.disabled=false;bt.textContent=`Tải tất cả ${im.length} ảnh về máy`;
   if(n)toast(`Đã lưu ${n} ảnh – mở Zalo để gửi khách`);
 });
-const ld=async src=>{const bl=await fetch(src).then(r=>{if(!r.ok)throw new Error('img');return r.blob()});const u=URL.createObjectURL(bl);return await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u})};
+/* iPhone: ảnh báo "tải xong" nhưng có lúc chưa giải mã, vẽ ra ô trống. Vẽ sẵn ra canvas riêng, thấy có hình thật mới dùng; chưa có thì tải lại, tối đa 6 lần (31/12/2026) */
+const anhChac=async src=>{for(let l=0;l<6;l++){let u='';try{const r=await fetch(src,l?{cache:'reload'}:{});if(!r.ok)throw 0;u=URL.createObjectURL(await r.blob());
+  const i=new Image();await new Promise((ok,no)=>{i.onload=ok;i.onerror=no;i.src=u});if(i.decode)try{await i.decode()}catch(_){}
+  for(let k=0;k<4;k++){const v=document.createElement('canvas');v.width=i.naturalWidth;v.height=i.naturalHeight;const x=v.getContext('2d');x.drawImage(i,0,0);const n=x.getImageData(v.width>>1,v.height>>1,1,1).data,m=x.getImageData(v.width>>2,v.height>>2,1,1).data;if(n[3]&&m[3]){URL.revokeObjectURL(u);return v}await new Promise(r=>setTimeout(r,120*(k+1)))}}catch(_){}
+  if(u)URL.revokeObjectURL(u);await new Promise(r=>setTimeout(r,200*(l+1)))}return null};
+const ld=async src=>{const v=await anhChac(src);if(!v)throw new Error('img');return v};
 function cover(c,i,x,y,w,h){const r=Math.max(w/i.width,h/i.height),sw=w/r,sh=h/r;c.drawImage(i,(i.width-sw)/2,(i.height-sh)/2,sw,sh,x,y,w,h)}
 const groups=a=>{const n=a.length;if(n<=4)return[a];const g=[];for(let i=0;i<n;i+=4){const ch=a.slice(i,i+4);for(let j=0;ch.length<4&&j<n;j++)if(!ch.includes(a[j]))ch.push(a[j]);g.push(ch)}return g};
 async function collage(ims){
@@ -1106,7 +1111,7 @@ const tt=u=>u.s==='Trống'?'Đang trống':u.s==='Full'?'Đã cho thuê':stTxt(
 const ct=u=>[u.pn,areaTxt(u),u.wc?u.wc+' WC':''].filter(Boolean).join(' · ');
 const tin=ds=>['🏢 '+ds.length+' CĂN HỘ CHO THUÊ HẢI PHÒNG','',...ds.map((i,k)=>{const u=units[i];return `${k+1}. ${pname(u.p)} · ${disp(u)}\n${[ct(u),priceTxt(u)].filter(Boolean).join(' · ')}\n${tt(u)}`+(k<ds.length-1?'\n':'')}),myPhone()?'\n📲 Liên hệ: '+myPhone():''].filter((x,k)=>x!==''||k===1).join('\n');
 const lk=ds=>SURL+'/#ds-'+ds.map(i=>key(units[i])).join('~');
-const tai=s=>new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
+const tai=s=>anhChac(s);
 async function anh(ds){/* mỗi ảnh tối đa 6 căn, 2 cột */
   try{await Promise.all(['700 40px','800 50px','500 32px'].map(f=>document.fonts.load(f+' Montserrat','Tầng ạ')))}catch(e){}
   const F=getComputedStyle(document.body).fontFamily,ra=[],P=[];for(let k=0;k<ds.length;k+=6)P.push(ds.slice(k,k+6));
@@ -1116,7 +1121,7 @@ async function anh(ds){/* mỗi ảnh tối đa 6 căn, 2 cột */
     chu('Căn hộ cho thuê Hải Phòng',m,84,'800 50px','#0b2a4f');if(P.length>1){c.textAlign='right';chu(`${g+1}/${P.length}`,W-m,84,'700 36px','#5b6b80');c.textAlign='left'}
     const im=await Promise.all(b.map(i=>units[i].im&&units[i].im[0]?tai(units[i].im[0]):null));
     b.forEach((i,k)=>{const u=units[i],x=m+(mot?0:k%2)*(cw+m),y=h0+(mot?k:Math.floor(k/2))*(ch+m);
-      c.save();c.beginPath();c.roundRect?c.roundRect(x,y,cw,ih,18):c.rect(x,y,cw,ih);c.clip();c.fillStyle='#e9edf2';c.fillRect(x,y,cw,ih);if(im[k])cover(c,im[k],x,y,cw,ih);else{c.textAlign='center';chu('Ảnh đang cập nhật',x+cw/2,y+ih/2,'500 32px','#5b6b80');c.textAlign='left'}c.restore();
+      c.save();c.beginPath();c.roundRect?c.roundRect(x,y,cw,ih,18):c.rect(x,y,cw,ih);c.clip();c.fillStyle='#e9edf2';c.fillRect(x,y,cw,ih);if(im[k])cover(c,im[k],x,y,cw,ih);else{c.textAlign='center';chu(u.im&&u.im[0]?'Ảnh chưa tải được':'Ảnh đang cập nhật',x+cw/2,y+ih/2,'500 32px','#5b6b80');c.textAlign='left'}c.restore();
       c.fillStyle='#0b2a4f';c.beginPath();c.arc(x+48,y+48,30,0,7);c.fill();c.textAlign='center';chu(g*6+k+1,x+48,y+60,'700 34px','#fff');c.textAlign='left';
       chu(priceTxt(u),x,y+ih+62,'800 46px','#a87708',cw);chu(pname(u.p),x,y+ih+114,'700 34px','#0b2a4f',cw);chu(disp(u),x,y+ih+158,'600 32px','#0b2a4f',cw);chu(ct(u),x,y+ih+202,'500 31px','#33506b',cw);chu(tt(u),x,y+ih+246,'600 29px',u.s==='Full'?'#b3261e':'#1b7a48',cw)});
     if(ph)chu('Liên hệ: '+ph,m,H1-34,'700 40px','#0b2a4f');
