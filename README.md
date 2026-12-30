@@ -209,3 +209,11 @@
 - Chữ trên nút (anh chốt 31/12/2026): "Lưu Ảnh Tổng Hợp", "Copy Tin", "Ghép Căn Cho Khách", "Lưu Ảnh". Tin danh sách mở đầu bằng 🏢.
 - Mọi nút trên web (cả Homestay) viết hoa đầu mỗi từ, làm bằng CSS `text-transform:capitalize`, nên thêm nút mới cứ ghi chữ thường.
 - Bỏ tính năng So sánh giá (anh chốt 31/12/2026): không còn nút trên ảnh, trang chi tiết, thanh dưới. Link so sánh cũ `#ss-` vẫn mở được.
+
+## Homestay gọn thêm (anh chốt 31/12/2026, thay một phần quy tắc 23/12 và 28/12)
+- Đầu trang: số khách gộp một ô (bấm mới mở), Check-in / Check-out thấp hơn, bỏ câu giới thiệu. Bỏ dòng thời gian cập nhật ở CẢ HAI trang; dữ liệu vẫn giữ `cap`, `updated`.
+- Mặc định chỉ hiện căn "Còn trống"; dưới cùng có nút xem căn cần hỏi lại lịch. Muốn xem hết thì bấm "Tất cả".
+- Lịch của bên nào quá 30 tiếng chưa cập nhật (`cap`) thì căn bên đó tự ghi "Hỏi lại lịch", không ghi "Trống". Vì vậy KHÔNG đổi `cap` khi chưa thật sự lấy được lịch mới.
+- Tin copy ngắn: giá, ngày, khách, giờ nhận trả, tiêu chuẩn. Quy định đầy đủ chỉ ở trang chi tiết; riêng dòng có chữ VAT hoặc cọc luôn giữ trong tin.
+- Trái tim (localStorage `homestayDaLuu`), "Lưu Ảnh Tổng Hợp", "Copy Tin", link danh sách `#ds-<mã>~<mã>@<nhận>_<trả>_<khách>`; cùng kiểu trang Căn hộ, sửa một trang thì sửa cả trang kia.
+- 31/12/2026: file lịch bên LG đòi đăng nhập (chủ nhà có thể đã tắt chia sẻ link), lịch dừng ở 29/12.
