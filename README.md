@@ -217,3 +217,4 @@
 - Tin copy ngắn: giá, ngày, khách, giờ nhận trả, tiêu chuẩn. Quy định đầy đủ chỉ ở trang chi tiết; riêng dòng có chữ VAT hoặc cọc luôn giữ trong tin.
 - Trái tim (localStorage `homestayDaLuu`), "Lưu Ảnh Tổng Hợp", "Copy Tin", link danh sách `#ds-<mã>~<mã>@<nhận>_<trả>_<khách>`; cùng kiểu trang Căn hộ, sửa một trang thì sửa cả trang kia.
 - 31/12/2026: file lịch bên LG đòi đăng nhập (chủ nhà có thể đã tắt chia sẻ link), lịch dừng ở 29/12.
+- Biểu tượng tin homestay (anh chốt 31/12/2026): 🏢 đầu tin, 🏷️ trước giá; không dùng 🏡 và 💰.
