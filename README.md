@@ -196,3 +196,8 @@
 - Chi tiết trang trí (trần giật cấp, LED, lam gỗ, tranh, gương, đèn thả, phụ kiện bếp, lô gia mở có lan can kính) nằm ở `scripts/trang_tri.py`; sofa, giường, ghế, cây, bàn ăn chi tiết ở `scripts/do_web.py`; cả hai chỉ dùng cho mô hình 3D. Góc quay rộng khi tự tham quan do `goc_rong` trong `scripts/xuat_web.py` chọn (máy lùi ra sau tường gần). `dj-01` còn dùng nội thất kiểu cũ, cần dựng lại. `LAI=1` cùng `WEB=1` chỉ khử nhiễu và lưu lại ảnh ánh sáng. Đổi mô hình thì tăng số `?v=` trong `xem3d.html` và `scripts/xem3d.js`.
 - Ảnh chụp phủ lên mô hình (nhìn như ảnh thật ở góc quay rộng): sau khi có `.bin`, chạy `ANH=1 WEB=1 python3 scripts/dung_3d.py <loại>` (khoảng 5 phút mỗi ảnh, `BUOI=n` chỉ ban ngày, `TIEP=1` bỏ qua ảnh đã có) rồi chạy lại `mat_bang.py` để ghi `matbang/3d/anh.json`. Phòng nào chưa có ảnh thì trang tự dùng ánh sáng tính sẵn. `DAU=1` chỉ tính lại góc quay.
 - Nội thất và khung cảnh ngoài cửa sổ là minh hoạ, trang luôn ghi rõ điều này.
+
+## Một link cho tất cả, tên căn mới (anh chốt 30/12/2026)
+- Bỏ chế độ khách: ai mở link nào cũng thấy đủ Copy tin, Lưu ảnh, Copy link, So sánh giá. Không tách link khách và link CTV nữa. `dLink` trong index.html chỉ dùng để đếm lượt xem.
+- Tên chữ to của căn = loại căn + diện tích + tầng, ví dụ "1 ngủ+ 44.9 m² · Tầng 23 · Tulip" (hàm `head`). Hàng thông số trên thẻ chỉ còn WC và hướng để không lặp. Vẫn không ghi số căn thật.
+- Bỏ câu "cập nhật mỗi ngày" ở mọi ngôn ngữ.
