@@ -376,7 +376,7 @@ const LANGS=[['vi','Tiếng Việt'],['en','English'],['ja','日本語'],['ko','
 const UI={
 vi:{brandTag:'Kho nội bộ cộng tác viên',h1:'Kho căn hộ cho thuê',intro:'Chọn dự án, mở ảnh căn và copy tin gửi khách. Mọi thắc mắc liên hệ quản lý kho 0936-839-278.',upd:'Cập nhật ',stFree:'Căn đang trống',stSoon:'Căn sắp trống',stProj:'Dự án',stAll:'Tổng số căn',stFull:'Full',lProj:'Dự án',lQ:'Tìm căn',pQ:'Tòa hoặc tầng, VD: Lotus',lSort:'Sắp xếp',so0:'Nổi bật',so1:'Giá tăng dần',so2:'Giá giảm dần',so3:'Theo dự án',soM:'Hàng mới về',allProj:n=>`Tất cả ${n} dự án`,projN:(p,n)=>`${p} (${n} căn)`,allTw:'Tất cả tòa',all:'Tất cả',count:n=>`<b>${n}</b> căn`,at:' tại ',
  kType:'Loại căn',kArea:'Diện tích',kBath:'Phòng tắm',kDir:'Hướng',kPos:'Vị trí',corner:'Căn góc',kSpec:'Thông số',updating:'Đang cập nhật',gt:'⭐ Giá tốt',nw:'Mới về',noImg:'Ảnh đang cập nhật',price:g=>'<b>'+fmtPrice(g)+'</b> triệu/tháng',priceNa:'Giá: liên hệ quản lý kho',bShare:'Copy Tin | Ảnh | Tư Vấn Khách',bLead:'Báo có khách xem căn này',empty:'Không có căn nào khớp bộ lọc. Thử bỏ bớt điều kiện.',
- sTitle:'Ảnh căn – lưu gửi khách',s1ok:'✓ Đã copy tin – mở Zalo của khách và dán vào.',s1no:'<b>Copy tin:</b> bấm vào ô dưới, chọn tất cả rồi copy.',msgLang:'Ngôn ngữ tin gửi khách:',contact:'<b>📲 Liên hệ:</b> SĐT của bạn (không bắt buộc – có điền thì tự gắn vào tin)',step2:'<b>Lưu ảnh:</b> bấm tạo ảnh ghép (đủ tất cả ảnh của căn), hoặc tải từng ảnh. Máy không tải được thì <b>nhấn giữ từng ảnh → Lưu ảnh</b>.',noPhotos:'Căn này chưa có ảnh – hỏi quản lý kho để xin ảnh.',g1:'Lưu 1 ảnh ghép (1 lớn + 3 nhỏ) – nhanh nhất',gN:(g,n)=>`Tạo ${g} ảnh ghép (1 lớn + 3 nhỏ) – đủ cả ${n} ảnh`,saveAll:n=>`Tải tất cả ${n} ảnh về máy`,step3:'<b>Gửi khách:</b> mở Zalo của khách → gửi ảnh vừa lưu → <b>dán tin</b> (bấm nút Copy tin ở thẻ căn) vào ô chat.',close:'✕ Đóng – quay lại danh sách',making:'Đang ghép ảnh…',madeN:n=>`Đã tạo ${n} ảnh ghép – nhấn giữ từng ảnh → Lưu ảnh`,savedN:n=>`Đã lưu ${n} ảnh ghép – mở Zalo gửi khách rồi dán tin`,noPhone:'Nhập SĐT ở ô "Liên hệ" để tin có số của bạn',
+ sTitle:'Ảnh căn – lưu gửi khách',s1ok:'✓ Đã copy tin – mở Zalo của khách và dán vào.',s1no:'<b>Copy tin:</b> bấm vào ô dưới, chọn tất cả rồi copy.',msgLang:'Ngôn ngữ tin gửi khách:',contact:'<b>📲 Liên hệ:</b> SĐT của bạn (không bắt buộc – có điền thì tự gắn vào tin)',step2:'<b>Lưu ảnh:</b> bấm tạo ảnh ghép (đủ tất cả ảnh của căn), hoặc tải từng ảnh. Máy không tải được thì <b>nhấn giữ từng ảnh → Lưu ảnh</b>.',noPhotos:'Căn này chưa có ảnh – hỏi quản lý kho để xin ảnh.',g1:'Lưu 1 ảnh ghép (1 lớn + 3 nhỏ) – nhanh nhất',gN:(g,n)=>`Tạo ${g} ảnh ghép (1 lớn + 3 nhỏ) – đủ cả ${n} ảnh`,saveAll:n=>`Tải tất cả ${n} ảnh về máy`,step3:'<b>Gửi khách:</b> mở Zalo của khách → gửi ảnh vừa lưu → <b>dán tin</b> (bấm nút Copy Tin ở thẻ căn) vào ô chat.',close:'✕ Đóng – quay lại danh sách',making:'Đang ghép ảnh…',madeN:n=>`Đã tạo ${n} ảnh ghép – nhấn giữ từng ảnh → Lưu ảnh`,savedN:n=>`Đã lưu ${n} ảnh ghép – mở Zalo gửi khách rồi dán tin`,noPhone:'Nhập SĐT ở ô "Liên hệ" để tin có số của bạn',
  lTitle:'Báo có khách xem căn',lCan:'Căn:',lPhk:'<b>SĐT của khách</b> (bắt buộc)',lTime:'<b>Khách muốn xem lúc nào?</b>',pTime:'VD: chiều nay 5h, sáng mai…',lNote:'<b>Ghi chú về khách</b>',pNote:'Số người ở, thời gian thuê, ngân sách…',lName:'<b>Tên của bạn (CTV)</b>',lPhc:'<b>SĐT của bạn</b>',lSend:'Gửi báo khách',lHint:'Bấm <b>Gửi báo khách</b> → <b>Mở liên kết</b> → form đã điền sẵn hết, chỉ cần bấm nút <b>Gửi báo khách</b> màu xanh ở cuối form.',needCus:'Nhập SĐT của khách trước nhé',needMe:'Nhập tên và SĐT của bạn trước nhé',
  fName:'<b>Tên của bạn</b>',fPhone:'<b>SĐT của bạn</b> — tự gắn vào tin gửi khách',copy:'© Thuê Nhà Hải Phòng · Trao giá trị – Nhận niềm tin · Tài liệu nội bộ, vui lòng không chia sẻ ra ngoài',free:'Trống',soon:'Sắp Trống',full:'Full'},
 en:{brandTag:'Collaborator listings',h1:'Apartments for rent',intro:'Choose a project, view photos and copy the listing to send. Questions: 0936-839-278.',upd:'Updated ',stFree:'Available now',stSoon:'Available soon',stProj:'Projects',stAll:'Total units',stFull:'Rented',lProj:'Project',lQ:'Search',pQ:'Tower or floor, e.g. Lotus',lSort:'Sort',so0:'Featured',so1:'Price: low to high',so2:'Price: high to low',so3:'By project',soM:'Newest',allProj:n=>`All ${n} projects`,projN:(p,n)=>`${p} (${n} units)`,allTw:'All towers',all:'All',count:n=>`<b>${n}</b> units`,at:' in ',
@@ -1027,14 +1027,14 @@ function openPrices(){const seen=new Set(),idx=[...document.querySelectorAll('#g
   xOpen('So sánh giá',`<p class="psum">${idx.length} căn theo bộ lọc đang chọn · ${nP} căn có giá${idx.length-nP?' · '+(idx.length-nP)+' căn giá liên hệ (xếp cuối)':''}</p>
 ${cmp.length>=2?`<button type="button" class="go" id="pcmpgo">Xem bảng so sánh ${cmp.length} căn đã chọn</button>`:''}
 ${html||'<p class="psum">Không có căn nào theo bộ lọc này.</p>'}
-<p class="hint">Giá xếp từ thấp đến cao trong từng loại căn. Bấm vào một căn để xem chi tiết. Muốn đặt 2–3 căn cạnh nhau: bấm ô "So sánh giá" ở góc ảnh từng căn, hoặc nút "So sánh giá" trong trang chi tiết căn.</p>`);
+<p class="hint">Giá xếp từ thấp đến cao trong từng loại căn. Bấm vào một căn để xem chi tiết. Muốn đặt 2–3 căn cạnh nhau: bấm ô "So Sánh Giá" ở góc ảnh từng căn, hoặc nút "So Sánh Giá" trong trang chi tiết căn.</p>`);
   window.gcEv&&gcEv('so-sanh-gia','Mở bảng so sánh giá')}
 /* nút So sánh giá trong trang chi tiết căn */
 function dcmpSync(){const b=$('dcmp');if(!b)return;const on=cmp.includes(dcur);b.setAttribute('aria-pressed',on);
-  b.innerHTML=ICS+(on?(cmp.length>=2?`So sánh giá (${cmp.length} căn)`:'Đã chọn · mở thêm căn'):'So sánh giá')}
+  b.innerHTML=ICS+(on?(cmp.length>=2?`So sánh giá (${cmp.length})`:'Đã chọn · mở thêm căn'):'So sánh giá')}
 document.addEventListener('click',e=>{if(!e.target.closest('#dcmp'))return;const i=dcur;if(i<0)return;
-  if(!cmp.includes(i)){if(cmp.length>=3){toast('Đã chọn đủ 3 căn – bấm "Bỏ khỏi so sánh" trong bảng để đổi căn');if(cmp.length>=2)openCmp();return}cmp.push(i);cmpSync()}
-  if(cmp.length>=2)openCmp();else toast('Đã chọn căn này. Mở thêm 1–2 căn khác rồi bấm "So sánh giá"')});
+  if(!cmp.includes(i)){if(cmp.length>=3){toast('Đã chọn đủ 3 căn – bấm "Bỏ Khỏi So Sánh" trong bảng để đổi căn');if(cmp.length>=2)openCmp();return}cmp.push(i);cmpSync()}
+  if(cmp.length>=2)openCmp();else toast('Đã chọn căn này. Mở thêm 1–2 căn khác rồi bấm "So Sánh Giá"')});
 
 /* --- 3. Bản tin căn mới & link dự án --- */
 function newsText(){const d=new Date(),dd=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
@@ -1658,6 +1658,8 @@ html body #dbox .dtop .dback{background:var(--ink)!important;color:#fff!importan
 @media(max-width:759px) and (orientation:portrait){.mbx svg{width:auto;height:min(100%,150vw);max-width:none}}
 </style>
 <style id="gon30">
+/* Chữ trên nút viết hoa đầu mỗi từ (anh chốt 31/12/2026) */
+.kn a,.btn,.more,.cmpk,#cbar button,#xclose,.dback,.dhome,.dsn button,.mbtn,#timbar,#nhseg button,.tg button,#qf button,#xbody button.go,#xbody button.op,.act button,.dact button,.mbot button,.mbz>span{text-transform:capitalize}
 /* Đầu trang gọn: mở web là thấy căn ngay (30/12/2026) */
 html body .intro p[data-t=intro],html body #nhhint{display:none!important}
 html body .intro .wrap{padding-block:14px 10px!important;gap:6px!important}

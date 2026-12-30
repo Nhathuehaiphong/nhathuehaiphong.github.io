@@ -207,3 +207,4 @@
 - Nút tim: lưu tối đa 20 căn trong localStorage `canDaLuu`, mỗi máy một danh sách riêng. "Đã lưu" mở bảng gửi: ảnh ghép (6 căn một ảnh), tin nhắn KHÔNG có link, và link danh sách `#ds-...`.
 - Khách sợ lừa đảo nên ngại bấm link: ưu tiên ảnh và chữ, link chỉ để phụ. Ảnh, tin không ghi tên hay SĐT của chủ web; chỉ hiện SĐT mà CTV tự nhập ở cuối trang.
 - Chữ trên nút (anh chốt 31/12/2026): "Lưu Ảnh Tổng Hợp", "Copy Tin", "Ghép Căn Cho Khách", "Lưu Ảnh". Tin danh sách mở đầu bằng 🏢.
+- Mọi nút trên web (cả Homestay) viết hoa đầu mỗi từ, làm bằng CSS `text-transform:capitalize`, nên thêm nút mới cứ ghi chữ thường.
