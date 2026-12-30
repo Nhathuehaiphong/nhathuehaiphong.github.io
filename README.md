@@ -134,6 +134,7 @@
 - 2901 Tulip: 02 trên web đã cắt mép trái (có người trong gương), không thay bằng ảnh gốc.
 - VM-038: ảnh 04 trên web đã cắt bên trái (bóng người trên tủ lạnh), không thay bằng ảnh gốc.
 - Lê Hồng Phong Tầng 4 (510): ảnh 01, 02 trên web đã cắt mép (biển số phòng), không thay bằng ảnh gốc.
+- WF-029 (30/12/2026): ảnh 03 trên web đã cắt mép trái (vệt trắng của ảnh chụp màn hình), không thay bằng ảnh gốc.
 - WF-511: ảnh trên web đã cắt viền đen, ảnh 03 cắt thêm mép phải.
 - VM-512: ảnh Drive 03, 04, 05 có người, trên web dùng bản đã cắt (ảnh 03 tách thành 2 ảnh); không thay bằng ảnh gốc.
 - VM-481: 09 (người trong gương), 10 (soi ra phòng khác), 11 (gần trùng 06).
