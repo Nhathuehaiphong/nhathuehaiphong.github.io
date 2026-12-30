@@ -255,7 +255,7 @@ def main():
     d.text((64, 170), 'Căn hộ cho thuê', font=font(96, 'ExtraBold'), fill=INK)
     d.text((64, 300), 'Hải Phòng', font=font(96, 'ExtraBold'), fill=GOLD)
     free = sum(1 for u in units if u.get('s') == 'Trống')
-    d.text((64, 470), '%d căn đang trống · %d dự án · cập nhật mỗi ngày' % (free, len({u.get('p') for u in units})), font=font(34, 'SemiBold'), fill=INK)
+    d.text((64, 470), '%d căn đang trống · %d dự án' % (free, len({u.get('p') for u in units})), font=font(34, 'SemiBold'), fill=INK)
     key = 'trang-chu:%d:%d' % (free, len({u.get('p') for u in units}))
     new['__trang-chu'] = key
     if old.get('__trang-chu') != key or not os.path.exists(os.path.join(ROOT, 'og', 'trang-chu.jpg')):
