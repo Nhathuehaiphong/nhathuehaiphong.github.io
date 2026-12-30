@@ -220,3 +220,5 @@
 - Biểu tượng tin homestay (anh chốt 31/12/2026): 🏢 đầu tin, 🏷️ trước giá; không dùng 🏡 và 💰.
 - Tin copy, ảnh tổng hợp và danh sách đã lưu KHÔNG ghi mã LA-, LG-, MP- (anh chốt 31/12/2026), chỉ ghi tầng và tòa. Căn không có số tầng (VM-, VC-, VI-, LX-) thì vẫn ghi mã vì không có tên khác. Thẻ căn và trang chi tiết trên web vẫn giữ mã để tra cứu.
 - Ghép ảnh trên canvas phải lấy ảnh qua `anhChac` (cả hai trang), không vẽ thẳng từ `new Image()`: Safari trên iPhone có lúc vẽ ra ô trống.
+
+- Ảnh homestay không được lộ tên chủ nhà (31/12/2026): gương trong ảnh 1 và 2 của LA-11 có in tên chủ, đã xóa chữ, dùng file `hs-la-11-1m.jpg`, `hs-la-11-2m.jpg`; không thay lại bằng ảnh gốc. Ảnh mới phải xem bằng mắt gương, biển, thẻ wifi, giấy dán cửa trước khi đẩy.
