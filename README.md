@@ -218,3 +218,4 @@
 - Trái tim (localStorage `homestayDaLuu`), "Lưu Ảnh Tổng Hợp", "Copy Tin", link danh sách `#ds-<mã>~<mã>@<nhận>_<trả>_<khách>`; cùng kiểu trang Căn hộ, sửa một trang thì sửa cả trang kia.
 - 31/12/2026: file lịch bên LG đòi đăng nhập (chủ nhà có thể đã tắt chia sẻ link), lịch dừng ở 29/12.
 - Biểu tượng tin homestay (anh chốt 31/12/2026): 🏢 đầu tin, 🏷️ trước giá; không dùng 🏡 và 💰.
+- Tin copy, ảnh tổng hợp và danh sách đã lưu KHÔNG ghi mã LA-, LG-, MP- (anh chốt 31/12/2026), chỉ ghi tầng và tòa. Căn không có số tầng (VM-, VC-, VI-, LX-) thì vẫn ghi mã vì không có tên khác. Thẻ căn và trang chi tiết trên web vẫn giữ mã để tra cứu.
