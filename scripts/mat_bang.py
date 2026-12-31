@@ -337,7 +337,7 @@ LOTUS = M('01=hc-44 02=hc-61! 03=hc-65 04=hc-649! 05=hc-66 06=hc-66! 07=hc-649 0
 doi = lambda d: {k: v[:-1] if v.endswith('!') else v+'!' for k, v in d.items()}
 CT1 = M('01=mn-01 02=mn-2 03=mn-2! 06=mn-2! 07=mn-1 08=mn-1! 09=mn-1 10=mn-2! 11=mn-2 12A=mn-12a 14=mn-14 15=mn-2! 16=mn-2 17=mn-2!')
 BANG = {
- 'HHCM|LOTUS': LOTUS, 'HHCM|CML': doi(LOTUS), 'HHCM|TULIP': doi(LOTUS),
+ 'HHCM|LOTUS': LOTUS, 'HHCM|CML': {**doi(LOTUS),'01':'hc-44'}, 'HHCM|TULIP': {**doi(LOTUS),'01':'hc-44'},  # căn 01 Camellia, Tulip: theo ảnh thật (701 CML, 2301 và 2901 Tulip), bếp bên phải khi nhìn ra ban công
  'SENTOSA': M('01=st-c1 02=st-s2! 03=st-s2 06=st-a2 07=st-b5! 08=st-b5 09=st-b5! 10=st-b3 11=st-b3! 12A=st-b5! 12B=st-c3 15=st-b4! 16=st-b4 17=st-b4! 18=st-b4 19=st-a1 20=st-s1 21=st-dk 22=st-b4 23=st-b4! 24=st-b4 25=st-b4! 26=st-b4'),
  'LAKESIDE|A': M('02=ls-69 03=ls-668 05=ls-658 07=ls-919 09=ls-67 10=ls-952'),
  'LAKESIDE|B': M('03=ls-68 06=ls-658 08=ls-668 10=ls-69'),

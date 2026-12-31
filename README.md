@@ -171,11 +171,20 @@
 - Mở chi tiết căn là hiện luôn mặt bằng, bấm để phóng to. Căn chưa có bản vẽ rõ thì mục này tự ẩn, không đoán.
 - Hình ở `matbang/<loại>.svg` (đuôi `-g` là bản đối xứng), bảng tra số căn ở `matbang.json`. Cả hai do `python3 scripts/mat_bang.py` tạo ra: sửa trong script rồi chạy lại, không sửa tay. Căn mới về tự có mặt bằng theo mã căn.
 - Hình TỰ VẼ LẠI theo bản vẽ công bố của dự án (nguồn từng dự án ghi trong script), không đăng ảnh gốc của chủ đầu tư. Hình KHÔNG ghi số căn hay vị trí trên tầng.
-- Hoàng Huy Commerce: tòa Camellia và Tulip đối xứng với Lotus. Phiếu căn 19 của Lotus, Camellia và căn 01 Tulip vẽ ngược so với mặt bằng tầng, đã theo mặt bằng tầng.
+- Hoàng Huy Commerce: tòa Camellia và Tulip đối xứng với Lotus. Phiếu căn 19 của Lotus, Camellia vẽ ngược so với mặt bằng tầng, đã theo mặt bằng tầng. Riêng căn 01 Tulip và 01 Camellia theo ẢNH THẬT (sửa 31/12/2026): 701 CML, 2301 và 2901 Tulip đều có bếp bên phải khi nhìn ra ban công, tức là hình `hc-44` không lật.
 - Chưa có: Vinhomes Marina, Water Front, Văn Cao, Vinhomes Imperia, Làng Việt Kiều, Lê Hồng Phong, Lạch Tray (nhà riêng, phải xin chủ nhà); Minato căn 05, 12B, 18 đến 21; Lakeside các số ngoài bảng; Sentosa căn 04, 05 và tầng 5, 6.
 - Minato, Lakeside, Diamond Crown và một số loại Sentosa: bản vẽ không ghi (hoặc ghi lệch tổng) m² từng phòng nên không hiện m² từng phòng.
 - Hoàng Huy Commerce (28/12/2026, đợt 2): vẽ đủ cửa từng phòng, cửa sổ, bếp, sofa, bàn ăn, giường, tủ, thiết bị vệ sinh đúng vị trí trên bản vẽ từng căn (`FU` trong script), anh chê bản nét phẳng là hoạt hình nên dùng ẢNH DỰNG 3D chụp từ trên xuống: `python scripts/dung_3d.py <loại>` (cần bpy, shapely) ra `matbang/anh/<loại>.webp`, rồi chạy `mat_bang.py`. Đổi vị trí phòng, đồ đạc thì phải dựng lại ảnh. Trên hình CHỈ ghi tên phòng, m² để ở bảng dưới hình (anh chốt tối 28/12/2026). 5 dự án còn lại đã duyệt và làm cùng kiểu tối 28/12/2026 (xem dòng dưới). Anh muốn dùng ảnh gốc của chủ đầu tư: chỉ thay khi anh gửi file và chủ đầu tư cho dùng.
 - Sentosa, Minato, Lakeside Garden, Hoàng Huy Grand, Diamond Crown (28/12/2026): ảnh dựng 3D cho cả 28 loại căn, cửa và đồ đạc khai theo mét trong `scripts/do_dac.py` (cách viết ở đầu file; chạy `mat_bang.py` sẽ đổi sang `FU`, danh sách lỗi ở `DO_LOI` phải rỗng). Dựng: `python3 scripts/dung_3d.py <loại> 1.6 32`, 32 mẫu nhìn giống 96 mà nhanh gấp đôi. Hoàng Huy Grand và Lakeside 65.8/91.9/95.2: bản vẽ không ghi rõ cửa chính nên không vẽ mũi tên. Diamond Crown 28 và Minato không ghi m² từng loại nên tỉ lệ đồ đạc là ước theo `TL`.
+
+## Đi từng phòng ở trang chi tiết (31/12/2026, anh cho làm thử)
+- Căn đã xếp ảnh theo phòng thì khung ảnh trong trang chi tiết có dãy nút tên phòng (Phòng Khách, Bếp, Ngủ 1, WC…), bấm là nhảy tới ảnh phòng đó, vuốt ảnh thì nút tự đổi theo. Căn có mặt bằng thì kèm sơ đồ nhỏ, chấm cam là chỗ đứng chụp, bấm vào phóng to mặt bằng. Căn chưa xếp vẫn hiện khung ảnh cũ.
+- Anh chê bản có 3D bị giật (31/12/2026): chỉ vuốt ảnh thật, KHÔNG thêm lại 3D, hiệu ứng chiều sâu hay thứ gì phải vẽ lại khi vuốt.
+- Nhãn từng ảnh ở `phong.json`, khóa là tên file ảnh, nên đổi thứ tự ảnh trong `im` không sao. Ghi mã phòng rồi chạy `python3 scripts/xep_phong.py` (cách ghi ở đầu file). Lệnh này tự điền tỉ lệ ảnh, gỡ nhãn của ảnh đã xóa hoặc đã thay nội dung, và đếm căn chưa xếp. `python3 scripts/xep_phong.py tam ra.jpg 3` ghép ảnh 3 căn chưa xếp kế tiếp thành một tấm để xem mà ghi nhãn.
+- PHẢI xem từng ảnh rồi mới ghi, không đoán theo số thứ tự. Tên phòng theo mặt bằng của căn (Ngủ 1, WC 2…); căn không có mặt bằng mà phân biệt được hai phòng ngủ thì đánh số theo ảnh.
+- Thay ảnh mà giữ nguyên tên file thì chạy lại lệnh trên rồi ghi lại nhãn. Thêm ảnh mới chưa ghi nhãn thì ảnh đó nằm ở nút Ảnh Khác.
+- Ghi chỗ đứng chụp thì so ảnh với hình đang hiện trên web: bếp, cửa ban công, cửa phòng phải đúng bên. Ảnh ngược với hình nghĩa là mặt bằng đang lật sai, sửa `BANG` trong `scripts/mat_bang.py` trước. Mặt bằng của căn đổi loại thì sơ đồ nhỏ tự ẩn cho tới khi ghi lại vị trí.
+- Đợt đầu 10 căn: WF-407, WF-029, Lakeside A0803, 2301 Tulip, 2912 Lotus, VM-225, VM-513, Lạch Tray 304, Sentosa 1912A, DOJI 3008A.
 
 ## Nguồn Doji / Golden từ nhóm Zalo chị Hồng (thêm 29/12/2026)
 - Mã trong nhóm: 2 số đầu là loại (66 studio, 79 một ngủ/1.5 ngủ, 68 hai ngủ, 88 ba ngủ), 4 số sau là tầng + số căn (792605 = căn 2605).
